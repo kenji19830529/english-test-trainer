@@ -1,0 +1,290 @@
+<!-- ... existing code ... -->
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+            <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">問題数</label>
+            <select id="vocabCount" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="50" selected>50問（コーチング本番）</option>
+              <option value="20">20問</option>
+              <option value="10">10問（お試し）</option>
+              <option value="all">選択単元の全問</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Speed Mode Toggle (Setup) -->
+        <div class="bg-amber-50/70 rounded-xl p-3.5 border border-amber-200 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold text-amber-900">⚡ 自動判定＆自動送り（スピード重視）</div>
+            <p class="text-[11px] text-amber-700 mt-0.5">ONにすると、Enterキーや音声入力後にボタン操作なしで自動判定し、約0.6秒後に次の問題へ進みます。</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input id="vocabAutoAdvanceSetup" type="checkbox" checked class="sr-only peer" onchange="syncAutoAdvanceToggle(this.checked)" />
+            <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-500"></div>
+          </label>
+        </div>
+
+        <!-- Unit Checkboxes -->
+<!-- ... existing code ... -->
+              <!-- Auto TTS Toggle -->
+              <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-full select-none">
+                <input id="vocabAutoTtsToggle" type="checkbox" checked class="w-3.5 h-3.5 accent-brand-500 rounded" />
+                <span class="text-[11px] font-bold text-slate-700">🔊 自動読み上げ</span>
+              </label>
+              <!-- Auto Advance Toggle (Running) -->
+              <label class="inline-flex items-center gap-1.5 cursor-pointer bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full select-none">
+                <input id="vocabAutoAdvanceToggle" type="checkbox" checked class="w-3.5 h-3.5 accent-brand-500 rounded" onchange="syncAutoAdvanceToggle(this.checked)" />
+                <span class="text-[11px] font-bold text-amber-800">⚡ 自動送り</span>
+              </label>
+            </div>
+            <!-- Count-up Timer (continues past 3:00!) -->
+<!-- ... existing code ... -->
+    let vocabState = {
+      recordOfficial: true,
+      direction: 'en-ja',
+      inputType: 'choice',
+      unitLabels: [],
+      allPool: [],
+      questions: [],
+      index: 0,
+      exactCorrect: 0,
+      altCorrect: [],   // {en, ja, userAns}
+      wrongItems: [],   // {en, ja, userAns}
+      elapsedSec: 0,
+      timerId: null,
+      locked: false,
+      recognition: null,
+      autoAdvanceTimer: null,
+      lastHistoryIdx: -1
+    };
+
+    function syncAutoAdvanceToggle(isOn) {
+      const setupEl = document.getElementById('vocabAutoAdvanceSetup');
+      const liveEl = document.getElementById('vocabAutoAdvanceToggle');
+      if (setupEl) setupEl.checked = isOn;
+      if (liveEl) liveEl.checked = isOn;
+    }
+
+    function setVocabRecordMode(isOfficial) {
+<!-- ... existing code ... -->
+      vocabState.elapsedSec = 0;
+      vocabState.locked = false;
+      clearTimeout(vocabState.autoAdvanceTimer);
+      vocabState.lastHistoryIdx = -1;
+<!-- ... existing code ... -->
+      const fb = document.getElementById('vocabInputFeedback');
+      const badge = document.getElementById('vocabFbBadge');
+      const synBtn = document.getElementById('vocabSynonymOkBtn');
+      const autoAdvance = document.getElementById('vocabAutoAdvanceToggle')?.checked;
+      fb.classList.remove('hidden');
+
+      document.getElementById('vocabFbUser').textContent = userRaw || '（未入力）';
+      document.getElementById('vocabFbModel').textContent = target;
+
+      if (isExact) {
+        vocabState.exactCorrect++;
+        document.getElementById('vocabLiveScore').textContent = vocabState.exactCorrect + vocabState.altCorrect.length;
+        fb.className = 'rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 space-y-2';
+        badge.className = 'inline-block text-xs font-bold px-2.5 py-0.5 rounded-full mb-1 bg-emerald-200 text-emerald-900';
+        badge.textContent = '正解！';
+        synBtn.classList.add('hidden');
+      } else if (isAutoAlt) {
+        vocabState.altCorrect.push({ ...q, userAns: userRaw });
+        document.getElementById('vocabLiveScore').textContent = vocabState.exactCorrect + vocabState.altCorrect.length;
+        fb.className = 'rounded-xl border border-amber-200 bg-amber-50 p-3.5 space-y-2';
+        badge.className = 'inline-block text-xs font-bold px-2.5 py-0.5 rounded-full mb-1 bg-amber-200 text-amber-900';
+        badge.textContent = '別解（後で確認）';
+        synBtn.classList.add('hidden');
+      } else {
+        vocabState.wrongItems.push({ ...q, userAns: userRaw || '（未入力）' });
+        fb.className = 'rounded-xl border border-rose-200 bg-rose-50 p-3.5 space-y-2';
+        badge.className = 'inline-block text-xs font-bold px-2.5 py-0.5 rounded-full mb-1 bg-rose-200 text-rose-900';
+        badge.textContent = autoAdvance ? '不正解（自動送り中…）' : '判定：不正解（別解確認可）';
+        synBtn.classList.toggle('hidden', !!autoAdvance);
+      }
+
+      if (autoAdvance) {
+        clearTimeout(vocabState.autoAdvanceTimer);
+        vocabState.autoAdvanceTimer = setTimeout(() => {
+          advanceVocabQuestion();
+        }, 620);
+      }
+    }
+
+    function markVocabInputAsSynonym() {
+      const last = vocabState.wrongItems.pop();
+      if (last) {
+        vocabState.altCorrect.push(last);
+        document.getElementById('vocabLiveScore').textContent = vocabState.exactCorrect + vocabState.altCorrect.length;
+        showToast('同じ意味（別解）として正解にしました');
+      }
+      advanceVocabQuestion();
+    }
+
+    function toggleVocabVoiceInput() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('このブラウザは音声入力に対応していません');
+        return;
+      }
+      const btn = document.getElementById('vocabMicBtn');
+      try {
+        const rec = new SpeechRec();
+        rec.lang = vocabState.direction === 'en-ja' ? 'ja-JP' : 'en-US';
+        rec.interimResults = false;
+        btn.classList.add('pulse-mic', 'bg-rose-100', 'text-rose-600');
+        rec.onresult = (e) => {
+          document.getElementById('vocabAnswerInput').value = e.results[0][0].transcript;
+          if (document.getElementById('vocabAutoAdvanceToggle')?.checked) {
+            checkVocabInputAnswer();
+          }
+        };
+        rec.onend = () => {
+          btn.classList.remove('pulse-mic', 'bg-rose-100', 'text-rose-600');
+        };
+        rec.start();
+      } catch {
+        btn.classList.remove('pulse-mic', 'bg-rose-100', 'text-rose-600');
+      }
+    }
+
+    function advanceVocabQuestion() {
+      clearTimeout(vocabState.autoAdvanceTimer);
+      vocabState.index++;
+      if (vocabState.index >= vocabState.questions.length) {
+        finishVocabTest(false);
+      } else {
+        renderVocabQuestion();
+      }
+    }
+<!-- ... existing code ... -->
+      const correctTotal = vocabState.exactCorrect + vocabState.altCorrect.length;
+      const acc = Math.round((correctTotal / total) * 100);
+      const elapsed = Math.max(1, vocabState.elapsedSec);
+      const avgSec = (elapsed / Math.max(1, vocabState.index)).toFixed(1);
+      const passed = acc >= 90 && elapsed <= 180;
+
+      document.getElementById('vocab-running').classList.add('hidden');
+      document.getElementById('vocab-results').classList.remove('hidden');
+
+      // Save to history if official
+      const savedNote = document.getElementById('vocabSavedNote');
+      if (vocabState.recordOfficial) {
+        const record = {
+          date: new Date().toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+          units: vocabState.unitLabels.slice(0, 2).join(', ') + (vocabState.unitLabels.length > 2 ? ` 他${vocabState.unitLabels.length - 2}` : ''),
+          score: correctTotal,
+          total,
+          accuracy: acc,
+          timeSec: elapsed,
+          passed
+        };
+        vocabHistory.push(record);
+        vocabState.lastHistoryIdx = vocabHistory.length - 1;
+        localStorage.setItem(STORAGE_KEYS.vocabHist, JSON.stringify(vocabHistory));
+        savedNote.textContent = '※正式テスト履歴に記録しました';
+        savedNote.className = 'ml-2 text-xs font-bold text-brand-600';
+      } else {
+        vocabState.lastHistoryIdx = -1;
+        savedNote.textContent = '※練習モードのため履歴には未記録';
+        savedNote.className = 'ml-2 text-xs font-semibold text-slate-400';
+      }
+
+      renderVocabResultsUI();
+    }
+
+    function renderVocabResultsUI() {
+      const total = vocabState.questions.length;
+      const correctTotal = vocabState.exactCorrect + vocabState.altCorrect.length;
+      const acc = Math.round((correctTotal / Math.max(1, total)) * 100);
+      const elapsed = Math.max(1, vocabState.elapsedSec);
+      const avgSec = (elapsed / Math.max(1, vocabState.index || total)).toFixed(1);
+      const passed = acc >= 90 && elapsed <= 180;
+
+      const badge = document.getElementById('vocabResultBadge');
+      if (acc >= 90 && elapsed <= 180) {
+        badge.className = 'inline-flex items-center px-4 py-1.5 rounded-full text-sm font-extrabold mb-3 bg-emerald-100 text-emerald-800';
+        badge.textContent = '完全合格！（90%以上 & 3:00以内）';
+      } else if (acc >= 90) {
+        badge.className = 'inline-flex items-center px-4 py-1.5 rounded-full text-sm font-extrabold mb-3 bg-amber-100 text-amber-800';
+        badge.textContent = '正答率クリア！（次は3:00以内目標）';
+      } else {
+        badge.className = 'inline-flex items-center px-4 py-1.5 rounded-full text-sm font-extrabold mb-3 bg-rose-100 text-rose-700';
+        badge.textContent = '再挑戦（目標 90%以上）';
+      }
+
+      document.getElementById('vocabFinalScore').textContent = correctTotal;
+      document.getElementById('vocabFinalTotal').textContent = total;
+      document.getElementById('vocabFinalAcc').textContent = `${acc}%`;
+      document.getElementById('vocabFinalTime').textContent = formatMMSS(elapsed);
+      document.getElementById('vocabFinalAvg').textContent = `${avgSec}秒`;
+      document.getElementById('vocabTimeStatus').textContent = elapsed <= 180 ? '3:00以内クリア' : `${formatMMSS(elapsed - 180)} 超過`;
+      document.getElementById('vocabTimeStatus').className = elapsed <= 180 ? 'text-lg font-extrabold text-emerald-600' : 'text-lg font-extrabold text-rose-600';
+
+      // Sync retroactively updated score to history
+      if (vocabState.recordOfficial && vocabState.lastHistoryIdx >= 0 && vocabHistory[vocabState.lastHistoryIdx]) {
+        vocabHistory[vocabState.lastHistoryIdx].score = correctTotal;
+        vocabHistory[vocabState.lastHistoryIdx].accuracy = acc;
+        vocabHistory[vocabState.lastHistoryIdx].passed = passed;
+        localStorage.setItem(STORAGE_KEYS.vocabHist, JSON.stringify(vocabHistory));
+      }
+
+      // Render Review 1: Wrong Words (with retroactive OK/Correct buttons)
+      document.getElementById('vocabWrongCount').textContent = vocabState.wrongItems.length;
+      document.getElementById('vocabWrongSection').classList.toggle('hidden', vocabState.wrongItems.length === 0);
+      document.getElementById('vocabWrongList').innerHTML = vocabState.wrongItems.map((item, idx) => `
+        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+          <div class="min-w-0">
+            <div class="font-bold text-slate-900">${item.en} <span class="font-normal text-slate-500 ml-1">/ ${item.ja}</span></div>
+            <div class="text-xs text-rose-600 mt-0.5">あなたの回答: ${item.userAns || '-'}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="retroPromoteWrong(${idx}, 'alt')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-[11px] font-bold transition whitespace-nowrap">
+              OK(別解)
+            </button>
+            <button type="button" onclick="retroPromoteWrong(${idx}, 'exact')" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[11px] font-bold transition whitespace-nowrap">
+              正解にする
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Review 2: Alt / Synonym Words (with retroactive promote to exact)
+      document.getElementById('vocabAltCount').textContent = vocabState.altCorrect.length;
+      document.getElementById('vocabAltSection').classList.toggle('hidden', vocabState.altCorrect.length === 0);
+      document.getElementById('vocabAltList').innerHTML = vocabState.altCorrect.map((item, idx) => `
+        <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+          <div class="min-w-0">
+            <div class="font-bold text-slate-900">${item.en} <span class="font-normal text-slate-500 ml-1">/ ${item.ja}</span></div>
+            <div class="text-xs text-amber-700 font-medium mt-0.5">あなたの別解: ${item.userAns}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="retroPromoteAlt(${idx})" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-[11px] font-bold transition whitespace-nowrap">
+              正解にする
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function retroPromoteWrong(idx, targetType) {
+      const item = vocabState.wrongItems.splice(idx, 1)[0];
+      if (!item) return;
+      if (targetType === 'alt') {
+        vocabState.altCorrect.push(item);
+        showToast('OK（別解）に変更し、スコアを再計算しました');
+      } else {
+        vocabState.exactCorrect++;
+        showToast('正解に変更し、スコアを再計算しました');
+      }
+      renderVocabResultsUI();
+    }
+
+    function retroPromoteAlt(idx) {
+      const item = vocabState.altCorrect.splice(idx, 1)[0];
+      if (!item) return;
+      vocabState.exactCorrect++;
+      renderVocabResultsUI();
+      showToast('完全正解に変更しました');
+    }
+
+    function retryWrongVocab() {
+<!-- ... existing code ... -->
