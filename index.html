@@ -94,15 +94,15 @@
           <label class="flex items-start gap-2.5 cursor-pointer">
             <input type="checkbox" id="vocabAutoAdvanceSetup" checked onchange="syncAutoAdvanceToggle(this.checked)" class="mt-0.5 w-4 h-4 accent-orange-500" />
             <div>
-              <span class="text-sm font-bold text-slate-800">⚡ 自動判定＆自動送り（スピード重視）</span>
-              <p class="text-xs text-slate-600">Enterキーや音声入力後、ボタン操作なしで約0.6秒後に次へ進みます。</p>
+              <span class="text-sm font-bold text-slate-800">⚡ 自動判定＆自動送り（ハンズフリー）</span>
+              <p class="text-xs text-slate-600">自動でマイクがONになり、話すだけで判定＆約0.6秒後に次へ進みます。</p>
             </div>
           </label>
           <label class="flex items-start gap-2.5 cursor-pointer">
             <input type="checkbox" id="vocabAutoSpeakSetup" checked onchange="syncAutoSpeakToggle(this.checked)" class="mt-0.5 w-4 h-4 accent-orange-500" />
             <div>
               <span class="text-sm font-bold text-slate-800">🔊 自動音声読み上げ</span>
-              <p class="text-xs text-slate-600">問題表示と同時に英単語（または日本語）を自動で読み上げます。</p>
+              <p class="text-xs text-slate-600">問題表示と同時に読み上げ、終了後に自動でマイクを起動します。</p>
             </div>
           </label>
         </div>
@@ -133,7 +133,7 @@
             </label>
             <label class="flex items-center gap-1 cursor-pointer">
               <input type="checkbox" id="vocabAutoAdvanceToggle" checked onchange="syncAutoAdvanceToggle(this.checked)" class="accent-orange-500" />
-              ⚡ 自動送り
+              ⚡ 自動音声&amp;送り
             </label>
             <button onclick="quitVocabTest()" class="text-rose-500 hover:underline">中断</button>
           </div>
@@ -143,16 +143,17 @@
           <span id="vocabCurrentUnit" class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600"></span>
           <div class="flex items-center justify-center gap-3">
             <h3 id="vocabPrompt" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">hurry</h3>
-            <button onclick="speakCurrentVocab()" title="もう一度聞く" class="p-2.5 rounded-full bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-600 transition">
+            <button onclick="speakCurrentVocab(false)" title="もう一度聞く" class="p-2.5 rounded-full bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-600 transition">
               🔊
             </button>
           </div>
           <p id="vocabDirectionHint" class="text-xs text-slate-500">英語の意味を答えてください</p>
+          <p id="vocabVoiceStatus" class="hidden text-xs font-bold text-rose-600">🎙 マイク待機中… そのまま話してください</p>
         </div>
 
         <form onsubmit="event.preventDefault(); checkVocabInputAnswer();" class="flex gap-2">
-          <input id="vocabAnswerInput" type="text" autocomplete="off" placeholder="意味を入力して Enter..." class="flex-1 rounded-xl border-2 border-slate-300 focus:border-orange-500 focus:outline-none px-4 py-3 text-base" />
-          <button type="button" id="vocabMicBtn" onclick="toggleVocabVoiceInput()" title="音声入力" class="px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-lg">
+          <input id="vocabAnswerInput" type="text" autocomplete="off" placeholder="話すか、入力して Enter..." class="flex-1 rounded-xl border-2 border-slate-300 focus:border-orange-500 focus:outline-none px-4 py-3 text-base" />
+          <button type="button" id="vocabMicBtn" onclick="toggleVocabVoiceInput()" title="音声入力ON/OFF" class="px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-lg transition">
             🎙
           </button>
           <button type="submit" class="px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">
@@ -756,6 +757,8 @@ soccer,サッカー`;
       elapsedSec: 0,
       timerId: null,
       autoAdvanceTimer: null,
+      recognition: null,
+      isListening: false,
       locked: false,
       lastHistoryIdx: -1
     };
@@ -795,6 +798,7 @@ soccer,サッカー`;
     }
 
     function switchTab(name) {
+      if (name !== 'vocab') stopVocabVoiceInput();
       ['vocab', 'speech', 'history', 'units'].forEach(t => {
         document.getElementById('panel-' + t).classList.toggle('hidden', t !== name);
         const btn = document.getElementById('tab-' + t);
@@ -812,6 +816,7 @@ soccer,サッカー`;
       const b = document.getElementById('vocabAutoAdvanceToggle');
       if (a) a.checked = isOn;
       if (b) b.checked = isOn;
+      if (!isOn) stopVocabVoiceInput();
     }
 
     function syncAutoSpeakToggle(isOn) {
@@ -894,7 +899,6 @@ soccer,サッカー`;
       if (parts.some(p => (p.includes(u) || u.includes(p)) && Math.min(u.length, p.length) >= 2)) {
         return { exact: false, alt: true };
       }
-      // Common Japanese stem check (e.g. 急ぐ vs 急いで)
       if (u.length >= 2 && t.length >= 2 && u[0] === t[0]) {
         if (t.length === 2 && u.startsWith(t[0])) {
           const verbEndings = /[ぐくすつぬぶむるうでって]/;
@@ -905,22 +909,92 @@ soccer,サッカー`;
       return { exact: false, alt: false };
     }
 
-    function speakText(text, lang) {
-      if (!('speechSynthesis' in window)) return;
+    function speakCurrentVocab(autoStartMicAfter) {
+      const q = vocabState.questions[vocabState.index];
+      if (!q) return;
+      const isEnJa = vocabState.direction === 'en-ja';
+      const text = isEnJa ? q.en : q.ja;
+      const lang = isEnJa ? 'en-US' : 'ja-JP';
+
+      if (!('speechSynthesis' in window)) {
+        if (autoStartMicAfter) startVocabVoiceInput();
+        return;
+      }
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = lang;
         utter.rate = 0.95;
+        let micStarted = false;
+        const triggerMic = () => {
+          if (autoStartMicAfter && !micStarted && !vocabState.locked) {
+            micStarted = true;
+            startVocabVoiceInput();
+          }
+        };
+        utter.onend = triggerMic;
+        utter.onerror = triggerMic;
         window.speechSynthesis.speak(utter);
-      } catch (e) {}
+        // Fallback in case browser does not fire onend
+        if (autoStartMicAfter) setTimeout(triggerMic, 1800);
+      } catch (e) {
+        if (autoStartMicAfter) startVocabVoiceInput();
+      }
     }
 
-    function speakCurrentVocab() {
-      const q = vocabState.questions[vocabState.index];
-      if (!q) return;
-      const isEnJa = vocabState.direction === 'en-ja';
-      speakText(isEnJa ? q.en : q.ja, isEnJa ? 'en-US' : 'ja-JP');
+    function stopVocabVoiceInput() {
+      if (vocabState.recognition) {
+        try { vocabState.recognition.onresult = null; vocabState.recognition.onend = null; vocabState.recognition.stop(); } catch {}
+        vocabState.recognition = null;
+      }
+      vocabState.isListening = false;
+      const btn = document.getElementById('vocabMicBtn');
+      const status = document.getElementById('vocabVoiceStatus');
+      if (btn) btn.classList.remove('pulse-mic', 'bg-rose-100', 'text-rose-600');
+      if (status) status.classList.add('hidden');
+    }
+
+    function startVocabVoiceInput() {
+      if (vocabState.locked) return;
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return;
+      stopVocabVoiceInput();
+      const btn = document.getElementById('vocabMicBtn');
+      const status = document.getElementById('vocabVoiceStatus');
+      try {
+        const rec = new SpeechRec();
+        vocabState.recognition = rec;
+        vocabState.isListening = true;
+        rec.lang = vocabState.direction === 'en-ja' ? 'ja-JP' : 'en-US';
+        rec.interimResults = false;
+        if (btn) btn.classList.add('pulse-mic', 'bg-rose-100', 'text-rose-600');
+        if (status) status.classList.remove('hidden');
+
+        rec.onresult = (e) => {
+          const transcript = e.results[0][0].transcript;
+          document.getElementById('vocabAnswerInput').value = transcript;
+          stopVocabVoiceInput();
+          if (document.getElementById('vocabAutoAdvanceToggle')?.checked) {
+            checkVocabInputAnswer();
+          }
+        };
+        rec.onend = () => {
+          vocabState.isListening = false;
+          if (btn) btn.classList.remove('pulse-mic', 'bg-rose-100', 'text-rose-600');
+          if (status) status.classList.add('hidden');
+        };
+        rec.start();
+      } catch {
+        stopVocabVoiceInput();
+      }
+    }
+
+    function toggleVocabVoiceInput() {
+      if (vocabState.isListening) {
+        stopVocabVoiceInput();
+      } else {
+        startVocabVoiceInput();
+      }
     }
 
     function startVocabTest() {
@@ -938,7 +1012,6 @@ soccer,サッカー`;
       });
       if (pool.length === 0) return;
 
-      // Shuffle
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -972,6 +1045,7 @@ soccer,サッカー`;
 
     function renderVocabQuestion() {
       clearTimeout(vocabState.autoAdvanceTimer);
+      stopVocabVoiceInput();
       vocabState.locked = false;
       const q = vocabState.questions[vocabState.index];
       const total = vocabState.questions.length;
@@ -988,14 +1062,20 @@ soccer,サッカー`;
       inp.value = '';
       inp.focus();
 
-      if (document.getElementById('vocabAutoSpeakToggle')?.checked) {
-        speakCurrentVocab();
+      const autoSpeak = document.getElementById('vocabAutoSpeakToggle')?.checked;
+      const autoAdvance = document.getElementById('vocabAutoAdvanceToggle')?.checked;
+
+      if (autoSpeak) {
+        speakCurrentVocab(!!autoAdvance);
+      } else if (autoAdvance) {
+        setTimeout(() => startVocabVoiceInput(), 150);
       }
     }
 
     function checkVocabInputAnswer() {
       if (vocabState.locked) return;
       vocabState.locked = true;
+      stopVocabVoiceInput();
       const q = vocabState.questions[vocabState.index];
       const userRaw = document.getElementById('vocabAnswerInput').value.trim();
       const target = vocabState.direction === 'en-ja' ? q.ja : q.en;
@@ -1050,33 +1130,9 @@ soccer,サッカー`;
       advanceVocabQuestion();
     }
 
-    function toggleVocabVoiceInput() {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        showToast('このブラウザは音声入力に対応していません');
-        return;
-      }
-      const btn = document.getElementById('vocabMicBtn');
-      try {
-        const rec = new SpeechRec();
-        rec.lang = vocabState.direction === 'en-ja' ? 'ja-JP' : 'en-US';
-        rec.interimResults = false;
-        btn.classList.add('pulse-mic', 'bg-rose-100', 'text-rose-600');
-        rec.onresult = (e) => {
-          document.getElementById('vocabAnswerInput').value = e.results[0][0].transcript;
-          if (document.getElementById('vocabAutoAdvanceToggle')?.checked) {
-            checkVocabInputAnswer();
-          }
-        };
-        rec.onend = () => btn.classList.remove('pulse-mic', 'bg-rose-100', 'text-rose-600');
-        rec.start();
-      } catch {
-        btn.classList.remove('pulse-mic', 'bg-rose-100', 'text-rose-600');
-      }
-    }
-
     function advanceVocabQuestion() {
       clearTimeout(vocabState.autoAdvanceTimer);
+      stopVocabVoiceInput();
       vocabState.index++;
       if (vocabState.index >= vocabState.questions.length) {
         finishVocabTest(true);
@@ -1088,10 +1144,12 @@ soccer,サッカー`;
     function quitVocabTest() {
       clearInterval(vocabState.timerId);
       clearTimeout(vocabState.autoAdvanceTimer);
+      stopVocabVoiceInput();
       backToVocabSetup();
     }
 
     function backToVocabSetup() {
+      stopVocabVoiceInput();
       document.getElementById('vocab-running').classList.add('hidden');
       document.getElementById('vocab-results').classList.add('hidden');
       document.getElementById('vocab-setup').classList.remove('hidden');
@@ -1100,6 +1158,7 @@ soccer,サッカー`;
     function finishVocabTest(saveHistoryFlag) {
       clearInterval(vocabState.timerId);
       clearTimeout(vocabState.autoAdvanceTimer);
+      stopVocabVoiceInput();
       document.getElementById('vocab-running').classList.add('hidden');
       document.getElementById('vocab-results').classList.remove('hidden');
 
@@ -1153,7 +1212,6 @@ soccer,サッカー`;
         badge.textContent = '再挑戦（目標：90%+ & 3:00）';
       }
 
-      // Sync updated score into history if recorded
       if (vocabState.lastHistoryIdx >= 0 && vocabHistory[vocabState.lastHistoryIdx]) {
         vocabHistory[vocabState.lastHistoryIdx].score = correctTotal;
         vocabHistory[vocabState.lastHistoryIdx].accuracy = acc;
@@ -1161,7 +1219,6 @@ soccer,サッカー`;
         localStorage.setItem(STORAGE_KEYS.vocabHist, JSON.stringify(vocabHistory));
       }
 
-      // Alt items
       const altBox = document.getElementById('vocabAltBox');
       const altList = document.getElementById('vocabAltList');
       altList.innerHTML = '';
@@ -1183,7 +1240,6 @@ soccer,サッカー`;
         altBox.classList.add('hidden');
       }
 
-      // Wrong items with 1-tap promote
       const wrongBox = document.getElementById('vocabWrongBox');
       const wrongList = document.getElementById('vocabWrongList');
       wrongList.innerHTML = '';
@@ -1217,7 +1273,6 @@ soccer,サッカー`;
       }
     }
 
-    // Speech simple timer
     let speechStartTime = 0;
     let speechTimerId = null;
     function startSpeechSession() {
