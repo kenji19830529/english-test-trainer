@@ -23,7 +23,7 @@
         <div class="w-9 h-9 rounded-xl bg-orange-500 text-white font-bold flex items-center justify-center text-lg shadow-sm">E</div>
         <div>
           <h1 class="font-bold text-base sm:text-lg leading-tight">英単語・瞬間英作文 テストトレーナー</h1>
-          <p class="text-xs text-slate-500">目標：単語 50問 / 3:00 (90%+) ・ 瞬間英作文 WPM 130</p>
+          <p class="text-xs text-slate-500">目標：単語 50問 / 3:00 (90%+) ・ 瞬間英作文 30問 / WPM 130</p>
         </div>
       </div>
       <span class="hidden sm:inline-block text-xs font-semibold px-3 py-1 rounded-full bg-orange-50 text-orange-600 border border-orange-200">
@@ -53,7 +53,6 @@
 
     <!-- ==================== TAB 1: VOCAB TEST ==================== -->
     <section id="panel-vocab" class="space-y-5">
-      <!-- Setup -->
       <div id="vocab-setup" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -89,7 +88,6 @@
           </div>
         </div>
 
-        <!-- Auto settings -->
         <div class="grid sm:grid-cols-2 gap-3 bg-orange-50/70 border border-orange-200 rounded-xl p-3.5">
           <label class="flex items-start gap-2.5 cursor-pointer">
             <input type="checkbox" id="vocabAutoAdvanceSetup" checked onchange="syncAutoAdvanceToggle(this.checked)" class="mt-0.5 w-4 h-4 accent-orange-500" />
@@ -107,10 +105,9 @@
           </label>
         </div>
 
-        <!-- Unit selection -->
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-2">出題する単元を選択</label>
-          <div id="vocabUnitCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          <div id="vocabUnitCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
         </div>
 
         <button onclick="startVocabTest()" class="w-full py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-base shadow-sm transition">
@@ -118,7 +115,6 @@
         </button>
       </div>
 
-      <!-- Running -->
       <div id="vocab-running" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div class="flex items-center gap-3">
@@ -161,7 +157,6 @@
           </button>
         </form>
 
-        <!-- Feedback box -->
         <div id="vocabInputFeedback" class="hidden rounded-xl border p-4 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span id="vocabFbBadge" class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
@@ -181,7 +176,6 @@
         </div>
       </div>
 
-      <!-- Results -->
       <div id="vocab-results" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -206,13 +200,11 @@
           </div>
         </div>
 
-        <!-- Alt / Review list -->
         <div id="vocabAltBox" class="hidden space-y-2">
           <h3 class="text-sm font-bold text-amber-700">🟡 別解・後で確認した単語（正解カウント）</h3>
           <div id="vocabAltList" class="divide-y divide-amber-100 rounded-xl border border-amber-200 bg-amber-50/50"></div>
         </div>
 
-        <!-- Wrong list -->
         <div id="vocabWrongBox" class="hidden space-y-2">
           <h3 class="text-sm font-bold text-rose-700">❌ 間違えた単語（その場でOKに変更できます）</h3>
           <div id="vocabWrongList" class="divide-y divide-rose-100 rounded-xl border border-rose-200 bg-rose-50/40"></div>
@@ -231,21 +223,104 @@
 
     <!-- ==================== TAB 2: SPEECH (INSTANT TRANSLATION) ==================== -->
     <section id="panel-speech" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 shadow-sm">
-        <h2 class="text-lg font-bold">瞬間英作文 テスト（WPM 130 目標）</h2>
-        <p class="text-sm text-slate-600">「単元管理」タブから例文（日本語,英語）を登録すると、ここで音声入力＆WPM計測テストができます。</p>
-        <div id="speechArea" class="bg-slate-50 rounded-xl p-5 border border-slate-200 text-center space-y-3">
-          <p id="speechPrompt" class="text-lg font-bold text-slate-800">まずは「単元管理」で例文を登録してください。</p>
-          <p id="speechTimer" class="text-xs text-slate-500">経過: 0.0秒</p>
-          <div class="flex justify-center gap-2">
-            <button onclick="startSpeechSession()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm">
-              スタート
+      <div id="speech-setup" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold">瞬間英作文 テスト設定</h2>
+            <p class="text-xs text-slate-500">目標速度：WPM 130以上（選択単元からランダム出題）</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="speechOfficialBtn" onclick="setSpeechRecordMode(true)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white">
+              正式テスト（記録する）
             </button>
-            <button onclick="stopSpeechSession()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">
-              回答完了・WPM計算
+            <button id="speechPracticeBtn" onclick="setSpeechRecordMode(false)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">
+              練習モード
             </button>
           </div>
-          <p id="speechResult" class="text-sm font-semibold text-slate-700"></p>
+        </div>
+
+        <div class="sm:w-1/2">
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">問題数</label>
+          <select id="speechCount" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+            <option value="10">10問（クイック）</option>
+            <option value="20">20問</option>
+            <option value="30" selected>30問（コーチング本番）</option>
+            <option value="50">50問</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-2">出題する例文単元を選択</label>
+          <div id="speechUnitCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+        </div>
+
+        <button onclick="startSpeechTest()" class="w-full py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-base shadow-sm transition">
+          瞬間英作文をスタート
+        </button>
+      </div>
+
+      <div id="speech-running" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5 shadow-sm">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-3">
+            <span id="speechProgress" class="text-sm font-bold text-slate-700">1 / 30</span>
+            <span id="speechTimer" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">⏱ 0.0秒</span>
+          </div>
+          <button onclick="quitSpeechTest()" class="text-xs font-semibold text-rose-500 hover:underline">中断</button>
+        </div>
+
+        <div class="text-center py-4 space-y-2">
+          <span id="speechCurrentUnit" class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600"></span>
+          <h3 id="speechPrompt" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug"></h3>
+          <p id="speechVoiceStatus" class="hidden text-xs font-bold text-rose-600">🎙 英語で話してください（録音中…）</p>
+        </div>
+
+        <textarea id="speechTranscript" rows="3" placeholder="音声入力または手動入力された英文がここに表示されます..." class="w-full rounded-xl border-2 border-slate-300 focus:border-orange-500 focus:outline-none p-3 text-sm"></textarea>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="speechMicBtn" onclick="toggleSpeechVoice()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+            🎙 音声入力
+          </button>
+          <button type="button" onclick="finishSpeechItem()" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">
+            回答完了・模範解答を表示
+          </button>
+        </div>
+
+        <div id="speechFeedback" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+          <div class="text-sm font-bold text-orange-600" id="speechItemWpm"></div>
+          <div class="text-sm">模範解答: <strong id="speechModelEn" class="text-emerald-700"></strong></div>
+          <div class="pt-2">
+            <button onclick="nextSpeechQuestion()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm">
+              次へ進む →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="speech-results" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold">瞬間英作文 結果</h2>
+            <span id="speechSavedNote" class="text-xs font-semibold text-orange-600"></span>
+          </div>
+          <span id="speechResultBadge" class="text-sm font-bold px-3.5 py-1.5 rounded-full"></span>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-xs text-slate-500">平均 WPM</div>
+            <div id="speechResWpm" class="text-xl font-extrabold mt-0.5"></div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-xs text-slate-500">問題数</div>
+            <div id="speechResCount" class="text-xl font-extrabold mt-0.5"></div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-xs text-slate-500">総発話時間</div>
+            <div id="speechResTime" class="text-xl font-extrabold mt-0.5"></div>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <button onclick="startSpeechTest()" class="flex-1 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm">もう一度</button>
+          <button onclick="backToSpeechSetup()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">設定に戻る</button>
         </div>
       </div>
     </section>
@@ -253,24 +328,27 @@
     <!-- ==================== TAB 3: HISTORY & CHARTS ==================== -->
     <section id="panel-history" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4 shadow-sm">
-        <div class="flex items-center justify-between">
-          <h2 class="text-lg font-bold">学習履歴・正答率グラフ</h2>
-          <button onclick="clearHistory()" class="text-xs text-rose-500 hover:underline">履歴をリセット</button>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="histTabVocab" onclick="switchHistoryType('vocab')" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-orange-500 text-white">
+              📖 英単語
+            </button>
+            <button id="histTabSpeech" onclick="switchHistoryType('speech')" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-slate-100 text-slate-600">
+              🎙 瞬間英作文
+            </button>
+            <select id="historyUnitFilter" onchange="renderHistory()" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white font-semibold text-slate-700">
+              <option value="ALL">すべての単元</option>
+            </select>
+          </div>
+          <button onclick="clearCurrentHistory()" class="text-xs text-rose-500 hover:underline">表示中の履歴を一括リセット</button>
         </div>
-        <div class="h-64">
+        <div class="h-72">
           <canvas id="historyChart"></canvas>
         </div>
+        <p class="text-[11px] text-slate-500">※グラフ上の各点にマウスを合わせる（スマホではタップ）と、単元名・スコア・所要時間・合否が確認できます。</p>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left border-collapse">
-            <thead>
-              <tr class="border-b border-slate-200 text-xs text-slate-500">
-                <th class="py-2 pr-3">日時</th>
-                <th class="py-2 pr-3">単元</th>
-                <th class="py-2 pr-3">スコア</th>
-                <th class="py-2 pr-3">時間</th>
-                <th class="py-2">判定</th>
-              </tr>
-            </thead>
+            <thead id="historyTableHead"></thead>
             <tbody id="historyTableBody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
@@ -280,14 +358,24 @@
     <!-- ==================== TAB 4: UNIT MANAGEMENT ==================== -->
     <section id="panel-units" class="hidden space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5 shadow-sm">
-        <div>
-          <h2 class="text-lg font-bold">単元データ管理</h2>
-          <p class="text-xs text-slate-500">各レベル・Partごとに単語や例文を一括ペーストして保存できます（ブラウザ自動保存）。Entry Level - Part 1（419語）は初期登録済みです。</p>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">単元データ管理</h2>
+            <p class="text-xs text-slate-500">各レベル・Partごとに単語や例文を一括ペーストして保存できます（ブラウザ自動保存）。</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="unitTabVocab" onclick="switchUnitType('vocab')" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-orange-500 text-white">
+              📖 英単語
+            </button>
+            <button id="unitTabSpeech" onclick="switchUnitType('speech')" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-slate-100 text-slate-600">
+              🎙 瞬間英作文
+            </button>
+          </div>
         </div>
 
         <div>
-          <h3 class="text-xs font-bold text-slate-600 mb-2">英単語 登録件数</h3>
-          <div id="unitCardsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+          <h3 id="unitCardsTitle" class="text-xs font-bold text-slate-600 mb-2">英単語 登録件数</h3>
+          <div id="unitCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5"></div>
         </div>
 
         <div class="space-y-3 pt-2 border-t border-slate-100">
@@ -297,7 +385,7 @@
               保存して適用
             </button>
           </div>
-          <p class="text-xs text-slate-500">1行に1語「英単語,日本語の意味」の形式で貼り付けてください。</p>
+          <p id="unitFormatHint" class="text-xs text-slate-500">1行に1語「英単語,日本語の意味」の形式で貼り付けてください。</p>
           <textarea id="unitTextarea" rows="10" class="w-full rounded-xl border border-slate-300 p-3 text-sm font-mono focus:border-orange-500 focus:outline-none"></textarea>
         </div>
       </div>
@@ -305,7 +393,7 @@
   </main>
 
   <script>
-    const UNIT_DEFS = [
+    const VOCAB_UNIT_DEFS = [
       { id: 'entry_p1', label: 'Entry Level - Part 1' },
       { id: 'entry_p2', label: 'Entry Level - Part 2' },
       { id: 'basic_p1', label: 'Basic Level - Part 1' },
@@ -313,7 +401,20 @@
       { id: '500_p1',   label: '500 Level - Part 1' },
       { id: '600_p1',   label: '600 Level - Part 1' },
       { id: '600_p2',   label: '600 Level - Part 2' },
-      { id: '700_p1',   label: '700 Level - Part 1' }
+      { id: '700_p1',   label: '700 Level - Part 1' },
+      { id: '800_p1',   label: '800 Level - Part 1' },
+      { id: '800_p2',   label: '800 Level - Part 2' },
+      { id: '900_p1',   label: '900 Level - Part 1' },
+      { id: '990_p1',   label: '990 Level - Part 1' }
+    ];
+
+    const SPEECH_UNIT_DEFS = [
+      { id: 'sp_entry_p1', label: '瞬間英作文 Entry - Part 1' },
+      { id: 'sp_entry_p2', label: '瞬間英作文 Entry - Part 2' },
+      { id: 'sp_basic_p1', label: '瞬間英作文 Basic - Part 1' },
+      { id: 'sp_basic_p2', label: '瞬間英作文 Basic - Part 2' },
+      { id: 'sp_biz_p1',   label: '瞬間英作文 Business - Part 1' },
+      { id: 'sp_biz_p2',   label: '瞬間英作文 Business - Part 2' }
     ];
 
     const DEFAULT_ENTRY_P1 = `already,すでに
@@ -738,54 +839,64 @@ soccer,サッカー`;
 
     const STORAGE_KEYS = {
       vocabUnits: 'ett_vocab_units_v2',
-      vocabHist: 'ett_vocab_history_v2'
+      speechUnits: 'ett_speech_units_v2',
+      vocabHist: 'ett_vocab_history_v2',
+      speechHist: 'ett_speech_history_v2'
     };
 
     let vocabUnits = {};
+    let speechUnits = {};
     let vocabHistory = [];
+    let speechHistory = [];
     let historyChartInstance = null;
+    let currentUnitType = 'vocab';
+    let currentHistoryType = 'vocab';
 
     let vocabState = {
-      recordOfficial: true,
-      direction: 'en-ja',
-      unitLabels: [],
-      questions: [],
-      index: 0,
-      exactCorrect: 0,
-      altCorrect: [],
-      wrongItems: [],
-      elapsedSec: 0,
-      timerId: null,
-      autoAdvanceTimer: null,
-      recognition: null,
-      isListening: false,
-      locked: false,
-      lastHistoryIdx: -1
+      recordOfficial: true, direction: 'en-ja', unitLabels: [], questions: [],
+      index: 0, exactCorrect: 0, altCorrect: [], wrongItems: [],
+      elapsedSec: 0, timerId: null, autoAdvanceTimer: null,
+      recognition: null, isListening: false, locked: false, lastHistoryIdx: -1
     };
 
-    function parseLines(raw) {
+    let speechState = {
+      recordOfficial: true, unitLabels: [], questions: [], index: 0,
+      startTime: 0, timerId: null, totalSec: 0, totalWords: 0,
+      recognition: null, isListening: false, locked: false
+    };
+
+    function parsePairs(raw, key1, key2) {
       return raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(line => {
         const idx = line.indexOf(',');
         if (idx === -1) return null;
-        const en = line.slice(0, idx).trim();
-        const ja = line.slice(idx + 1).trim();
-        return en && ja ? { en, ja } : null;
+        const a = line.slice(0, idx).trim();
+        const b = line.slice(idx + 1).trim();
+        return a && b ? { [key1]: a, [key2]: b } : null;
       }).filter(Boolean);
     }
 
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
     function initData() {
-      try {
-        vocabUnits = JSON.parse(localStorage.getItem(STORAGE_KEYS.vocabUnits) || '{}');
-      } catch { vocabUnits = {}; }
+      try { vocabUnits = JSON.parse(localStorage.getItem(STORAGE_KEYS.vocabUnits) || '{}'); } catch { vocabUnits = {}; }
       if (!vocabUnits.entry_p1 || vocabUnits.entry_p1.length === 0) {
-        vocabUnits.entry_p1 = parseLines(DEFAULT_ENTRY_P1);
+        vocabUnits.entry_p1 = parsePairs(DEFAULT_ENTRY_P1, 'en', 'ja');
         localStorage.setItem(STORAGE_KEYS.vocabUnits, JSON.stringify(vocabUnits));
       }
-      try {
-        vocabHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.vocabHist) || '[]');
-      } catch { vocabHistory = []; }
+      try { speechUnits = JSON.parse(localStorage.getItem(STORAGE_KEYS.speechUnits) || '{}'); } catch { speechUnits = {}; }
+      try { vocabHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.vocabHist) || '[]'); } catch { vocabHistory = []; }
+      try { speechHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.speechHist) || '[]'); } catch { speechHistory = []; }
 
-      renderUnitSelectors();
+      renderVocabCheckboxes();
+      renderSpeechCheckboxes();
+      renderUnitManager();
+      updateHistoryUnitFilter();
       renderHistory();
     }
 
@@ -799,16 +910,18 @@ soccer,サッカー`;
 
     function switchTab(name) {
       if (name !== 'vocab') stopVocabVoiceInput();
+      if (name !== 'speech') stopSpeechVoice();
       ['vocab', 'speech', 'history', 'units'].forEach(t => {
         document.getElementById('panel-' + t).classList.toggle('hidden', t !== name);
         const btn = document.getElementById('tab-' + t);
-        if (t === name) {
-          btn.className = 'tab-btn flex-1 min-w-[110px] py-2 px-3 rounded-xl text-sm font-semibold bg-white shadow-sm border border-slate-200 text-orange-600';
-        } else {
-          btn.className = 'tab-btn flex-1 min-w-[110px] py-2 px-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100';
-        }
+        btn.className = t === name
+          ? 'tab-btn flex-1 min-w-[110px] py-2 px-3 rounded-xl text-sm font-semibold bg-white shadow-sm border border-slate-200 text-orange-600'
+          : 'tab-btn flex-1 min-w-[110px] py-2 px-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100';
       });
-      if (name === 'history') renderHistory();
+      if (name === 'history') {
+        updateHistoryUnitFilter();
+        renderHistory();
+      }
     }
 
     function syncAutoAdvanceToggle(isOn) {
@@ -836,57 +949,127 @@ soccer,サッカー`;
         : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600';
     }
 
-    function renderUnitSelectors() {
-      const cbWrap = document.getElementById('vocabUnitCheckboxes');
-      const cardsWrap = document.getElementById('unitCardsGrid');
-      const editSel = document.getElementById('editUnitSelect');
-      cbWrap.innerHTML = '';
-      cardsWrap.innerHTML = '';
-      const prevSel = editSel.value || 'entry_p1';
-      editSel.innerHTML = '';
+    function setSpeechRecordMode(isOfficial) {
+      speechState.recordOfficial = isOfficial;
+      document.getElementById('speechOfficialBtn').className = isOfficial
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600';
+      document.getElementById('speechPracticeBtn').className = !isOfficial
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600';
+    }
 
-      UNIT_DEFS.forEach(u => {
+    function renderVocabCheckboxes() {
+      const wrap = document.getElementById('vocabUnitCheckboxes');
+      wrap.innerHTML = '';
+      VOCAB_UNIT_DEFS.forEach(u => {
         const count = (vocabUnits[u.id] || []).length;
-        cbWrap.innerHTML += `
+        wrap.innerHTML += `
           <label class="flex items-center justify-between p-3 rounded-xl border ${count > 0 ? 'border-slate-200 bg-white cursor-pointer hover:border-orange-300' : 'border-slate-100 bg-slate-50 opacity-60'}">
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2">
               <input type="checkbox" class="vocab-unit-cb w-4 h-4 accent-orange-500" value="${u.id}" ${u.id === 'entry_p1' && count > 0 ? 'checked' : ''} ${count === 0 ? 'disabled' : ''} />
-              <span class="text-sm font-semibold">${u.label}</span>
+              <span class="text-xs sm:text-sm font-semibold">${u.label}</span>
             </div>
             <span class="text-xs font-bold ${count > 0 ? 'text-orange-600' : 'text-slate-400'}">${count} 語</span>
           </label>
         `;
-        cardsWrap.innerHTML += `
+      });
+    }
+
+    function renderSpeechCheckboxes() {
+      const wrap = document.getElementById('speechUnitCheckboxes');
+      wrap.innerHTML = '';
+      SPEECH_UNIT_DEFS.forEach(u => {
+        const count = (speechUnits[u.id] || []).length;
+        wrap.innerHTML += `
+          <label class="flex items-center justify-between p-3 rounded-xl border ${count > 0 ? 'border-slate-200 bg-white cursor-pointer hover:border-orange-300' : 'border-slate-100 bg-slate-50 opacity-60'}">
+            <div class="flex items-center gap-2">
+              <input type="checkbox" class="speech-unit-cb w-4 h-4 accent-orange-500" value="${u.id}" ${count > 0 ? 'checked' : ''} ${count === 0 ? 'disabled' : ''} />
+              <span class="text-xs sm:text-sm font-semibold">${u.label}</span>
+            </div>
+            <span class="text-xs font-bold ${count > 0 ? 'text-orange-600' : 'text-slate-400'}">${count} 問</span>
+          </label>
+        `;
+      });
+    }
+
+    /* ---------- Unit Manager ---------- */
+    function switchUnitType(type) {
+      currentUnitType = type;
+      document.getElementById('unitTabVocab').className = type === 'vocab'
+        ? 'px-4 py-1.5 rounded-lg text-sm font-bold bg-orange-500 text-white'
+        : 'px-4 py-1.5 rounded-lg text-sm font-bold bg-slate-100 text-slate-600';
+      document.getElementById('unitTabSpeech').className = type === 'speech'
+        ? 'px-4 py-1.5 rounded-lg text-sm font-bold bg-orange-500 text-white'
+        : 'px-4 py-1.5 rounded-lg text-sm font-bold bg-slate-100 text-slate-600';
+      renderUnitManager();
+    }
+
+    function renderUnitManager() {
+      const isVocab = currentUnitType === 'vocab';
+      const defs = isVocab ? VOCAB_UNIT_DEFS : SPEECH_UNIT_DEFS;
+      const store = isVocab ? vocabUnits : speechUnits;
+      const unitWord = isVocab ? '語' : '問';
+
+      document.getElementById('unitCardsTitle').textContent = isVocab ? '英単語 登録件数' : '瞬間英作文 登録件数';
+      document.getElementById('unitFormatHint').textContent = isVocab
+        ? '1行に1語「英単語,日本語の意味」の形式で貼り付けてください。'
+        : '1行に1問「日本語の例文,英語の模範解答」の形式で貼り付けてください。';
+
+      const grid = document.getElementById('unitCardsGrid');
+      const sel = document.getElementById('editUnitSelect');
+      grid.innerHTML = '';
+      sel.innerHTML = '';
+
+      defs.forEach(u => {
+        const count = (store[u.id] || []).length;
+        grid.innerHTML += `
           <div onclick="document.getElementById('editUnitSelect').value='${u.id}'; loadUnitEditor();" class="cursor-pointer p-3 rounded-xl border border-slate-200 hover:border-orange-400 bg-slate-50">
             <div class="text-xs font-semibold text-slate-700">${u.label}</div>
-            <div class="text-sm font-extrabold ${count > 0 ? 'text-orange-600' : 'text-slate-400'} mt-0.5">${count} 語</div>
+            <div class="text-sm font-extrabold ${count > 0 ? 'text-orange-600' : 'text-slate-400'} mt-0.5">${count} ${unitWord}</div>
           </div>
         `;
-        editSel.innerHTML += `<option value="${u.id}">${u.label} (${count}語)</option>`;
+        sel.innerHTML += `<option value="${u.id}">${u.label} (${count}${unitWord})</option>`;
       });
-      editSel.value = prevSel;
+      sel.value = defs[0].id;
       loadUnitEditor();
     }
 
     function loadUnitEditor() {
       const id = document.getElementById('editUnitSelect').value;
-      const list = vocabUnits[id] || [];
-      document.getElementById('unitTextarea').value = list.map(i => `${i.en},${i.ja}`).join('\n');
+      const isVocab = currentUnitType === 'vocab';
+      const list = (isVocab ? vocabUnits : speechUnits)[id] || [];
+      document.getElementById('unitTextarea').value = list.map(i => isVocab ? `${i.en},${i.ja}` : `${i.ja},${i.en}`).join('\n');
     }
 
     function saveUnitEditor() {
       const id = document.getElementById('editUnitSelect').value;
-      const parsed = parseLines(document.getElementById('unitTextarea').value);
-      vocabUnits[id] = parsed;
-      localStorage.setItem(STORAGE_KEYS.vocabUnits, JSON.stringify(vocabUnits));
-      renderUnitSelectors();
-      showToast(`${parsed.length}語を保存しました`);
+      const isVocab = currentUnitType === 'vocab';
+      const raw = document.getElementById('unitTextarea').value;
+      if (isVocab) {
+        const parsed = parsePairs(raw, 'en', 'ja');
+        vocabUnits[id] = parsed;
+        localStorage.setItem(STORAGE_KEYS.vocabUnits, JSON.stringify(vocabUnits));
+        renderVocabCheckboxes();
+        renderUnitManager();
+        document.getElementById('editUnitSelect').value = id;
+        loadUnitEditor();
+        showToast(`${parsed.length}語を保存しました`);
+      } else {
+        const parsed = parsePairs(raw, 'ja', 'en');
+        speechUnits[id] = parsed;
+        localStorage.setItem(STORAGE_KEYS.speechUnits, JSON.stringify(speechUnits));
+        renderSpeechCheckboxes();
+        renderUnitManager();
+        document.getElementById('editUnitSelect').value = id;
+        loadUnitEditor();
+        showToast(`${parsed.length}問の例文を保存しました`);
+      }
     }
 
+    /* ---------- Vocab Logic ---------- */
     function normalizeText(s) {
-      return (s || '').toLowerCase()
-        .replace(/[〜~・、。,\s()（）]/g, '')
-        .trim();
+      return (s || '').toLowerCase().replace(/[〜~・、。,\s()（）]/g, '').trim();
     }
 
     function isFlexibleMatch(userRaw, targetRaw) {
@@ -915,7 +1098,6 @@ soccer,サッカー`;
       const isEnJa = vocabState.direction === 'en-ja';
       const text = isEnJa ? q.en : q.ja;
       const lang = isEnJa ? 'en-US' : 'ja-JP';
-
       if (!('speechSynthesis' in window)) {
         if (autoStartMicAfter) startVocabVoiceInput();
         return;
@@ -935,9 +1117,8 @@ soccer,サッカー`;
         utter.onend = triggerMic;
         utter.onerror = triggerMic;
         window.speechSynthesis.speak(utter);
-        // Fallback in case browser does not fire onend
         if (autoStartMicAfter) setTimeout(triggerMic, 1800);
-      } catch (e) {
+      } catch {
         if (autoStartMicAfter) startVocabVoiceInput();
       }
     }
@@ -969,14 +1150,10 @@ soccer,サッカー`;
         rec.interimResults = false;
         if (btn) btn.classList.add('pulse-mic', 'bg-rose-100', 'text-rose-600');
         if (status) status.classList.remove('hidden');
-
         rec.onresult = (e) => {
-          const transcript = e.results[0][0].transcript;
-          document.getElementById('vocabAnswerInput').value = transcript;
+          document.getElementById('vocabAnswerInput').value = e.results[0][0].transcript;
           stopVocabVoiceInput();
-          if (document.getElementById('vocabAutoAdvanceToggle')?.checked) {
-            checkVocabInputAnswer();
-          }
+          if (document.getElementById('vocabAutoAdvanceToggle')?.checked) checkVocabInputAnswer();
         };
         rec.onend = () => {
           vocabState.isListening = false;
@@ -990,42 +1167,27 @@ soccer,サッカー`;
     }
 
     function toggleVocabVoiceInput() {
-      if (vocabState.isListening) {
-        stopVocabVoiceInput();
-      } else {
-        startVocabVoiceInput();
-      }
+      if (vocabState.isListening) stopVocabVoiceInput();
+      else startVocabVoiceInput();
     }
 
     function startVocabTest() {
       const checkedIds = [...document.querySelectorAll('.vocab-unit-cb:checked')].map(el => el.value);
-      if (checkedIds.length === 0) {
-        showToast('出題する単元を1つ以上選んでください');
-        return;
-      }
+      if (checkedIds.length === 0) { showToast('出題する単元を1つ以上選んでください'); return; }
       let pool = [];
       vocabState.unitLabels = [];
       checkedIds.forEach(id => {
-        const def = UNIT_DEFS.find(u => u.id === id);
+        const def = VOCAB_UNIT_DEFS.find(u => u.id === id);
         if (def) vocabState.unitLabels.push(def.label);
         (vocabUnits[id] || []).forEach(item => pool.push({ ...item, unitLabel: def ? def.label : id }));
       });
       if (pool.length === 0) return;
-
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-      }
+      shuffleArray(pool);
       const reqCount = parseInt(document.getElementById('vocabCount').value, 10);
       vocabState.questions = pool.slice(0, Math.min(reqCount, pool.length));
       vocabState.direction = document.getElementById('vocabDirection').value;
-      vocabState.index = 0;
-      vocabState.exactCorrect = 0;
-      vocabState.altCorrect = [];
-      vocabState.wrongItems = [];
-      vocabState.elapsedSec = 0;
-      vocabState.locked = false;
-      vocabState.lastHistoryIdx = -1;
+      vocabState.index = 0; vocabState.exactCorrect = 0; vocabState.altCorrect = [];
+      vocabState.wrongItems = []; vocabState.elapsedSec = 0; vocabState.locked = false; vocabState.lastHistoryIdx = -1;
 
       document.getElementById('vocab-setup').classList.add('hidden');
       document.getElementById('vocab-results').classList.add('hidden');
@@ -1039,7 +1201,6 @@ soccer,サッカー`;
         const s = String(vocabState.elapsedSec % 60).padStart(2, '0');
         document.getElementById('vocabTimer').textContent = `${m}:${s}`;
       }, 1000);
-
       renderVocabQuestion();
     }
 
@@ -1048,8 +1209,7 @@ soccer,サッカー`;
       stopVocabVoiceInput();
       vocabState.locked = false;
       const q = vocabState.questions[vocabState.index];
-      const total = vocabState.questions.length;
-      document.getElementById('vocabProgress').textContent = `${vocabState.index + 1} / ${total}`;
+      document.getElementById('vocabProgress').textContent = `${vocabState.index + 1} / ${vocabState.questions.length}`;
       document.getElementById('vocabLiveScore').textContent = vocabState.exactCorrect + vocabState.altCorrect.length;
       document.getElementById('vocabCurrentUnit').textContent = q.unitLabel;
 
@@ -1064,12 +1224,8 @@ soccer,サッカー`;
 
       const autoSpeak = document.getElementById('vocabAutoSpeakToggle')?.checked;
       const autoAdvance = document.getElementById('vocabAutoAdvanceToggle')?.checked;
-
-      if (autoSpeak) {
-        speakCurrentVocab(!!autoAdvance);
-      } else if (autoAdvance) {
-        setTimeout(() => startVocabVoiceInput(), 150);
-      }
+      if (autoSpeak) speakCurrentVocab(!!autoAdvance);
+      else if (autoAdvance) setTimeout(() => startVocabVoiceInput(), 150);
     }
 
     function checkVocabInputAnswer() {
@@ -1111,12 +1267,9 @@ soccer,サッカー`;
       }
 
       document.getElementById('vocabLiveScore').textContent = vocabState.exactCorrect + vocabState.altCorrect.length;
-
       if (autoAdvance) {
         clearTimeout(vocabState.autoAdvanceTimer);
-        vocabState.autoAdvanceTimer = setTimeout(() => {
-          advanceVocabQuestion();
-        }, 620);
+        vocabState.autoAdvanceTimer = setTimeout(() => advanceVocabQuestion(), 620);
       }
     }
 
@@ -1134,11 +1287,8 @@ soccer,サッカー`;
       clearTimeout(vocabState.autoAdvanceTimer);
       stopVocabVoiceInput();
       vocabState.index++;
-      if (vocabState.index >= vocabState.questions.length) {
-        finishVocabTest(true);
-      } else {
-        renderVocabQuestion();
-      }
+      if (vocabState.index >= vocabState.questions.length) finishVocabTest(true);
+      else renderVocabQuestion();
     }
 
     function quitVocabTest() {
@@ -1169,48 +1319,38 @@ soccer,サッカー`;
       const passed = acc >= 90 && elapsed <= 180;
 
       if (saveHistoryFlag && vocabState.recordOfficial) {
-        const rec = {
+        vocabHistory.push({
           date: new Date().toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
           units: vocabState.unitLabels.join(', '),
-          score: correctTotal,
-          total,
-          accuracy: acc,
-          timeSec: elapsed,
-          passed
-        };
-        vocabHistory.push(rec);
+          score: correctTotal, total, accuracy: acc, timeSec: elapsed, passed
+        });
         vocabState.lastHistoryIdx = vocabHistory.length - 1;
         localStorage.setItem(STORAGE_KEYS.vocabHist, JSON.stringify(vocabHistory));
         document.getElementById('vocabSavedNote').textContent = '※正式テスト履歴に記録しました';
       } else if (saveHistoryFlag) {
         document.getElementById('vocabSavedNote').textContent = '※練習モードのため履歴には未記録です';
       }
-
-      updateResultsUI();
+      updateVocabResultsUI();
     }
 
-    function updateResultsUI() {
+    function updateVocabResultsUI() {
       const total = vocabState.questions.length;
       const correctTotal = vocabState.exactCorrect + vocabState.altCorrect.length;
       const acc = Math.round((correctTotal / Math.max(1, total)) * 100);
       const elapsed = Math.max(1, vocabState.elapsedSec);
       const m = String(Math.floor(elapsed / 60)).padStart(2, '0');
       const s = String(elapsed % 60).padStart(2, '0');
-      const avg = (elapsed / Math.max(1, total)).toFixed(1);
       const passed = acc >= 90 && elapsed <= 180;
 
       document.getElementById('vocabResScore').textContent = `${correctTotal}/${total} (${acc}%)`;
       document.getElementById('vocabResTime').textContent = `${m}:${s}`;
-      document.getElementById('vocabResAvg').textContent = `${avg}秒`;
+      document.getElementById('vocabResAvg').textContent = `${(elapsed / Math.max(1, total)).toFixed(1)}秒`;
 
       const badge = document.getElementById('vocabResultBadge');
-      if (passed) {
-        badge.className = 'text-sm font-bold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800';
-        badge.textContent = '合格（90%+ & 3分以内）';
-      } else {
-        badge.className = 'text-sm font-bold px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-800';
-        badge.textContent = '再挑戦（目標：90%+ & 3:00）';
-      }
+      badge.className = passed
+        ? 'text-sm font-bold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800'
+        : 'text-sm font-bold px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-800';
+      badge.textContent = passed ? '合格（90%+ & 3分以内）' : '再挑戦（目標：90%+ & 3:00）';
 
       if (vocabState.lastHistoryIdx >= 0 && vocabHistory[vocabState.lastHistoryIdx]) {
         vocabHistory[vocabState.lastHistoryIdx].score = correctTotal;
@@ -1225,20 +1365,9 @@ soccer,サッカー`;
       if (vocabState.altCorrect.length > 0) {
         altBox.classList.remove('hidden');
         vocabState.altCorrect.forEach(item => {
-          altList.innerHTML += `
-            <div class="p-3 flex items-center justify-between gap-3 text-sm">
-              <div>
-                <span class="font-bold">${item.q.en}</span>
-                <span class="text-slate-600 ml-2">模範: ${item.q.ja}</span>
-                <span class="text-amber-700 ml-2 text-xs">回答: ${item.userAns}</span>
-              </div>
-              <span class="text-xs font-bold text-amber-700 shrink-0">OK(別解)</span>
-            </div>
-          `;
+          altList.innerHTML += `<div class="p-3 flex items-center justify-between gap-3 text-sm"><div><span class="font-bold">${item.q.en}</span><span class="text-slate-600 ml-2">模範: ${item.q.ja}</span><span class="text-amber-700 ml-2 text-xs">回答: ${item.userAns}</span></div><span class="text-xs font-bold text-amber-700 shrink-0">OK(別解)</span></div>`;
         });
-      } else {
-        altBox.classList.add('hidden');
-      }
+      } else altBox.classList.add('hidden');
 
       const wrongBox = document.getElementById('vocabWrongBox');
       const wrongList = document.getElementById('vocabWrongList');
@@ -1246,97 +1375,363 @@ soccer,サッカー`;
       if (vocabState.wrongItems.length > 0) {
         wrongBox.classList.remove('hidden');
         vocabState.wrongItems.forEach((item, idx) => {
-          wrongList.innerHTML += `
-            <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-sm">
-              <div>
-                <span class="font-bold">${item.q.en}</span>
-                <span class="text-emerald-700 ml-2 font-semibold">${item.q.ja}</span>
-                <span class="text-rose-600 ml-2 text-xs">あなたの回答: ${item.userAns}</span>
-              </div>
-              <button onclick="promoteWrongToAlt(${idx})" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shrink-0">
-                OK(別解)にする
-              </button>
-            </div>
-          `;
+          wrongList.innerHTML += `<div class="p-3 flex flex-wrap items-center justify-between gap-2 text-sm"><div><span class="font-bold">${item.q.en}</span><span class="text-emerald-700 ml-2 font-semibold">${item.q.ja}</span><span class="text-rose-600 ml-2 text-xs">あなたの回答: ${item.userAns}</span></div><button onclick="promoteWrongToAlt(${idx})" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shrink-0">OK(別解)にする</button></div>`;
         });
-      } else {
-        wrongBox.classList.add('hidden');
-      }
+      } else wrongBox.classList.add('hidden');
     }
 
     function promoteWrongToAlt(idx) {
       const [item] = vocabState.wrongItems.splice(idx, 1);
       if (item) {
         vocabState.altCorrect.push(item);
-        updateResultsUI();
+        updateVocabResultsUI();
         showToast('正解（別解）に変更しました');
       }
     }
 
-    let speechStartTime = 0;
-    let speechTimerId = null;
-    function startSpeechSession() {
-      speechStartTime = Date.now();
-      clearInterval(speechTimerId);
-      document.getElementById('speechResult').textContent = '回答中... 話し終わったら「回答完了・WPM計算」を押してください。';
-      speechTimerId = setInterval(() => {
-        const sec = ((Date.now() - speechStartTime) / 1000).toFixed(1);
-        document.getElementById('speechTimer').textContent = `経過: ${sec}秒`;
+    /* ---------- Speech (Instant Translation) Logic ---------- */
+    function startSpeechTest() {
+      const checkedIds = [...document.querySelectorAll('.speech-unit-cb:checked')].map(el => el.value);
+      if (checkedIds.length === 0) { showToast('「単元管理」→「瞬間英作文」で例文を登録してください'); return; }
+      let pool = [];
+      speechState.unitLabels = [];
+      checkedIds.forEach(id => {
+        const def = SPEECH_UNIT_DEFS.find(u => u.id === id);
+        if (def) speechState.unitLabels.push(def.label);
+        (speechUnits[id] || []).forEach(item => pool.push({ ...item, unitLabel: def ? def.label : id }));
+      });
+      if (pool.length === 0) return;
+
+      shuffleArray(pool);
+      const reqCount = parseInt(document.getElementById('speechCount').value, 10);
+      speechState.questions = pool.slice(0, Math.min(reqCount, pool.length));
+      speechState.index = 0;
+      speechState.totalSec = 0;
+      speechState.totalWords = 0;
+
+      document.getElementById('speech-setup').classList.add('hidden');
+      document.getElementById('speech-results').classList.add('hidden');
+      document.getElementById('speech-running').classList.remove('hidden');
+      renderSpeechQuestion();
+    }
+
+    function renderSpeechQuestion() {
+      stopSpeechVoice();
+      speechState.locked = false;
+      const q = speechState.questions[speechState.index];
+      document.getElementById('speechProgress').textContent = `${speechState.index + 1} / ${speechState.questions.length}`;
+      document.getElementById('speechCurrentUnit').textContent = q.unitLabel;
+      document.getElementById('speechPrompt').textContent = q.ja;
+      document.getElementById('speechTranscript').value = '';
+      document.getElementById('speechFeedback').classList.add('hidden');
+
+      speechState.startTime = Date.now();
+      clearInterval(speechState.timerId);
+      speechState.timerId = setInterval(() => {
+        const sec = ((Date.now() - speechState.startTime) / 1000).toFixed(1);
+        document.getElementById('speechTimer').textContent = `⏱ ${sec}秒`;
       }, 100);
     }
-    function stopSpeechSession() {
-      clearInterval(speechTimerId);
-      if (!speechStartTime) return;
-      const sec = Math.max(0.5, (Date.now() - speechStartTime) / 1000);
-      document.getElementById('speechResult').textContent = `完了（${sec.toFixed(1)}秒）。130 WPM換算の目安語数: 約${Math.round(130 * (sec / 60))}語`;
-      speechStartTime = 0;
+
+    function stopSpeechVoice() {
+      if (speechState.recognition) {
+        try { speechState.recognition.stop(); } catch {}
+        speechState.recognition = null;
+      }
+      speechState.isListening = false;
+      const btn = document.getElementById('speechMicBtn');
+      const st = document.getElementById('speechVoiceStatus');
+      if (btn) btn.classList.remove('pulse-mic', 'bg-rose-100', 'text-rose-600');
+      if (st) st.classList.add('hidden');
+    }
+
+    function toggleSpeechVoice() {
+      if (speechState.isListening) { stopSpeechVoice(); return; }
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) { showToast('このブラウザは音声入力に対応していません'); return; }
+      try {
+        const rec = new SpeechRec();
+        speechState.recognition = rec;
+        speechState.isListening = true;
+        rec.lang = 'en-US';
+        rec.continuous = true;
+        rec.interimResults = true;
+        document.getElementById('speechMicBtn').classList.add('pulse-mic', 'bg-rose-100', 'text-rose-600');
+        document.getElementById('speechVoiceStatus').classList.remove('hidden');
+        rec.onresult = (e) => {
+          let txt = '';
+          for (let i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript + ' ';
+          document.getElementById('speechTranscript').value = txt.trim();
+        };
+        rec.onend = () => stopSpeechVoice();
+        rec.start();
+      } catch { stopSpeechVoice(); }
+    }
+
+    function finishSpeechItem() {
+      if (speechState.locked) return;
+      speechState.locked = true;
+      clearInterval(speechState.timerId);
+      stopSpeechVoice();
+
+      const sec = Math.max(0.5, (Date.now() - speechState.startTime) / 1000);
+      const userTxt = document.getElementById('speechTranscript').value.trim();
+      const q = speechState.questions[speechState.index];
+      const words = (userTxt || q.en).split(/\s+/).filter(Boolean).length;
+      const wpm = Math.round(words / (sec / 60));
+
+      speechState.totalSec += sec;
+      speechState.totalWords += words;
+
+      document.getElementById('speechItemWpm').textContent = `速度: ${wpm} WPM（${sec.toFixed(1)}秒 / ${words}語）`;
+      document.getElementById('speechModelEn').textContent = q.en;
+      document.getElementById('speechFeedback').classList.remove('hidden');
+    }
+
+    function nextSpeechQuestion() {
+      speechState.index++;
+      if (speechState.index >= speechState.questions.length) finishSpeechTest();
+      else renderSpeechQuestion();
+    }
+
+    function quitSpeechTest() {
+      clearInterval(speechState.timerId);
+      stopSpeechVoice();
+      backToSpeechSetup();
+    }
+
+    function backToSpeechSetup() {
+      document.getElementById('speech-running').classList.add('hidden');
+      document.getElementById('speech-results').classList.add('hidden');
+      document.getElementById('speech-setup').classList.remove('hidden');
+    }
+
+    function finishSpeechTest() {
+      clearInterval(speechState.timerId);
+      stopSpeechVoice();
+      document.getElementById('speech-running').classList.add('hidden');
+      document.getElementById('speech-results').classList.remove('hidden');
+
+      const avgWpm = Math.round(speechState.totalWords / Math.max(0.01, speechState.totalSec / 60));
+      const passed = avgWpm >= 130;
+
+      document.getElementById('speechResWpm').textContent = `${avgWpm} WPM`;
+      document.getElementById('speechResCount').textContent = `${speechState.questions.length}問`;
+      document.getElementById('speechResTime').textContent = `${speechState.totalSec.toFixed(1)}秒`;
+
+      const badge = document.getElementById('speechResultBadge');
+      badge.className = passed
+        ? 'text-sm font-bold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800'
+        : 'text-sm font-bold px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-800';
+      badge.textContent = passed ? '目標達成（WPM 130+）' : '再挑戦（目標：WPM 130）';
+
+      if (speechState.recordOfficial) {
+        speechHistory.push({
+          date: new Date().toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
+          units: speechState.unitLabels.join(', '),
+          wpm: avgWpm,
+          count: speechState.questions.length,
+          timeSec: Math.round(speechState.totalSec),
+          passed
+        });
+        localStorage.setItem(STORAGE_KEYS.speechHist, JSON.stringify(speechHistory));
+        document.getElementById('speechSavedNote').textContent = '※正式テスト履歴に記録しました';
+      } else {
+        document.getElementById('speechSavedNote').textContent = '※練習モードのため履歴には未記録です';
+      }
+    }
+
+    /* ---------- History & Charts ---------- */
+    function switchHistoryType(type) {
+      currentHistoryType = type;
+      document.getElementById('histTabVocab').className = type === 'vocab'
+        ? 'px-4 py-1.5 rounded-lg text-sm font-bold bg-orange-500 text-white'
+        : 'px-4 py-1.5 rounded-lg text-sm font-bold bg-slate-100 text-slate-600';
+      document.getElementById('histTabSpeech').className = type === 'speech'
+        ? 'px-4 py-1.5 rounded-lg text-sm font-bold bg-orange-500 text-white'
+        : 'px-4 py-1.5 rounded-lg text-sm font-bold bg-slate-100 text-slate-600';
+      updateHistoryUnitFilter();
+      renderHistory();
+    }
+
+    function updateHistoryUnitFilter() {
+      const sel = document.getElementById('historyUnitFilter');
+      if (!sel) return;
+      const list = currentHistoryType === 'vocab' ? vocabHistory : speechHistory;
+      const uniqueUnits = [...new Set(list.map(h => h.units).filter(Boolean))];
+      const prev = sel.value;
+      sel.innerHTML = `<option value="ALL">すべての単元</option>`;
+      uniqueUnits.forEach(u => {
+        sel.innerHTML += `<option value="${u}">${u}</option>`;
+      });
+      sel.value = uniqueUnits.includes(prev) ? prev : 'ALL';
+    }
+
+    function deleteHistoryItem(origIdx) {
+      const isVocab = currentHistoryType === 'vocab';
+      if (!confirm('この履歴を1件削除しますか？')) return;
+      if (isVocab) {
+        vocabHistory.splice(origIdx, 1);
+        localStorage.setItem(STORAGE_KEYS.vocabHist, JSON.stringify(vocabHistory));
+      } else {
+        speechHistory.splice(origIdx, 1);
+        localStorage.setItem(STORAGE_KEYS.speechHist, JSON.stringify(speechHistory));
+      }
+      updateHistoryUnitFilter();
+      renderHistory();
+      showToast('履歴を削除しました');
     }
 
     function renderHistory() {
+      const thead = document.getElementById('historyTableHead');
       const tbody = document.getElementById('historyTableBody');
       tbody.innerHTML = '';
-      [...vocabHistory].reverse().forEach(h => {
-        const m = String(Math.floor(h.timeSec / 60)).padStart(2, '0');
-        const s = String(h.timeSec % 60).padStart(2, '0');
-        tbody.innerHTML += `
-          <tr>
-            <td class="py-2 pr-3 whitespace-nowrap text-xs text-slate-600">${h.date}</td>
-            <td class="py-2 pr-3 text-xs">${h.units}</td>
-            <td class="py-2 pr-3 font-bold">${h.score}/${h.total} (${h.accuracy}%)</td>
-            <td class="py-2 pr-3 text-xs">${m}:${s}</td>
-            <td class="py-2">${h.passed ? '<span class="text-xs font-bold text-emerald-700">合格</span>' : '<span class="text-xs font-bold text-rose-600">再挑戦</span>'}</td>
-          </tr>
-        `;
-      });
+
+      const isVocab = currentHistoryType === 'vocab';
+      const fullList = isVocab ? vocabHistory : speechHistory;
+      const filterVal = document.getElementById('historyUnitFilter')?.value || 'ALL';
+
+      const indexedFiltered = fullList
+        .map((item, origIdx) => ({ item, origIdx }))
+        .filter(({ item }) => filterVal === 'ALL' || item.units === filterVal);
+
+      if (isVocab) {
+        thead.innerHTML = `<tr class="border-b border-slate-200 text-xs text-slate-500"><th class="py-2 pr-3">日時</th><th class="py-2 pr-3">単元</th><th class="py-2 pr-3">スコア</th><th class="py-2 pr-3">時間</th><th class="py-2 pr-3">判定</th><th class="py-2 text-right">操作</th></tr>`;
+        [...indexedFiltered].reverse().forEach(({ item: h, origIdx }) => {
+          const m = String(Math.floor(h.timeSec / 60)).padStart(2, '0');
+          const s = String(h.timeSec % 60).padStart(2, '0');
+          tbody.innerHTML += `
+            <tr>
+              <td class="py-2 pr-3 whitespace-nowrap text-xs text-slate-600">${h.date}</td>
+              <td class="py-2 pr-3 text-xs">${h.units}</td>
+              <td class="py-2 pr-3 font-bold">${h.score}/${h.total} (${h.accuracy}%)</td>
+              <td class="py-2 pr-3 text-xs">${m}:${s}</td>
+              <td class="py-2 pr-3">${h.passed ? '<span class="text-xs font-bold text-emerald-700">合格</span>' : '<span class="text-xs font-bold text-rose-600">再挑戦</span>'}</td>
+              <td class="py-2 text-right"><button onclick="deleteHistoryItem(${origIdx})" class="text-xs text-rose-500 hover:underline font-semibold">削除</button></td>
+            </tr>`;
+        });
+      } else {
+        thead.innerHTML = `<tr class="border-b border-slate-200 text-xs text-slate-500"><th class="py-2 pr-3">日時</th><th class="py-2 pr-3">単元</th><th class="py-2 pr-3">平均 WPM</th><th class="py-2 pr-3">問題数 / 時間</th><th class="py-2 pr-3">判定</th><th class="py-2 text-right">操作</th></tr>`;
+        [...indexedFiltered].reverse().forEach(({ item: h, origIdx }) => {
+          tbody.innerHTML += `
+            <tr>
+              <td class="py-2 pr-3 whitespace-nowrap text-xs text-slate-600">${h.date}</td>
+              <td class="py-2 pr-3 text-xs">${h.units}</td>
+              <td class="py-2 pr-3 font-bold">${h.wpm} WPM</td>
+              <td class="py-2 pr-3 text-xs">${h.count}問 / ${h.timeSec}秒</td>
+              <td class="py-2 pr-3">${h.passed ? '<span class="text-xs font-bold text-emerald-700">達成</span>' : '<span class="text-xs font-bold text-rose-600">再挑戦</span>'}</td>
+              <td class="py-2 text-right"><button onclick="deleteHistoryItem(${origIdx})" class="text-xs text-rose-500 hover:underline font-semibold">削除</button></td>
+            </tr>`;
+        });
+      }
 
       const ctx = document.getElementById('historyChart');
       if (!ctx) return;
       if (historyChartInstance) historyChartInstance.destroy();
-      historyChartInstance = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: vocabHistory.map(h => h.date),
-          datasets: [{
-            label: '正答率 (%)',
-            data: vocabHistory.map(h => h.accuracy),
-            borderColor: '#f97316',
-            backgroundColor: 'rgba(249,115,22,0.12)',
-            fill: true,
-            tension: 0.3
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: { y: { min: 0, max: 100 } }
-        }
-      });
+
+      const chartItems = indexedFiltered.map(x => x.item);
+      const labels = chartItems.map(h => h.date);
+
+      if (isVocab) {
+        historyChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: '正答率 (%)',
+                data: chartItems.map(h => h.accuracy),
+                yAxisID: 'yAcc',
+                borderColor: '#f97316',
+                backgroundColor: 'rgba(249,115,22,0.12)',
+                fill: true,
+                tension: 0.3
+              },
+              {
+                label: '所要時間 (秒)',
+                data: chartItems.map(h => h.timeSec),
+                yAxisID: 'yTime',
+                borderColor: '#0284c7',
+                backgroundColor: 'transparent',
+                borderDash: [5, 4],
+                tension: 0.3
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              tooltip: {
+                callbacks: {
+                  title: (items) => {
+                    const h = chartItems[items[0].dataIndex];
+                    return `${h.date} | ${h.units}`;
+                  },
+                  afterBody: (items) => {
+                    const h = chartItems[items[0].dataIndex];
+                    const m = String(Math.floor(h.timeSec / 60)).padStart(2, '0');
+                    const s = String(h.timeSec % 60).padStart(2, '0');
+                    return `スコア: ${h.score}/${h.total} (${m}:${s}) ・ ${h.passed ? '合格' : '再挑戦'}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              yAcc: { type: 'linear', position: 'left', min: 0, max: 100, title: { display: true, text: '正答率 (%)' } },
+              yTime: { type: 'linear', position: 'right', min: 0, suggestedMax: 200, grid: { drawOnChartArea: false }, title: { display: true, text: '所要時間 (秒)' } }
+            }
+          }
+        });
+      } else {
+        historyChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [{
+              label: '平均速度 (WPM)',
+              data: chartItems.map(h => h.wpm),
+              borderColor: '#f97316',
+              backgroundColor: 'rgba(249,115,22,0.12)',
+              fill: true,
+              tension: 0.3
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              tooltip: {
+                callbacks: {
+                  title: (items) => {
+                    const h = chartItems[items[0].dataIndex];
+                    return `${h.date} | ${h.units}`;
+                  },
+                  afterBody: (items) => {
+                    const h = chartItems[items[0].dataIndex];
+                    return `${h.count}問 / ${h.timeSec}秒 ・ ${h.passed ? '達成' : '再挑戦'}`;
+                  }
+                }
+              }
+            },
+            scales: { y: { min: 0, suggestedMax: 160, title: { display: true, text: 'WPM' } } }
+          }
+        });
+      }
     }
 
-    function clearHistory() {
-      if (!confirm('履歴をすべて削除しますか？')) return;
-      vocabHistory = [];
-      localStorage.setItem(STORAGE_KEYS.vocabHist, '[]');
+    function clearCurrentHistory() {
+      const isVocab = currentHistoryType === 'vocab';
+      if (!confirm(`${isVocab ? '英単語' : '瞬間英作文'}の履歴をすべて削除しますか？`)) return;
+      if (isVocab) {
+        vocabHistory = [];
+        localStorage.setItem(STORAGE_KEYS.vocabHist, '[]');
+      } else {
+        speechHistory = [];
+        localStorage.setItem(STORAGE_KEYS.speechHist, '[]');
+      }
+      updateHistoryUnitFilter();
       renderHistory();
       showToast('履歴を削除しました');
     }
