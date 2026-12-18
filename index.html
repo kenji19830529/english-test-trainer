@@ -402,13 +402,14 @@
       { id: '600_p1',   label: '600 Level - Part 1' },
       { id: '600_p2',   label: '600 Level - Part 2' },
       { id: '700_p1',   label: '700 Level - Part 1' },
+      { id: '700_p2',   label: '700 Level - Part 2' },
       { id: '800_p1',   label: '800 Level - Part 1' },
       { id: '800_p2',   label: '800 Level - Part 2' },
-      { id: '900_p1',   label: '900 Level - Part 1' },
-      { id: '990_p1',   label: '990 Level - Part 1' }
+      { id: '990_p1',   label: '990 Level - Part 1' },
+      { id: '990_p2',   label: '990 Level - Part 2' }
     ];
 
-const SPEECH_UNIT_DEFS = [
+    const SPEECH_UNIT_DEFS = [
       { id: 'sp_basic1_p1', label: 'Basic 1 - Part 1' },
       { id: 'sp_basic1_p2', label: 'Basic 1 - Part 2' },
       { id: 'sp_basic1_p3', label: 'Basic 1 - Part 3' },
@@ -423,7 +424,8 @@ const SPEECH_UNIT_DEFS = [
       { id: 'sp_biz2_p3',   label: 'Business 2 - Part 3' }
     ];
 
-    const DEFAULT_ENTRY_P1 = `already,すでに
+    const DEFAULT_VOCAB_DATA = {
+      entry_p1: `already,すでに
 become,~になる
 difficult,難しい
 few,少数の
@@ -841,7 +843,4451 @@ shrine,神社
 singer,歌手
 smartphone,スマートフォン
 snowy,雪に覆われた
-soccer,サッカー`;
+soccer,サッカー`,
+      entry_p2: `soup,スープ
+sport,スポーツ
+stomachache,腹痛
+student,学生
+suitcase,スーツケース
+sunshine,日光
+surf,サーフィンをする
+sweet,甘い
+taxi,タクシー
+teacher,先生
+telephone,電話
+there,そこに[で]
+tonight,今夜
+TV,テレビ
+under,~の下
+volleyball,バレーボール
+weak,弱い
+what,何
+where,どこで[に、へ]
+which,どれ
+window,窓
+woman,女性
+year,年度
+ago,前に
+along,~に沿って
+apartment,アパート
+artist,芸術家
+blood,血
+bone,骨
+bottle,ボトル
+camp,キャンプ
+Christmas,クリスマス
+church,教会
+classroom,教室
+clock,時計
+coin,硬貨
+color,色
+couple,いくつか
+cup,カップ
+die,死ぬ
+dollar,ドル
+east,東
+fat,分厚い
+flow,流れ
+foolish,愚かな、ばかげた
+gas,ガソリン、ガス
+gate,門
+god,神
+gun,銃
+healthy,健康な
+history,歴史
+homestay,ホームステイ
+impossible,不可能な
+impression,印象
+knife,ナイフ
+lovely,魅力的な
+May,5月
+newspaper,新聞
+north,北
+notebook,ノート
+off,外れて
+pattern,傾向
+pocket,ポケット
+pond,池
+racket,ラケット
+rainbow,虹
+rocket,ロケット
+soldier,軍人
+someone,誰か
+south,南
+stranger,知らない人
+surprise,~を驚かす
+surprising,驚くべき
+trick,~をだます
+type,種類
+up,~の上へ[に]
+wedding,結婚式
+west,西
+whose,だれの
+why,なぜ
+wind,風
+wood,木材
+wrap,~を包む
+a.m.,午前
+afternoon,午後
+am,~だ、~である(beの一人称)
+America,アメリカ合衆国
+anything,何か
+anytime,いつでも
+are,~だ、~である(beの二人称)
+around,およそ
+bacteria,細菌
+beef,牛肉
+bell,ベル
+beside,~のそばに
+best,最もよい
+bird,鳥
+blossom,花
+blue,青い
+British,英国人
+brother,兄弟
+café,カフェ
+cake,ケーキ
+camel,ラクダ
+car,自動車
+cat,ネコ
+CD,CD
+chicken,鶏肉
+chocolate,チョコレート
+chorus,コーラス
+cicada,セミ
+collection,収集品
+cookie,クッキー
+could,~できた
+cream,クリーム
+dad,父さん
+department store,百貨店、デパート
+dog,イヌ
+dolphin,イルカ
+drama,演劇
+dress,ドレス
+drill,訓練
+driver,運転する人
+ear,耳
+egg,卵
+evening,夕方
+everyday,日常の
+everyone,全員
+everything,すべてのこと
+exam,試験
+eye,目
+father,父
+finger,指
+first,最初の
+fish,魚
+food,食品
+foot,足
+football,フットボール
+foreigner,外国人
+fry,揚げる
+ghost,幽霊
+goodbye,さようなら
+graduation,卒業
+gram,グラム
+grammar,文法
+grandfather,祖父
+grandma,おばあちゃん
+grandmother,祖母
+grandparent,祖父/祖母
+graph,図表
+gray,灰色の
+guitar,ギター
+hair,髪の毛
+Hawaii,ハワイ
+he,彼
+hello,こんにちは
+her,彼女の
+hi,やあ
+him,彼に
+his,彼の
+hunt,狩りをする
+husband,夫
+I,私
+ink,インク
+is,~だ、~である(beの三人称)
+it,それ
+itself,それ自身
+jacket,上着
+joke,冗談
+juice,ジュース
+kick,ける
+kilometer,キロメートル
+koala,コアラ
+leader,リーダー
+leg,脚
+lily,ユリ
+lion,ライオン
+liter,リットル
+living,生計
+London,ロンドン
+loudly,大きな音で
+magic,魔法
+mask,隠す
+massage,マッサージ
+me,私に
+meat,肉
+menu,メニュー
+mile,マイル
+mom,お母さん
+more,それ以上の
+most,最も
+mother,母
+mouth,口
+Mr.,~さん（男性）
+Mrs.,~さん（女性）
+Ms.,~さん（女性）
+my,私の
+myself,私自身
+neck,首
+noodle,麺
+nose,鼻
+nothing,何も〜ない
+oh,あっ
+OK,わかった
+Olympic,オリンピック
+orange,オレンジ
+orchestra,オーケストラ
+our,私たちの
+p.m.,午後
+palace,宮殿
+panda,パンダ
+parent,親
+penguin,ペンギン
+piano,ピアノ
+popcorn,ポップコーン
+post office,郵便局
+potato,ジャガイモ
+prefecture,県
+quietly,静かに
+red,赤い
+reporter,記者
+rice,米
+rugby,ラグビー
+runner,ランナー
+safely,安全に
+satellite,衛星
+shall,~しましょうか(I, weともに疑問形で使用)
+shark,サメ
+she,彼女は
+shoe[s],靴
+sister,姉/妹
+skate,スケートをする
+ski,スキーをする
+slowly,ゆっくり
+snack,軽食
+something,何か
+speaker,話している人
+spring,春
+staff,スタッフ
+stamp,スタンプ
+summer,夏
+sweater,セーター
+tea,茶
+tennis,テニス
+that,あの
+their,彼らの
+them,それらに[を]
+themselves,彼ら自身
+these,これらの
+they,彼らは
+this,この
+those,それらの
+title,肩書
+tooth,歯
+traveler,旅行者
+truck,トラック
+tunnel,トンネル
+us,私たち(を/に)
+week,週
+weekend,週末
+who,だれ
+wife,妻
+winner,優勝者、勝者
+winter,冬
+wool,羊毛
+worse,より悪い
+worst,最も悪い
+would,~したい
+writer,作家
+yard,庭
+yellow,黄色の
+yes,はい
+you,あなた
+your,あなたの
+yours,あなたのもの
+yourself,あなた自身
+Africa,アフリカ
+American,アメリカ人
+ant,アリ
+anyone,誰か
+apart,離れた
+April,4月
+Asia,アジア
+August,8月
+aunt,おば
+Australia,オーストラリア
+badly,ひどく
+banana,バナナ
+bee,ハチ
+black,黒い
+bread,パン
+brown,茶色の
+button,ボタン
+Canada,カナダ
+candle,ろうそく
+cave,洞窟
+China,中国
+Chinese,中国語、中国人
+chopsticks,箸
+coat,コート
+corn,トウモロコシ
+cousin,いとこ
+cow,牛
+December,12月
+elder,年上の
+engine,エンジン
+England,イングランド
+English,英語
+eraser,消しゴム
+Europe,ヨーロッパ
+February,2月
+fence,柵
+film,映画
+France,フランス
+French,フランス語
+Friday,金曜日
+fruit,果物
+German,ドイツ語
+Germany,ドイツ
+gold,金色の
+green,緑の
+happily,幸せに
+hat,帽子
+hero,英雄
+high school,高等学校
+hometown,故郷
+horse,馬
+hundred,百
+image,画像
+India,インド
+insect,虫
+Italy,イタリア
+its,その
+January,1月
+Japan,日本
+July,7月
+June,6月
+junior high school,中学校
+king,王
+kite,凧
+kitten,子ネコ
+Korea,韓国
+lemon,レモン
+March,3月
+meter,メートル
+milk,牛乳
+mirror,鏡
+Monday,月曜日
+monkey,サル
+mouse,ネズミ
+nest,巣
+New Zealand,ニュージーランド
+nobody,誰も
+November,11月
+nowhere,どこにも〜ない
+October,10月
+ourselves,私たち自身を[に]
+peaceful,穏やかな
+false,誤った
+coffee,コーヒー
+pilot,パイロット
+pink,ピンクの
+plenty,十分な
+poem,詩
+Post-it,ポストイット
+queen,女王
+rabbit,ウサギ
+rain forest,熱帯雨林
+robot,ロボット
+salt,塩
+sand,砂
+Saturday,土曜日
+second,秒
+September,9月
+sheep,ヒツジ
+shell,殻
+shirt,ワイシャツ
+silver,銀の
+snake,ヘビ
+son,息子
+soybean,大豆
+spaceship,宇宙船
+Spanish,スペイン語、スペイン人
+sugar,砂糖
+Sunday,日曜日
+T-shirt,Tシャツ
+Thursday,木曜日
+till,~まで
+toilet,トイレ
+toward,~の方へ
+trumpet,トランペット
+Tuesday,火曜日
+turtle,カメ
+uncle,おじ
+valley,谷
+we,私たちは
+Wednesday,水曜日
+white,白い
+wine,ワイン
+wow,うわあ
+yawn,あくびをする
+yeah,うん
+accent,なまり
+apple,リンゴ
+balloon,ゴム風船
+basket,かご
+bathroom,お手洗い
+cage,おり
+drum,太鼓
+lamp,ランプ
+necklace,ネックレス
+sandwich,サンドイッチ
+sofa,ソファー
+towel,タオル
+tray,トレイ
+violin,バイオリン
+waiter,男性の接客係
+website,ホームページ
+windy,風の強い`,
+      basic_p1: `agree,同意する
+create,~を創造する
+introduce,~を紹介する
+appear,現れる
+recently,最近
+hold,~を行う
+leave,出発する
+add,~を加える
+earn,~（お金）を稼ぐ
+explain,~を説明する
+own,~を所有する
+share,~を共有する
+lead,~につながる
+return,~を戻す
+crowd,群衆
+tour,見学
+continue,~を続ける
+purpose,目的
+interview,面接
+develop,~を作り出す
+fit,ぴったり合うこと、適合
+guess,~だと思う
+decide,~を決める
+prepare,~を準備する
+receive,~を受け取る
+follow,~の後についていく
+respect,尊敬
+place,~を出す
+discuss,~を話し合う
+lift,~を持ち上げる
+reach,~に連絡を取る
+traffic,交通の
+common,一般的な
+result,結果として生じる
+cafeteria,食堂
+collect,~を集める
+matter,事柄
+support,~を支援する
+actually,実際に[は]、実は
+serious,深刻な
+subject,話題、主題
+probably,おそらく
+invite,~を招待する
+close,近い
+save,~を蓄える
+reason,理由
+break,休憩
+field,分野
+information,情報
+miss,~を逃す
+wear,~を着る
+move,~を動かす
+borrow,~を借りる
+copy,(本、雑誌等の)写し
+park,~(車)を停める
+suggest,~を提案する
+whole,全部の
+report,~を報告する
+once,いったん~すれば、ひとたび~すれば
+design,デザイン
+clerk,店員
+effort,努力
+medicine,薬
+reply,返答する
+several,いくつかの、数名の
+president,社長、議長
+excuse,~を許す
+expensive,高価な
+produce,農産物
+proud,誇りとしている
+different,違う
+spend,~（お金や時間）を使う
+remember,~を覚えている
+abroad,海外に
+join,~に参加する
+opinion,意見
+boring,退屈な
+practice,実行、実践
+check,~を確かめる
+plant,工場
+wonder,あれこれ思いめぐらす
+knowledge,知識
+fill,~を満たす
+cross,~を横断する
+change,~を変える
+either,AかBかどちらか
+equal,同じ
+carry,~を持ち運ぶ
+pay,~に支払いをする
+total,合計
+however,しかしながら
+hardly,ほとんど〜ない
+possible,可能な
+study,研究
+garbage,ゴミ
+clear,明確な、明瞭な
+complain,文句を言う
+suffer,苦しむ
+imagine,~を想像する
+fair,縁日、バザー
+forward,~に転送する
+promise,~を約束する
+seem,~のように思える
+happen,起こる
+anyway,とにかく
+enter,~に入る
+interested,興味がある
+let,~させる
+stay,滞在
+enough,十分な
+problem,問題
+quite,かなり
+thick,厚い
+work,働く
+business,商売
+chance,機会
+choose,~を選ぶ
+custom,慣習
+discover,~を発見する
+final,最終的な
+grow,育つ
+memory,記憶力
+moment,瞬間
+paper,書類
+right,正しい
+sound,(見聞きして)~のように思える
+taste,味わう
+line,行、セリフ
+bottom,底
+even,~でさえ
+helpful,役立つ
+human,人間の
+popular,人気の
+rule,規則
+find,~を見つける
+nervous,不安で
+belong,~に属する
+effect,効果
+empty,空の
+daily,毎日の
+prize,賞
+professor,教授
+rise,上がる
+terrible,ひどい
+example,例
+law,法律
+welcome,~を歓迎する
+trouble,心配、悩み
+control,~を管理する
+direct,~に道案内をする
+part,一部
+arrive,到着する
+important,重要な
+international,国際的な
+sure,確かな
+surprised,驚いた
+cheer,~を元気づける
+mean,~を意味する
+worry,心配する
+topic,話題
+almost,ほとんど
+also,~もまた
+believe,~を信じる
+bright,明るい
+bring,~を持ってくる
+draw,~を描く
+factory,工場
+wrong,誤っている
+date,日付
+certainly,確かに
+weather,天気
+brave,勇敢な
+care,注意、用心
+desert,砂漠
+minute,分
+pain,痛み
+smell,~のにおいを感じる
+busy,忙しい
+both,AもBも両方とも
+ready,準備ができて
+room,空間、場所
+wish,望む
+absent,欠席して
+act,務める
+afraid,恐れている
+climb,~を登る
+delicious,とてもおいしい
+energy,エネルギー
+far,遠い
+lend,~を貸す
+pass,~を通り過ぎる
+program,プログラム
+real,本物の
+ride,~に乗る
+holiday,休暇
+story,話
+corner,かど
+perfect,完全な
+favorite,お気に入りの
+flight,フライト
+main,主要な
+meet,~を満たす
+perhaps,たぶん
+price,値段
+quickly,すばやく
+brain,頭脳
+perform,~を遂行する
+sense,感覚
+record,記録
+interest,興味
+native,出身の
+skill,技術
+area,地域
+case,場合
+education,教育
+foreign,外国の
+shape,形
+party,グループ
+personal,個人的な
+cloth,布
+hurt,~を傷つける
+job,仕事
+thin,薄い
+turn,曲がる
+twice,2回
+kind,種類
+gym,ジム
+internet,インターネット
+recycle,~を再利用する
+thirsty,のどの乾いた
+company,会社
+count,~を数える
+dangerous,危険な
+event,出来事
+famous,有名な
+farm,農場
+future,未来
+glad,うれしい
+hear,~が聞こえる
+hide,~を隠す
+lose,~を失う
+nature,自然
+photograph,~を写真に撮る
+play,劇
+space,場所、座席
+still,まだ
+style,様式、やり方、スタイル
+understand,~を理解する
+warm,暖かい
+win,勝つ
+vacation,休暇
+suddenly,突然
+able,~できる
+basic,根本的な
+burn,~を燃やす
+circle,円
+dish,料理
+else,その他に
+hall,ホール
+loud,(音が)大きい
+noise,騒音
+rather,かなり
+theater,劇場
+usually,普段
+normal,通常の
+middle,真ん中
+destroy,~を打ち砕く
+disappear,消える
+escape,逃げる
+habit,癖
+injure,~を痛める、傷つける
+lay,~を置く
+shop,店
+succeed,成功する
+treasure,~を大事にする
+usual,通常の
+meal,食事
+ceremony,式典
+drive,運転する
+attack,~を襲う
+fact,事実
+finally,ついに、ようやく
+marry,~と結婚する
+pleasure,喜び
+police,警察
+protect,~を保護する
+solar,太陽光を利用した
+ahead,前に
+feed,~に食事を与える
+guest,招待客
+medical,医療の
+nation,国
+society,社会
+tradition,伝統
+weight,体重、重さ
+house,~を収容する
+chair,~の議長を務める
+useful,役立つ
+trash,ゴミ
+cancer,癌
+electricity,電気
+market,~を市場に出す
+stick,~をくっつける
+while,~する間
+list,リスト
+round,一巡
+earthquake,地震
+climate,気候
+stair,階段
+completely,完全に
+alone,ただ1人で
+back,後ろ
+build,~を建てる
+century,1世紀
+cut,~を切る
+earth,地球
+end,終わる
+gift,才能
+group,グループ
+half,半分
+help,~を助ける
+housework,家事
+knock,ノックする
+language,言語
+less,より少なく
+letter,手紙
+luck,幸運
+mind,心、知性、知力
+power,電力
+safe,安全な
+sell,~を売る
+sheet,シーツ
+shout,叫ぶ
+shy,恥ずかしがりの
+stand,立つ
+symbol,象徴
+university,大学
+way,方法
+museum,博物館
+headache,頭痛
+purse,ハンドバッグ
+away,離れて
+careful,気をつける
+fall,下降する
+fan,扇風機
+festival,祭り
+fly,飛ぶ`,
+      basic_p2: `free,無料の
+grade,成績
+ground,地面、地表
+key,鍵
+live,生の
+meeting,会議
+name,名前
+narrow,狭い
+office,事務所
+often,よく
+open,開いている
+other,別の
+piece,1個、1枚
+pretty,かわいい
+send,~を送る
+sight,視野、視界
+sorry,気の毒だ、残念だ
+steal,盗む
+top,首位の
+walk,歩く
+word,単語
+message,メッセージ
+bear,クマ
+junior,下位の
+block,~をふさぐ
+carefully,慎重に
+easily,簡単に
+floor,床
+later,後で、後ほど
+plastic,ビニールの
+point,指す
+repeat,繰り返す
+roof,屋根
+science,科学
+service,接客
+storm,嵐
+system,制度
+tear,~を引き裂く
+question,質問
+boil,~を沸かす
+communication,意思疎通
+fire,くびにする
+fortune,大金
+mild,(程度の)軽い
+national,国立の、国の、国民の
+natural,自然な
+officer,役人
+passport,パスポート
+planet,惑星
+railway,鉄道
+set,~を整える
+speech,演説
+wheelchair,車いす
+hour,時間
+visitor,訪問者
+air,空気
+stage,ステージ
+beat,~を打ち負かす
+choice,選択
+during,~の間
+seat,座席
+since,~以来
+tournament,トーナメント
+train,列車
+voice,声
+advice,助言
+print,~を印刷する
+tourist,観光客
+sometime,いつか
+map,地図
+safety,安全性
+entrance,入口
+communicate,連絡を取り合う
+courage,勇気
+technology,技術
+tool,道具
+stuff,~を詰め込む
+plan,計画
+adult,大人
+bit,少し
+central,中心の
+class,クラス
+clever,賢い
+danger,危機
+daughter,娘
+death,死亡
+fear,恐怖感
+heat,熱
+honest,正直な
+mark,~を記す
+meaning,意味
+mix,~を混ぜる
+shoot,撃つ
+shut,~を閉める
+single,たった一つの
+slide,~を滑らせる
+smart,頭のよい
+tail,尾
+will,意思
+wing,棟
+across,~を横切って
+exciting,(人を)わくわくさせる
+against,~に反対して
+among,(3つ以上の漠然としたもの)の間
+astronaut,宇宙飛行士
+because,~なので
+behind,~の後ろに
+between,~の間
+hate,ひどく嫌う
+joy,喜び
+least,もっとも~ない
+ocean,海
+passage,通路
+really,本当は
+sentence,文
+shake,~を振る
+stupid,ばかな
+swallow,飲み込む
+table,テーブル
+temple,寺院
+test,試験
+uniform,ユニフォーム
+wall,壁
+awake,目が覚める
+base,底、(山の)ふもと
+below,~より下に[の]
+colorful,色彩豊かな
+dislike,~が嫌いである
+down,~の下へ[に]
+friendly,親しみやすい
+guide,~を案内する
+if,もし~するなら
+machine,機械
+percent,パーセント
+rush,急ぐこと
+scene,現場
+smooth,なめらかな
+star,星
+when,~する時
+without,~なしに
+generation,世代
+near,~の近くに
+arm,腕
+coal,石炭
+disagree,意見が合わない
+neighbor,近所の人
+race,競争する
+score,得点する
+spirit,精神
+airplane,飛行機
+bench,ベンチ
+tiny,ごく小さい
+anxious,不安な
+blow,吹く
+elementary,初歩の
+exist,存在する
+freedom,自由
+powerful,影響力のある
+spare,予備の、余分の
+speed,スピード、速度
+thought,考え
+violent,乱暴な
+social,社会の
+alphabet,アルファベット
+dust,土ほこり
+elderly,年配の
+fever,熱
+heaven,天国
+plate,皿
+relax,リラックスする
+truth,真実
+western,西の
+hand,手助け
+pack,~を荷造りする
+above,~の上に
+and,~と
+bite,かむ
+blind,目の見えない
+but,しかし
+chase,追いかける
+clothes,服
+electric,電動の
+float,浮く
+importance,重要性
+lane,通り
+lot,土地
+merchant,商人
+month,月
+or,または
+painting,絵
+roll,転がる
+sale,販売
+scissors,はさみ
+season,季節
+strike,~を打つ
+string,糸
+through,通して
+tropical,熱帯の
+until,~までずっと
+wallet,財布
+wealth,富
+wise,賢い
+youth,青年時代
+mine,私のもの
+in front of,~の前に
+partner,共同経営者、パートナー
+bowl,ボウル
+coast,沿岸
+dare,あえて~する
+dozen,ダース
+elementary school,小学校
+fantastic,すばらしい
+million,100万
+text,文章
+warning,警告
+cap,帽子
+spot,場所
+automatic,自動的な
+backpack,バックパック
+bakery,パン屋
+carpenter,大工
+flour,小麦粉
+lifestyle,生活様式
+outdoor,屋外の
+physics,物理学
+shoulder,肩
+at home,家で
+unusual,珍しい
+alarm,驚き
+cell,細胞
+character,登場人物
+continent,大陸
+enemy,敵
+explanation,説明
+intelligence,知能
+muscle,筋肉
+pressure,圧力
+religion,宗教
+route,経路
+seed,種
+signal,合図
+somehow,どうにかして、どういうわけか
+stream,小川
+talent,才能
+theory,理論
+unit,集団
+anger,怒り
+bend,~を曲げる
+butter,バター
+candy,キャンディー
+clip,クリップ
+comb,くし
+crane,(首)を伸ばす
+desktop,机(の上)
+discovery,発見
+dive,急降下する
+expression,表情
+fax,ファックス
+fog,霧
+fork,フォーク
+grill,グリル
+hunger,空腹
+jeans,ジーンズ
+laughter,笑い
+lazy,怠けた
+logic,論理
+northern,北の
+nuclear,原子力の
+oven,オーブン
+pale,青白い
+pepper,コショウ
+personality,性格
+picnic,ピクニック
+rough,きめの粗い
+scarf,マフラー
+selfish,自分本位の
+slave,奴隷
+soap,石けん
+sour,すっぱい
+true,本当の
+southern,南の
+spam,迷惑メール
+understanding,理解
+vocabulary,語彙
+waitress,女性の接客係
+whale,クジラ
+performance,公演
+greeting,あいさつ
+at once,すぐに
+at the same time,同時に
+each other,お互い
+lie,嘘
+worried,心配して
+a lot [lots] of,たくさんの
+acid rain,酸性雨
+across from,~の真向かいに
+along the way,途中で
+be able to,~することができる
+believe in,~を信頼する、~(の価値)を信じる
+bow,おじぎをする
+by hand,手で
+by oneself,一人で
+Celsius,摂氏度
+chain,鎖
+close to,~の寸前で、~の近くに
+creature,生き物
+deeply,非常に
+digital,デジタルの
+discussion,議論
+engineer,エンジニア
+essay,小論文
+Fahrenheit,華氏
+geography,地理学
+hunting,狩猟
+hurry up,急ぐ
+keep [stay] in touch with,連絡を保つ
+knit,編む
+level,程度
+lightning,稲光
+lock,錠
+manager,上司、監督
+Mars,火星
+movement,動作
+musical,音楽の
+nephew,甥
+none,どれも~ない
+Pacific,太平洋の
+percentage,百分率
+pound,ポンド
+pure,純粋な
+refugee,難民
+researcher,研究者
+stove,コンロ
+success,成功
+therapy,セラピー
+these days,最近
+thread,糸
+universe,宇宙
+Venus,金星
+wheat,小麦
+whisper,ささやく
+why don't you [we] ~ ?,~しませんか
+by the way,ところで
+jewelry,宝飾品
+photography,写真撮影`,
+      '500_p1': `instead,代わりに
+notice,~に気付く
+prefer,~を好む
+apply,~を適用する、~を応用する
+expect,~を予期する、~を期待する
+cause,~を引き起こす
+repair,~を修理する
+view,眺め、光景
+offer,~を申し出る
+arrange,~を手配する
+address,~を直接述べる
+allow,~を許す
+express,~を示す、~を表現する
+environment,環境
+correct,~を訂正する
+increase,増加
+reduce,~を減らす
+attend,~に対応する
+release,~を解き放す
+charge,~に請求する
+last,継続する
+order,注文
+necessary,必要な
+deliver,~を配達する
+improve,~を改善する
+compare,~を比べる
+remain,~のままでいる
+public,公の
+private,個人の、私的な
+local,地元の
+nearly,ほとんど
+comfortable,快適な
+rest,残り
+similar,似ている
+remove,~を取り去る、~を取り除く
+accept,~を受け入れる
+include,~を含む
+provide,~を供給する、~を提供する
+exchange,~を交換する
+various,さまざまな
+divide,~を分ける
+waste,ごみ
+aware,気が付いて
+supply,~を供給する
+encourage,~に勧める
+worth,~の価値がある
+profit,利益
+experience,~を経験する
+audience,聴衆
+condition,状態
+likely,~しそうだ
+value,~を重んじる、~を(高く)評価する
+note,~に注目(注意)する
+damage,被害
+sign,~に署名する
+approach,方法、取り組み方
+raise,~(お金)を集める
+store,~を保管する
+state,~を述べる
+solve,~を解決する
+familiar,よく知っている
+serve,仕える、務める
+traditional,伝統的な
+amount,量
+balance,~の釣り合いを取る
+unique,独自の
+mention,~を話に出す
+track,~を追跡する
+remind,~を思い出させる
+contain,~を含む
+former,元の
+industry,産業界
+gain,~を得る
+position,職
+attention,注目
+fix,~を修理する
+convenient,都合のいい
+form,用紙
+ship,~を発送する
+cost,(費用が)掛かる
+furniture,家具
+distance,距離を置く
+cover,~の代理をする
+especially,特に
+manage,何とか~する
+period,期間
+certain,~だと確信している
+official,役人
+gather,~を集める
+government,政府
+complete,~を完了する、~を完成させる
+huge,巨大な、大きな
+community,地域社会
+handle,~に対応する
+branch,支店
+content,満足して
+deal,対処する、処理する
+degree,学位
+graduate,卒業する
+describe,~を説明する
+firm,事務所、会社
+prove,わかる、判明する
+demand,需要
+examine,~を検査する
+positive,好意的な
+research,~を調査する
+modern,近代的な
+schedule,予定
+spread,~を広げる
+host,~を主催する
+exactly,正確に
+neither,~も~もない
+match,~と調和する
+term,期間
+realize,~に気付く
+pour,~を注ぐ
+product,製品
+object,反対する
+search,~を探す
+fuel,燃料
+post,~を掲示する
+board,~に乗る
+material,材料
+operate,~を操作する
+display,~を展示する
+recommend,~を勧める
+regular,通常の
+excellent,すばらしい
+trust,~を信用する
+fail,失敗する
+temperature,気温
+though,だが
+professional,専門家
+article,記事
+average,平均的な
+import,~を輸入する
+manner,やり方、方法
+impress,~を感心させる
+department,部門
+therefore,したがって
+quality,質
+situation,状況
+rent,家賃
+rate,~を評価する
+performance,成績
+retire,退職する
+upstairs,階上の
+passenger,乗客
+hang,~を掛ける
+plain,明白な
+polite,礼儀正しい
+active,現役の
+extra,追加の
+face,~の方を向く
+further,さらに深く
+direction,道順
+separate,~を分ける、~を区別する
+regard,~とみなす
+row,列
+intend,~するつもりである
+exercise,運動すること
+ability,能力
+general,一般の
+instrument,楽器
+customer,顧客
+broad,幅広い
+replace,~を交換する
+select,~を選び出す
+celebrate,~を祝う
+patient,患者
+respond,答える
+following,次に来る
+rapid,急速な
+site,現場
+decrease,減少
+organization,協会
+treat,~を扱う
+limit,~を制限する
+project,プロジェクト
+suit,~に合う
+mail,~を郵送する
+land,土地
+conversation,会話
+trade,~を取引する
+depend,~次第である
+head,向かう
+intelligent,賢明な
+role,役割
+package,小包
+highly,非常に
+item,品物
+novel,小説
+past,過去の
+experiment,実験
+press,報道
+propose,~を提案する
+weigh,~の重さを測る
+competition,大会
+request,~を要請する
+advise,~に勧める
+directly,直接に
+originally,元々
+gradually,次第に、だんだんと
+drop,~を落とす、落ちる
+forgive,~を許す
+population,人口
+presentation,発表
+flat,均一の
+satisfy,~を満足させる
+opposite,反対側の
+major,大きな、主要な
+tie,~をくくる
+awful,ひどい
+deny,~を否定する
+favor,親切な行為
+technique,技術
+goods,商品
+operation,営業
+attractive,魅力的な
+surface,表面
+assistance,支援
+development,開発
+full-time,常勤の
+run,続く
+series,シリーズもの
+greet,挨拶する
+mainly,主に
+physical,身体の
+relate,~を関係づける
+shelf,棚
+challenge,困難
+chart,図表
+as soon as,~するとすぐに
+distant,遠い
+chemical,化学物質
+garage,ガレージ
+wave,波
+ancient,古代の
+independent,独立した
+loss,喪失
+mostly,ほとんど
+water,~に水をまく
+laptop,ノートパソコン
+brilliant,すばらしい
+calm,冷静になる
+disease,病気
+economy,経済
+female,女性の
+flood,洪水
+precious,高価な
+rare,珍しい
+refuse,~を断る
+rude,失礼な
+seriously,真剣に
+look forward to ~ing,~を楽しみにする
+put on,~を着る
+receipt,領収書
+try on,~を試着する
+turn off,止める
+aside,別にして
+fashion,流行
+pot,植木鉢
+salary,給料
+secretary,秘書
+sharp,鋭い
+flu,インフルエンザ
+environmental,環境の
+relationship,関係
+surround,~を取り囲む
+ambulance,救急車
+online,オンラインで
+billion,10億
+breathe,呼吸する
+cure,~を治す
+data,データ
+indeed,本当に
+jam,渋滞
+male,男性の
+pollution,汚染
+pray,祈る
+recent,最近の
+rescue,~を救う
+risk,危険、恐れ
+square,正方形の
+tough,難しい
+sidewalk,歩道
+fluently,流ちょうに
+next to,~の隣に
+shelter,避難所
+creative,創造的な
+rumor,うわさ
+dig,~を掘る
+including,~を含めて
+scratch,~をかく
+wheel,~(車輪のついたもの)を動かす
+as [so] far as,~する範囲では
+disaster,大惨事、災害
+feel like ~ing,~したい気がする
+on top of,~の上に
+barrier,障害、障壁
+connection,接続
+even if,たとえ~しても
+slip,滑る
+addition,追加
+at first,最初は
+in the future,いつか、将来
+license [licence],免許証
+work for,~で働く
+chef,シェフ
+although,~にもかかわらず
+antique,骨董の
+biology,生物学
+chemistry,化学
+cough,せきをする
+cultural,文化の
+decision,決断
+decoration,装飾
+dishwasher,食器洗い機
+downstairs,階下の
+How about ~ing?,~しませんか?
+input,(情報の)提供
+master,修士
+more and more,ますます
+nowadays,最近
+pillow,まくら
+poetry,詩
+root,根本
+rug,カーペット
+scientific,科学の
+subway,地下鉄
+sum,額
+wound,傷
+help oneself to,自分で取って食べる
+on the other hand,その一方で
+bulb,電球
+invention,発明品
+get off,~を降りる
+curious,好奇心が強い
+fault,過失、責任
+industrial,産業の
+difficulty,困難
+on foot,歩いて、徒歩で
+transport,~を輸送する
+ad,広告
+appearance,外見
+arrangement,手配
+counter,~に反論する
+cupboard,食器棚
+experienced,経験豊富な
+fellow,男、やつ
+find out,~を見つけ出す
+graphic,グラフィックの
+in public,人前で
+intended,向けられた
+pan,平なべ
+parcel,小包
+plus,さらに
+right now,ちょうど今
+run into,~と出くわす
+sink,沈む
+steel,鋼鉄
+giant,巨人
+wizard,魔法使い
+eco-friendly,環境に優しい
+in a hurry,急いでいる
+all the time,いつも
+all year round,一年中
+battery,電池
+bush,茂み、低木、藪
+calorie,カロリー
+chapter,章
+fall asleep,眠りに落ちる
+first of all,まずは
+for sale,販売用の
+get lost,迷う
+give up,あきらめる
+have A in common,Aが共通している
+human being,人間、人類
+in the air,漂って
+in the middle of,~の真ん中に
+injury,負傷
+learn to do,~ができるようになる
+leisure,娯楽
+lid,フタ
+nap,昼寝
+not ~at all,まったく~でない
+on earth,地上で
+pass away,亡くなる
+pill,錠剤
+publishing,出版
+ray,光線
+seated,座っている
+shoelace,靴ひも
+shovel,シャベル
+steam,蒸気
+stir-fry,~をさっと炒める
+take [have] a look,見てみる
+take a nap,昼寝をする
+takeout,持ち帰り用の料理
+thousands of,何千もの
+triangle,三角形
+underground,地下の
+van,ワゴン車
+virus,ウイルス
+vitamin,ビタミン
+What is A like?,Aはどんな感じ？
+Why not?,もちろんです
+entertain,~を楽しませる
+exploration,探検
+hardly [scarcely] ever,めったに~ない
+wealthy,裕福な
+at ease,気が休まる
+correctly,正しく
+depend on,~次第だ
+go out of business,商売を止める
+loan,融資
+on duty,勤務中
+parking,駐車場
+skirt,スカート
+technical,技術上の
+weekday,平日`,
+      '600_p1': `resource,資源
+preserve,~を保存する
+immediately,即座に
+award,~を授与する
+occasion,場面
+prevent,~を防ぐ
+survey,~を調査する
+effective,有効な
+measure,施策、対策
+claim,主張
+praise,~を称賛する
+lack,~を欠いている
+consider,考える
+individual,個々の
+influence,~に影響を及ぼす
+impact,影響
+aim,狙いを定める
+eager,熱心な
+approve,~を承認する
+author,著者
+device,装置
+figure,数字
+quarter,四半期
+review,~を見直す
+connect,~をつなぐ
+progress,進行
+attract,~を引き付ける
+benefit,~に利益を与える
+avoid,避ける
+available,利用できる
+overseas,海外に(で)
+vote,投票する
+luggage,手荷物
+neighborhood,近所
+region,地域
+contract,契約(書)
+recognize,~を認める
+policy,方針
+annual,毎年恒例の
+vehicle,車
+conference,会議
+complex,複雑な
+absolutely,まったく、完全に
+affect,~に影響する
+budget,予算
+conduct,~を行う
+temporary,臨時の
+entire,全体の
+aspect,側面
+accompany,~に同行する
+efficient,効率のよい
+obtain,~を入手する
+fee,料金
+senior,上級の
+process,~を処理する
+require,~を必要とする
+publish,~を出版する
+refer,参照する
+announce,~を知らせる
+equipment,器具
+issue,~を発行する
+inform,~に知らせる
+broadcast,放送する
+atmosphere,雰囲気
+bill,請求書
+crop,作物
+delay,~を遅延させる
+fund,基金
+instruction,指示
+journal,専門誌
+indicate,示す
+calculate,~を計算する
+attach,~を添付する
+confirm,~を確認する
+opportunity,機会
+expense,出費
+method,方法
+stock,在庫、在庫品
+observe,~を遵守する
+commercial,民営の
+transportation,移動手段
+income,収益
+option,選択肢
+permit,~を許容する
+property,不動産
+overnight,一晩中
+exhibit,展示する
+afford,~の余裕がある
+factor,要素
+facility,施設
+establish,設立する
+transfer,転任する
+decade,10年間
+apologize,謝罪する
+honor,~に敬意を表す
+insurance,保険
+ideal,理想的な、最適な
+estimate,見積書
+promote,~を昇進させる
+purchase,~を購入する
+submit,~を提出する
+brief,短い
+permanent,恒久的な
+enable,~を可能にする
+occur,思い浮かぶ
+launch,~を立ち上げる
+resume,再開する
+ordinary,普通の
+successful,成功した
+original,元の
+unfortunately,残念なことに
+sightseeing,観光
+expert,専門的な
+advantage,有利な点
+hire,~を雇う
+afterward,後で
+crew,作業班
+advance,先行した
+appointment,予約
+contact,連絡先
+document,書類
+duty,義務
+according to,~によれば
+additional,追加の
+financial,財政上の
+particularly,特に
+agency,代理店
+focus,集中する
+detail,詳細
+standard,標準の
+previous,以前の
+achieve,~を達成する
+feature,~を特集（出演）する
+frequently,頻繁に
+participate,参加する
+seek,~を探し求める
+shift,シフト
+suitable,ふさわしい
+district,地区
+distribute,~を配布する
+reasonable,適当な
+function,機能
+specific,具体的な
+proposal,提案
+tip,アドバイス
+anniversary,記念日
+career,職業
+explore,~を探索する
+extremely,非常に
+found,~を設立する
+status,状況
+regulation,規則
+complicated,複雑な
+practical,実践的な
+institution,機関
+deadline,締め切り
+volunteer,~を自発的に申し出る[提供する]
+campaign,キャンペーン
+comment,意見を述べる
+stress,~を強調する
+employee,従業員
+account,預金口座
+background,経歴
+committee,委員会
+lecture,講義
+management,経営(陣)
+automobile,自動車
+profession,専門的職業
+responsible,担当している
+fare,運賃
+means,手段、方法
+based,~に基づく
+cancel,~を中止する
+right away,今すぐ
+advertisement,広告
+inquire,問い合わせる
+reschedule,~の予定を変更する
+labor,労働
+maintain,~を維持する
+mayor,市長
+plenty of,たくさんの~
+willing,いとわない
+organize,~（イベントなど）を計画する
+lately,最近
+range,及ぶ
+construction,建設工事
+properly,正しく
+corporate,企業の
+in fact,実際に
+delighted,とても喜んでいる
+regarding,~に関して
+manufacturer,製造業者
+executive,経営幹部
+appeal,強く訴える
+decline,~を辞退する
+theme,テーマ
+no longer,もはや~ない
+scholarship,奨学金
+demonstrate,~を身をもって示す
+locate,~の所在地を突き止める
+amazing,驚くべき
+application,応募書類
+per,~につき
+export,輸出
+task,業務
+statue,像
+strict,厳しい
+exact,正確な
+ceiling,天井
+ladder,はしご
+formal,正式な
+book,~を予約する
+responsibility,責務
+fold,~を折りたたむ
+source,源
+sweep,~を掃く
+concern,~を心配させる
+reserve,~を予約する
+statement,明細書
+discount,割引
+opening,開店
+suggestion,提案
+client,顧客
+seldom,めったに~ない
+in spite of,~にもかかわらず
+basis,基準
+response,返答
+security,保護
+emergency,緊急事態
+length,長さ
+nearby,近くに
+tax,税金
+pleased,満足して
+double,倍増する
+editor,編集者
+ban,~を禁止する
+moreover,さらに
+represent,~を代表する、~の代表を務める
+slightly,わずかに
+due,期限の
+legal,法的な
+due to,~のために
+leading,首位の
+casual,気楽な
+shortage,不足
+analysis,分析
+overall,概ね
+trend,傾向
+representative,担当者
+flyer,ちらし
+loyal,忠実な
+session,集会
+strength,強さ
+translate,~を翻訳する
+at least,少なくとも
+vision,構想
+quantity,数量
+rely,頼る
+artificial,人工的な
+laboratory,研究所
+personnel,人事部
+disappointed,失望した
+survive,~を切り抜ける
+exhibition,展示会
+exit,退出する
+refrigerator,冷蔵庫
+take place,起こる
+council,評議会
+unable,~（することが）できない
+behavior,ふるまい
+global,世界的な
+proof,証明
+regularly,定期的に
+invitation,招待状
+saving,節約
+up to,最大で~まで、~に至るまで
+media,媒体
+signature,署名、サイン
+invent,~を発明する
+agreement,契約書、協定
+entry,入場
+latest,最新の
+location,場所
+production,生産
+variety,多様さ、さまざま
+in charge of,~を担当して
+satisfied,満足した
+whether,~かどうか
+athlete,運動選手
+confident,確信している
+attitude,態度
+fairly,かなり
+departure,出発
+limited,限られた
+diet,食事
+target,目標
+electronic,電子の
+principal,主要な
+set up,~を設定する
+a number of,かなりの、多数の
+complaint,苦情
+on time,時間通りに
+valuable,貴重な
+access,~にアクセスする
+fine,罰金
+involved,関わった
+aid,~を助ける
+steady,安定した
+along with,~と一緒に
+equally,同様に
+thanks to,~のおかげで
+concerned,心配して
+out of order,故障して
+related,関係のある
+so far,今までのところ
+cooperation,協力
+credit,名声、功績、手柄
+setting,環境
+promotion,昇進
+delivery,配達
+investment,投資
+preparation,準備
+prior to,~に先立って
+regardless of,~にかかわらず、~に関係なく
+force,~に強制する
+judge,審査員
+a great [good] deal of,膨大な量の~
+path,進路
+sort,~を分類する
+charity,慈善事業
+located,位置して
+downtown,中心街の、繁華街の
+memo,社内文書
+pick up,~を拾い上げる
+take off,~を脱ぐ
+admit,~に入ることを許す
+capital,資本
+description,説明
+employment,雇用
+growth,成長
+admire,~に感心する
+agriculture,農業
+code,暗号
+manual,マニュアル
+arrival,到着
+missing,見つからない
+present,~を発表する、~を提示する
+unless,~でない限り
+employ,~を雇う
+structure,構造
+medium,(表現、伝達、通信の)手段
+clothing,衣類
+for a while,しばらくの間
+membership,会員資格
+payment,支払い
+simply,単純に
+drawer,引き出し
+dull,退屈な
+a couple of,2,3の~
+in time,いつかは、やがて
+lower,~を下げる
+compete,競う
+convenience,便利さ
+director,取締役
+load,~を積む
+neglect,~を怠る、~を軽視する
+possibility,可能性
+recover,回復する
+warn,~に警告する
+historical,歴史(上)の
+enjoyable,楽しい
+informal,非公式の
+besides,~に加えて
+persuade,~を説得する
+economic,経済の
+for instance,例えば
+in brief [short],手短に
+now that,今や~だから
+side by side,並んで
+version,バージョン
+rarely,めったに~ない
+as well as,~だけでなく
+guided,ガイド付きの
+no later than,遅くとも~までに
+debt,借金
+tend,傾向がある
+contrast,対照
+baggage,手荷物
+bargain,(値段など)交渉する、駆け引きする
+fill out [in],記入する
+in advance,前もって
+keep up with,（遅れないで）ついていく
+lawn,芝生
+machinery,機械類
+quite a few,かなりの数の~
+section,部分
+gender,ジェンダー、性、性別
+relation,関係
+scale,はかり
+on one's [the] way to,~に向かう途中で
+paragraph,段落
+as [so] long as,~する限り
+present,現在の
+assist,~を助ける
+hand in,~を提出する
+instruct,~に指示する
+net,ネット
+pleasant,楽しい
+grain,穀物
+celebration,お祝い
+well-known,有名な
+heritage,遺産
+sincerely,心から
+label,ラベル
+paid,有給の
+turn on,~のスイッチを入れる
+work on,~に取り組む
+arrest,~を逮捕する
+height,高さ
+ignore,~を無視する
+improvement,改良
+lean,寄りかかる
+merely,単に
+mind,~を嫌がる、気にする
+particular,特定の
+ruin,~を台なしにする
+suppose,~だと思う
+trial,試行
+upset,~の心を乱す
+witness,目撃者
+aircraft,航空機
+calculator,計算機
+congratulate,~を称賛する
+microscope,顕微鏡
+vase,花瓶
+accounting,会計
+advertise,(~の)広告を出す、~を宣伝する
+failure,失敗
+academic,学術の
+as a result,その結果として
+behind schedule,予定より遅れて
+get rid of,~を処分する
+in case,~するといけないので
+owing to,~のために
+patio,中庭
+take part in,~に参加する
+come across,~に出くわす
+point out,~を指摘する
+such as,~のような
+craft,手工芸品
+ashamed,恥ずかしく思う
+desire,~を強く望む
+marvelous,驚くべき
+owe,~を借りている
+sincere,偽りのない
+vast,広大な`,
+      '600_p2': `file,~をファイルにとじ込む
+bound,~する義務がある([to do]を用いて)
+dramatic,劇的な
+minor,ささいな、大したことのない
+rank,階級
+tight,きつい
+visual,視覚による
+agricultural,農業の
+automatically,自動的に
+brick,れんが
+flavor,風味
+fountain,噴水
+in a row,一列に
+in case of,~の場合には
+make sure,確実にする
+on sale,販売されて
+patience,辛抱強さ
+provided that,~するという条件でのみ
+recommendation,推薦
+take advantage of,~を利用する
+when it comes to,~のこととなると
+get back,戻る
+confuse,困惑させる
+proper,適切な
+cosmos,宇宙
+dentist,歯科医
+fortunately,幸運なことに
+neat,整頓された
+necessity,必需品
+polish,磨く
+announcement,発表
+be about to,~しようとする
+because of,~が理由で
+call for,~を要求する
+carry out,~を実行する
+feel free to do,遠慮なく~する
+get together,集まる
+go ahead,進める
+landscaping,造園
+newly,最近
+not only A but also B,AだけでなくBも
+press release,報道発表
+used to,(以前は)~したものだ
+distribution,配布
+look for,~を探す
+argument,口論
+burst,突入する
+childhood,子ども時代
+citizen,市民
+clap,拍手する、叩く
+criminal,犯人
+crisis,危機
+defeat,~に打ち勝つ
+election,選挙
+employer,雇用主
+envelope,封筒
+exception,例外
+faith,信頼
+frame,枠組み
+funeral,葬式
+genius,天才
+glance,ちらっと見る
+incident,出来事、事件
+loose,ゆるんだ
+mental,精神の
+miserable,みじめな
+motion,動作
+negative,否定的な、反対の
+odd,奇妙な
+oppose,~に反対する
+peak,絶頂
+pile,(物が積み上げられた)山
+protest,抗議する
+quarrel,口論する
+reaction,反応
+rental,賃貸の
+resort,行楽地
+sew,~を縫う
+slight,少しの
+sore,痛い
+sorrow,悲しみ
+specialist,専門家
+species,種
+suspect,~ではないかと思う
+victim,被害者、犠牲者
+victory,勝利
+volume,(シリーズものの書物の)巻、号
+assistant,助手
+all the way,(最初から最後まで)ずっと、はるばる
+be engaged in,~に従事、参加している
+by accident,偶然にも、(故意ではなく)誤って
+catch up with,~に追いつく
+chop,~を刻む、~(樹木など)を叩き切る
+committed,熱心に取り組む
+disappoint,~を落胆させる
+except for,~を除いて
+far from,~から遠い
+go on,~し続ける
+guard,守る
+happen to do,偶然~する
+pay attention to,~に注意を払う
+put up with,~を我慢する
+rear,後方の
+humidity,湿気
+pollute,~を汚染する
+tidy,きちんとした
+check out,チェックアウトする
+put off,~を延期する
+vending machine,自動販売機
+embarrassed,恥ずかしい
+engineering,工学
+instinct,(生まれながらの)才能、天性、感覚
+vague,漠然とした
+behave,ふるまう
+border,国境
+considerable,かなりの
+defend,~を守る
+political,政治の
+actual,実際の
+ahead of,~の前に[を]
+association,協会
+call on,~に前に来るように命じる
+chief,最高位の
+comfort,快適さ
+conveniently,便利に
+dental,歯科医の
+division,部門
+documentary,ドキュメンタリー
+ethics,倫理規範
+for example,例えば
+hangover,二日酔い
+have nothing to do with,~と全く関連がない
+in contrast to [with],~とは対照的に
+in detail,詳細に
+in effect,有効である
+in order that,~するように
+in other words,言い換えれば
+in search of,~を探して
+in terms of,~の(観)点で
+in the past,かつては
+intention,意図
+introduction,紹介
+legend,伝説
+likewise,同様に
+make sense,もっともだ
+make up for,~を補う
+minimum,最小限
+motorcycle,オートバイ
+nomination,推薦
+on average,平均で
+one after another,次から次へと
+out of control,手に負えない
+platform,演壇
+press conference,記者会見
+probable,起こりそうな
+rather than,~よりもむしろ
+sample,~を試食する
+studio,仕事場
+take A into account [consideration],Aを考慮に入れる
+throughout,~の間ずっと
+translation,翻訳
+unload,~の荷をおろす
+vegetarian,菜食主義の
+within,~以内で
+get on,~に乗る
+absolute,絶対の
+ancestor,祖先
+atom,原子
+bare,裸の
+belief,信じること
+blank,空欄
+bold,大胆な
+bomb,爆弾
+cash,現金
+channel,チャンネル
+classical,古典の
+combination,組み合わせ
+composition,作文
+confidence,確信
+court,法廷、裁判(官)
+crash,衝突する、大破する
+crime,罪
+crow,~を自慢げに話す
+decay,腐敗する
+delight,大喜び
+drug,薬
+emotion,感情
+error,誤り
+evil,悪い
+faint,かすかな
+fossil,化石
+gap,すき間
+harm,傷つける
+horizon,地平線
+innocent,無罪の
+instance,例
+jail,刑務所
+jealous,やきもち焼きの
+journey,旅
+justice,正義
+keen,鋭い
+largely,大部分は
+layer,層
+liquid,液体の
+long for,~したいと熱望する
+lung,肺
+mankind,人類
+military,軍隊
+minister,大臣
+murder,殺す
+offend,~を怒らせる、~の感情を害する
+poison,毒
+poverty,貧困
+punish,~を罰する
+raw,生の
+rhythm,リズム
+rob,~を奪う
+roughly,おおよそ
+rub,~をこする
+scared,おびえた
+sensible,賢明な
+soil,土
+spell,~をつづる
+spoil,~を台なしにする
+stare,じっと見つめる
+stiff,硬い
+stretch,~を伸ばす
+summit,頂上
+swear,~を誓う
+tendency,傾向
+threat,脅迫
+threaten,~を脅す
+thus,それ故に
+tide,潮の干満
+trap,策略
+tribe,部族
+ugly,醜い
+weapon,武器
+width,幅
+wipe,~を拭く
+wisdom,知恵
+consultant,コンサルタント
+monthly,毎月の
+amusement park,遊園地
+at a time,一度に
+for now,今のところ
+have trouble ~ing,~するのに苦労する
+hold on,待つ
+iron,鉄
+multiply,~を増やす
+name A after B,BにちなんでAを名づける
+packing,梱包
+pin,~をピンで留める
+show around,~を案内する
+so that S can [will, may],Sが~できるように
+wear out,~を擦り切らす
+billing,請求書の作成
+real estate,不動産
+go with,~に決める、~にする、~で進める
+leaflet,ちらし
+weed,雑草
+crack,~にひびを入れる
+pity,同情
+union,同盟
+glue,のり、接着剤
+a host of,多量
+aboard,(乗り物の)中へ
+abuse,~を悪用する
+accessory,付属品
+accuse,~を責める
+advisor,助言者
+amateur,アマチュアの
+amaze,~を驚かせる
+ambassador,大使
+annually,年に1度
+anti-,反対の
+anything but,~以外ならなんでも
+apprehensive,心配している
+architectural,建築の
+as a matter of fact,実のところ
+as if,まるで~であるかのように
+aspire,~を熱望する、~を切望する
+astonish,~を大いに驚かす
+at hand,そばに
+at the latest,遅くとも
+avenue,大通り
+ballroom,宴会場
+be filled with,~でいっぱいだ
+beyond,~の向こうに
+blaze,炎
+board of directors,取締役会
+booth,ブース
+by mistake,誤って
+caller,発信者
+cannot help ~ing,~せざるをえない
+carrier,運搬人
+cart,カート
+cartridge,カートリッジ
+category,部門
+CEO,最高経営責任者
+chairperson,議長
+chat,チャット
+cherish,~を大切にする
+clinic,診療所
+coarse,きめの粗い
+compassion,思いやり
+copier,コピー機
+costume,衣装
+crab,カニ
+curiosity,好奇心
+database,データベース
+deck,デッキ
+defense,防衛
+deprive,~を奪う
+devastating,破壊的な
+developer,開発者
+devote,~に打ち込む、~に捧げる
+disappointment,失望
+discourage,~をやめさせる、~を思いとどまらせる
+discrimination,差別
+divorce,離婚
+do away with,~を処分する
+dozens of,数十の
+educate,~を教育する
+entertainment,娯楽
+ethnic,民族的な
+every other,1つおきの~
+exotic,めずらしい、風変わりな
+fade,(記憶・印象等が)薄れる
+fall into,~に倒れ込む
+fiction,創作、虚構
+fire engine,消防車
+flexibility,柔軟さ
+fluid,流体(液体と気体の総称)
+for the first time,初めて
+for the time being,当面の間
+forum,公開討論会
+genre,ジャンル
+genuinely,純粋に
+getaway,短い休暇
+global warming,地球温暖化
+grave,重大な
+greenhouse effect,温室効果
+hardware,金物
+healthcare,健康管理
+high blood pressure,高血圧
+hike,ハイキングをする
+illness,病気
+immediate,すぐの
+in a sense,ある意味では
+in addition,加えて
+in common,共通して
+in operation,稼働中の
+in particular,特に
+in progress,進行中の
+inappropriate,不適切な
+inferior,劣っている
+inspiration,ひらめき
+insufficient,不十分な
+internationally,国際的に
+interpretation,解釈
+isolate,~を分離する
+It goes without saying that~,~ということは言うまでもない
+It is no use ~ing,~しても無駄である
+It is said that~,~と言われている
+joint,共同の
+junk,がらくた
+knee,ひざ
+lay off,~を解雇する
+loneliness,孤独感
+loyalty,忠誠
+make a difference,影響を及ぼす
+massive,大きな
+Mercury,水星
+midnight,真夜中
+monopolize,~を独占する
+moving,引越用の
+network,ネットワーク
+normally,普通は
+oblige,義務付ける
+officially,正式に
+on a first-come, first-served basis,先着順で
+on account of,~が理由で
+on board,車上で、船上で、機上で
+on purpose,わざと
+opponent,相手
+out of stock,在庫切れで
+out of the question,問題外である
+parking lot,駐車場
+partially,部分的に
+performer,演者
+philosophy,哲学
+planner,計画者
+podium,演壇
+pose,~を引き起こす
+pottery,陶器
+prawn,エビ
+precede,~より先に起こる
+prejudice,偏見
+presumably,おそらく
+primarily,主に
+projector,プロジェクター
+psychologist,心理学者
+racial,人種の
+rash,発疹
+rattle,ガタガタさせる
+realistic,現実的な
+redesign,~を再設計する
+refer to A as B,AをBと言う
+refinery,精製所
+rehearsal,予行演習
+reopen,再開する
+repeatedly,繰り返して
+result from,~に起因する
+rider,乗り手
+ridiculous,ばかげた
+salesperson,販売員
+salon,店
+seasonal,季節の
+see to it that,~するように取り計らう
+seller,売り手
+sentimental,感傷的な
+sheer,全くの
+shopper,買い物客
+shore,岸
+shrimp,小エビ
+sleeve,そで
+slot,枠
+sooner or later,遅かれ早かれ
+spa,温泉施設
+sphere,球
+stubborn,頑固な
+suspense,緊張感
+tackle,~に取り組む
+technician,技術者
+tension,緊張
+terrific,素晴らしい
+to some extent [degree],ある程度は
+toll,通行料
+tragedy,悲しい事件
+trainer,トレーナー
+under way,進行中
+unite,団結する
+unplug,(プラグを)抜く
+unused,使われていない
+upon request,要求に応じて
+weekly,毎週
+well-being,健康
+whenever,~するときはいつでも
+whoever,誰でも
+wireless,無線の
+with regard [respect] to,~に関して
+within walking distance,徒歩圏内で
+yearly,年1回の
+what if ~?,もし~したらどうなりますか`,
+      '700_p1': `enthusiastic,熱心な
+assure,~を確約する
+destination,行き先、目的地
+grant,補助金
+deserve,~に値する
+attempt,~を試みる
+contribute,貢献する
+conflict,衝突
+refund,返金
+innovative,革新的な
+appliance,電化製品
+determine,~を決定する
+appreciate,~に感謝する
+candidate,候補者
+postpone,~を延期する
+identify,~を特定する
+generous,たっぷりの
+household,世帯
+potential,潜在的な
+definitely,間違いなく
+emphasize,~を強調する
+accurate,正確な
+relatively,比較的に
+admission,入ること
+acquire,~を獲得する、~を買収する
+component,部品
+ensure,~を保証する
+restore,~を復旧させる
+outstanding,傑出した
+valid,有効な
+eventually,最終的に
+reward,~に褒美を与える、~に報いる
+beverage,飲み物
+approximately,およそ
+upcoming,近づいている
+exclusive,独占的な
+monitor,~を監視する
+procedure,手順
+brochure,パンフレット
+reservation,予約
+headquarters,本社
+otherwise,そうでなければ、さもなければ
+enclose,~を同封する
+grocery,食品雑貨類
+renew,~を更新する
+hesitate,~をためらう
+regret,~を後悔する
+typical,典型的な
+revise,~を訂正する
+alternative,代わりの
+guarantee,~を保証する
+reputation,評判
+appropriate,適切な
+capacity,容量
+install,~をインストールする
+affordable,手ごろな
+banquet,宴会
+ingredient,原料
+refreshment,軽食
+sculpture,彫刻
+overtime,時間外に
+possess,~を所有する
+commute,通勤する
+competitive,優位性のある
+sufficient,十分な
+architect,建築家
+agenda,議題
+recruit,~を採用する
+inspect,~を検査する
+promptly,即座に
+relocate,~を移転させる
+merchandise,商品
+supervisor,監督者
+update,~を最新のものにする
+invoice,請求書
+phase,段階
+predict,~を予測する
+venue,会場
+administrative,管理の
+acknowledge,~を認める
+warehouse,倉庫
+reliable,信頼できる
+questionnaire,アンケート
+inventory,在庫
+retain,~を保持する
+expire,(期限が)切れる
+warranty,保証
+renowned,有名な
+reflect,~を反映する
+primary,最も重要な
+deposit,手付金
+findings,(研究・調査の)結果
+current,現時点の
+expand,~を拡大する、~を拡張する
+concerning,~に関する
+involve,~を伴う
+register,~を登録する
+shortly,間もなく
+retail,小売業
+consumer,消費者
+extension,内線
+significant,重要な、多大な
+replacement,代わりの人
+essential,必須の
+laundry,洗濯物
+directory,名簿、住所録
+renovate,~を改装する
+colleague,同僚
+despite,~にもかかわらず
+urge,~に強く勧める
+combine,~を組み合わせる
+convince,~を納得させる
+initial,初めの
+struggle,奮闘する
+assignment,任務、宿題
+overlook,~を見渡す
+contrary,正反対の
+browse,~をざっと目を通す
+donation,寄付
+favorable,好意的な
+prohibit,~を禁止する
+conclude,~を終える、~を締めくくる
+subscribe,定期購読する
+urgent,急を要する
+proceed,進む
+expose,~を触れさせる
+strategy,戦略
+extensive,広い
+revenue,収益
+alert,~(重要なこと)を知らせる
+certificate,証明書
+encounter,~に遭遇する
+anticipate,~を予想する
+exceed,~を超える
+preference,好み
+assembly,組立
+flexible,融通の利く、柔軟な
+qualified,資格のある
+substitute,~を代わりに用いる
+plumber,配管職人
+adjust,~を順応する、~を合わせる
+remarkable,驚くべき
+defective,欠陥のある
+diverse,多様な
+generate,~(関心や興味等)を生む
+relevant,関連した
+complimentary,無料の
+implement,~を実行する
+reject,~を却下する
+extend,~を延長する
+adopt,~を採用する
+domestic,国内の
+recall,~を(意識的に)思い出す
+occasionally,時折
+promising,有望な
+come up with,~を思いつく
+guideline,ガイドライン
+reference,参考
+resident,住人
+panel,パネル
+rapidly,急速に
+wildlife,野生生物
+urban,都市の
+nevertheless,それにもかかわらず
+adapt,~を適応させる
+meanwhile,その間に
+alike,よく似た
+associate,~を結びつける
+convention,協議会
+existing,既存の
+sponsor,後援者
+superior,優れた
+reception,レセプション
+portion,部分
+consequently,結果として
+timely,タイミングの良い
+draft,下書き
+remark,発言
+specialize,~を専門とする
+commission,歩合
+convert,~を改造する
+promotional,販売促進用の
+appoint,~を任命する
+routine,日課
+withdraw,(預金を)引き出す
+stable,安定した
+dairy,乳製品の
+negotiate,~を取り決める
+resign,辞職する
+accommodate,~を収容する
+faculty,教授陣
+outlook,見通し
+preliminary,本番前の
+recipe,レシピ
+stack,~を積み重ねる
+prescription,処方箋
+feedback,意見
+orientation,オリエンテーション
+evaluate,~を評価する
+substantial,かなりの
+dispose,手放す
+prior,前の
+leak,漏れる
+obvious,明白な
+relief,安心
+on behalf of,~を代表して
+microwave,電子レンジ
+capable,能力がある
+concentrate,集中する
+element,要素
+suburb,郊外
+comparison,比較
+finalize,~を仕上げる
+popularity,人気
+figure out,~を理解する
+frequent,頻繁な
+authority,権限
+dismiss,~を退ける
+athletic,運動用の、競技の
+be supposed to do,~することになっている
+absorb,~を吸収する
+quit,~をやめる
+inspire,~を鼓舞する
+after all,結局
+priority,優先順位
+registration,登録
+summary,要約
+depart,~を出発する
+evidence,証拠
+solution,解決策
+imply,ほのめかす
+workload,仕事量
+mechanical,機械の
+punctual,時間を守る
+interrupt,~を遮る
+ease,安心、楽
+characteristic,特徴
+outcome,結果
+decorate,~を装飾する
+paperwork,書類
+assign,~を割り当てる
+belongings,所持品
+contemporary,現代の
+critic,評論家
+forecast,予報
+resolve,~を決意する
+grateful,感謝している
+take over,~を引き継ぐ
+protective,保護用の
+inquiry,問い合わせ
+storage,保管
+measurement,測定値
+supplier,供給業者
+shuttle,定期往復便
+worldwide,世界的な
+bother,わざわざ~する
+souvenir,土産
+circulation,流通
+consistently,常に
+optimistic,楽観主義の
+investigate,~を調査する
+severe,厳しい
+workforce,労働力
+manuscript,原稿
+modest,少しの
+precisely,正確に
+capture,(映像や写真に)とらえる
+coupon,クーポン
+edge,端
+finance,財務
+settle,解決する
+in the event of,~の場合には
+conscious,意識している、気付いている
+occupy,~を占める
+solid,確かな
+advanced,進んだ
+apart from,~を除けば
+as of,~付で
+get in touch with,~と連絡を取る
+in honor of,~を称えて
+in order to do,~するために
+inn,旅館
+put away,~を片付ける
+run out of,~を切らす
+secure,安全な
+via,~経由で
+overcome,~を克服する
+advertising,宣伝(活動)
+human resources,人事部
+in person,直接
+analyze,分析する
+keep [bear] A in mind,Aを心に留めている
+economical,コストがかからない
+thoroughly,徹底的に
+manufacture,~を製造する
+closely,注意深く
+handout,配布資料
+debate,討論する
+wage,賃金
+equip,~を備え付ける
+logical,妥当な
+timeline,予定表
+at all times,常に
+at the moment,ただ今
+concept,構想
+critical,批判的な
+have yet to do,まだ~していない
+trail,小道
+consult,相談する
+participant,参加者
+profile,注目度
+celebrity,有名人
+assemble,~を組み立てる
+cooperate,協力する
+conventional,従来型の
+remodel,~を改築する
+circumstance,状況
+mission,使命
+output,出力、アウトプット、制作
+tourism,観光旅行
+venture,投機的事業
+hallway,廊下
+core,芯
+go over,~をよく調べる
+in favor of,~に賛成して
+sign up for,~に申し込む
+commit,~に (真剣に) 取り組む
+doubt,~を疑う
+literature,文学
+selection,品揃え
+delicate,崩れやすい
+harmful,有害な
+resemble,~に似ている
+sensitive,感度の高い
+elect,~を選ぶ
+box office,チケット売り場
+edition,版
+in addition to,~に加えて
+obstacle,障害物
+pay off,(努力等が) 実を結ぶ
+railing,手すり
+requirement,必要条件
+turn in,~を提出する
+differ,異なる
+principle,原理、法則
+reform,~を改善する
+relative,相対的な
+broom,ほうき
+be sure to do,必ず~する
+even though,~にもかかわらず
+historic,歴史上重要な
+in general,一般的に
+keep track of,~の記録を付ける
+look up,(情報を求めて) 調べる
+on display,陳列されて
+cargo,積荷`,
+      '700_p2': `customize,~を注文に応じて作る
+newsletter,会報、社報
+workshop,研修会
+stop by,~に立ち寄る
+formally,正式に
+argue,~を主張する
+proportion,比率
+artwork,美術品
+publication,出版物
+consume,~を消費する
+counterpart,対応する人（相手）
+currently,現在
+foundation,財団
+furthermore,その上
+maintenance,維持
+merit,長所
+occupation,職業
+packaging,包装
+premise,構内
+relaxed,落ち着いた
+turn out,~であることがわかる
+landscape,景観
+negotiation,交渉
+wander,歩き回る
+coworker,同僚
+generally,おおむね、概して
+accomplishment,成果
+annoy,~をイライラさせる
+mechanic,整備士
+shorten,~を短くする
+spouse,配偶者
+above all,とりわけ
+account for,弁明する
+assess,~を評価する
+compensation,補償
+cookware,調理器具
+cope with,~を対処する
+overwhelming,圧倒的な
+instant,瞬間
+apparently,どうやら~らしい、外見上
+commitment,約束
+define,~を定義する
+estate,地所、私有地
+expansion,拡張
+investigation,調査
+link,~をつなぐ
+out of town,町を離れて
+previously,以前
+visible,目に見える
+sharply,急激に
+insist,主張する
+mount,~を登る
+wheelbarrow,(手押しの)一輪車
+invest,~を投資する
+dine,食事をとる
+diner,簡易食堂
+immigration,入国
+violate,~に違反する
+entitle,~を持つ権利を与える
+in the long run,長期的には
+up-to-date,最新の
+harsh,厳しい
+vocation,自分に適した職業
+blame,~のせいにする
+conclusion,結論
+conquer,~を克服する、~に打ち勝つ
+pretend,~するふりをする
+somewhat,ある程度、いくぶん
+tune,~を(チャンネルなどに)合わせる
+fully,十分に
+cellphone,携帯電話
+diabetes,糖尿病
+as for,~に関しては
+break down,故障する
+by all means,もちろんです
+demanding,要求の厳しい
+free of charge,無料で
+indifferent,無関心な
+let alone,~はいうまでもなく
+nothing but,~だけ
+partnership,提携
+province,州
+recognition,認識、認める[認められる]こと
+distinguish,~を区別する、~を見分ける
+majority,大多数
+revolution,革命
+a variety of,さまざまな
+at your earliest convenience,都合がつき次第
+corporation,企業
+dramatically,劇的に
+engage,~に関わる
+except,~を除いて
+set aside,~を取っておく
+significantly,著しく
+typically,通常は
+stapler,ホッチキス
+subtract,~を引く
+additionally,さらに
+auction,競売
+boast,自慢する
+brainstorm,~について自由に話し合う
+fatigue,疲労感
+harvest,収穫量
+interfere,邪魔する
+lobby,ロビー
+recreation,レクリエーション
+stockholder,株主
+constant,絶え間なく続く
+cabinet,戸棚
+guidance,指導
+résumé,履歴書
+aggressive,攻撃的な
+arrogant,横柄な
+as a whole,全体として
+at times,時々
+be obliged to do,余儀なく~する
+be subject to,~の対象となる
+before long,まもなく
+cast,~を向ける
+constantly,絶えず
+construct,~を建設する
+depression,うつ病
+evaluation,評価
+get along with,~と仲良くする
+illegal,違法の
+in light of,~を考慮に入れると
+indulge,~にふける
+industrious,勤勉な
+infect,~を感染させる
+keep A away from B,AをBから遠ざけておく
+maximum,最大限の
+nuisance,やっかいなもの
+resolution,解像度
+result in,結果として~になる
+sacrifice,~を犠牲にする、断念する
+satisfaction,満足
+shut down,~を閉める
+splendid,素晴らしい
+substance,物質
+symptom,症状
+take effect,有効になる、効果がでる
+trustworthy,信頼できる
+widespread,幅広い
+mineral,ミネラル
+show up,姿を現す
+stuck,動けなくなって
+entirely,完全に
+fame,名声
+legislation,法律
+permission,許可
+proudly,誇らしげに
+accurately,正確に
+acquisition,買収
+appreciation,感謝
+attendant,接客係
+bankrupt,破産した
+benefit from,~から利益を得る
+burden,負担
+classify,~を分類する
+clue,手がかり
+commodity,商品
+comprehend,~を理解する
+compulsory,義務的な、必須項目の
+confine,~を制限する
+deficit,赤字
+dock,波止場
+fascinate,~の心をひきつける
+forbid,~を禁ずる
+founder,創設者
+fundamental,基本的な
+furnish,~(家具)を備え付ける
+hospitality,親切なもてなし
+humble,謙虚な
+inherit,~を受け継ぐ
+inspection,検査
+investor,投資家
+long-term,長期の
+make room for,~のためにスペースを空ける
+phenomenon,現象
+productive,生産的な
+provider,供給業者
+qualify,資格がある
+recession,景気後退
+residence,住居
+rigid,厳格な
+subtle,微妙な
+suspicious,疑わしい、不審な
+take on,~を引き受ける
+terminal,ターミナル
+walkway,歩道
+major in,~を専攻する
+enormous,莫大な
+identity,アイデンティティ
+unlikely,ありそうにない
+welfare,福祉
+compass,範囲
+appetite,食欲
+architecture,建築物
+at a loss,困った
+breakdown,故障
+by chance,偶然
+conference call,電話会議
+consensus,意見の一致
+conserve,~を保護する
+currency,通貨
+customer satisfaction,顧客満足
+debit card,デビットカード
+ecological,生態学の
+energize,~を活気づける
+hang up,電話を切る
+infrastructure,インフラ
+just in case,万が一に備えて
+legitimate,もっともな、筋道の通った
+magnificent,壮大な
+moderator,司会者
+notably,特に
+obscure,不明瞭な
+operator,オペレーター
+persistent,粘り強い
+precise,正確な
+premiere,初上映
+pricing,価格設定
+probe,~を調べる
+procurement,調達
+sector,部門
+shipping,輸送（業）
+symbolize,~を象徴する
+take A for granted,~を当然のことと思う
+that's why ~,それだからこそ
+to date,これまでに
+trade show,見本市
+unbearable,我慢できないほどひどい
+universal,世界中の
+virtually,ほとんど
+namely,つまり、具体的には
+check in,チェックインする
+energy-efficient,エネルギー効率の良い
+extended,長期の
+interior,内部
+kneel,ひざをつく
+lighting,照明
+look into,調べる
+minutes,議事録
+on short notice,突然の通知で
+other than,~以外は
+prop,小道具
+skilled,熟練した
+take care of,面倒をみる
+bind,~を結びつける
+flock,群れ
+organ,臓器
+shame,恥ずかしさ
+twist,~をねじる
+ache,痛む
+achievement,実績
+acute,激しい
+affection,愛情
+appendix,付録
+as is,現状のままで
+aspiration,強い願望
+at length,詳しく
+at one's convenience,都合の良いときに
+at risk,危険にさらされて
+at the expense of,~を犠牲にして
+awareness,認識
+be apt to,~しがちである
+be entitled to do,~をする資格がある
+be honored to do,~を光栄に思う
+be open to,(新しい考えなどを)進んで取り入れる
+boardroom,会議室
+bond,きずな
+bonus,ボーナス
+bored,退屈した
+by any chance,ひょっとして
+by far,はるかに
+by no means,全く~ない
+capability,能力
+command,~を命令する
+compound,複合の
+confront,~に直面する
+confused,とまどった
+controversy,論争
+declare,~を宣言する
+detailed,詳細な
+diminish,~を減らす、低下させる
+direct A to do,Aに~をするように指示をする
+doorway,出入り口
+drastically,徹底的に
+drawing,抽選
+eat out,外食する
+effectiveness,有効性
+electronics,電子機器
+era,時代
+evolve,進化する
+existence,存在
+extent,範囲
+first thing,まず第一に
+for free,無料で
+for the sake of,~のために
+franchise,フランチャイズ
+gaze,じっと見る
+generalization,一般化
+generosity,寛大さ
+go for it,がんばれ
+grand,壮大な
+gratitude,感謝の気持ち
+have access to,~を利用できる
+impressive,見事な
+in a rush,大急ぎで
+in bulk,大量に
+in exchange for,~と交換に
+in keeping with,~に合わせて
+in one's opinion,~の意見では
+in the process of,~の最中
+in vain,意味がない
+incomplete,不完全な
+inevitable,避けられない
+inflate,~をふくらませる
+innovation,技術革新
+intense,激しい
+internship,職業研修
+justify,~を正当化する
+let down,~の期待を裏切る
+lodging,宿泊施設
+look no further than,~以外を見る必要はない
+look to,~を当てにする
+make it,間に合う、都合がつく
+masterpiece,最高傑作
+monopoly,独占（権）
+no wonder,もっともだ、当然だ
+obligate,義務を負わせる
+organic,有機栽培の
+penalty,処罰
+plead,嘆願する
+privilege,特権
+proficient,堪能な
+prosperity,繁栄
+regional,地域の
+reliability,信頼性
+report to,~に直属している
+reputable,評判の良い
+restoration,修復
+retirement,退職
+revolutionary,革命的な
+rural,田舎の
+scold,~をしかる
+sole,靴底
+strengthen,~を強化する
+structural,構造上の
+sum up,要約する
+tedious,退屈な
+uncover,~を明らかにする
+unreliable,信頼できない
+urgently,緊急に
+with caution,慎重に
+without notice,断りなしに`,
+      '800_p1': `itinerary,旅程表
+transaction,取引
+merger,合併
+eligible,資格のある
+landmark,名所
+enhance,~を高める
+reimburse,~を返済する、~を払い戻す
+pursue,~を追う、~を追跡する
+numerous,多数の
+notify,~に知らせる
+boost,~を増やす
+undergo,~（検査・手術・治療など）を受ける
+clarify,~を明確にする
+enroll,入会する、入学する
+prestigious,名誉ある
+multiple,多数の
+outline,~の概略を述べる
+surrounding,周囲の
+authorize,~に権限を与える
+exceptional,ひときわ優れた
+utility,公共サービス
+consist,成る、構成される
+remote,人里離れた
+modify,~を修正する
+lease,賃貸借(契約)
+highlight,~を強調する
+outlet,コンセント
+consent,同意
+inconvenience,不便
+biography,経歴
+fabric,布地
+strive,懸命に努力する
+comprehensive,総合的な
+pharmacy,薬局
+portfolio,作品集
+spacious,広々とした
+confidential,機密の
+compensate,~を補償する
+transit,輸送
+dedicated,献身的な、打ち込んだ
+perspective,観点
+luncheon,昼食会
+productivity,生産性
+auditorium,講堂
+shipment,発送
+workplace,職場
+paycheck,給料
+mutual,相互の
+endeavor,努力
+initiative,主導権
+spectacular,壮観な
+vacant,空いた
+vendor,販売業者
+upgrade,~をグレードアップする
+packet,袋
+assume,~を引き受ける
+medication,薬物療法
+accommodation,宿泊施設
+blueprint,設計図
+patron,利用者
+collaborate,共同して働く
+crucial,極めて重要な、決定的な
+refrain,差し控える
+accordingly,状況に応じて
+authentic,本物の
+minimize,~を最小限にする
+recipient,受取人
+precaution,予防策
+amenity,アメニティー
+nationwide,全国的に
+accumulate,~を蓄積する、~を溜め込む
+informative,有益な
+physician,医師(内科医)
+attribute,~を帰する
+misplace,~を置き忘れる
+municipal,地方自治体の
+durable,耐久性のある
+expertise,専門知識
+compromise,妥協
+fragile,壊れやすい
+suspend,一時停止する
+in accordance with,~に従って
+garment,衣服
+insert,~を差し込む、~を挿入する
+institute,研究所、協会、学会
+steadily,着実に
+consistent,着実な
+coverage,報道
+instrumental,重要な役割を果たした
+objective,目的、目標
+restrict,~を制限する
+thorough,徹底的な
+fund-raising,資金集めの
+transform,~を一変させる
+considerably,かなり
+intersection,交差点
+nutrition,栄養
+payroll,給与台帳
+subscription,定期購読
+impose,~を課す
+quote,見積もり
+convey,~を伝える
+consequence,(~が招いた)結果
+transition,移行
+reluctant,気乗りしない
+bulk,大量
+dominant,支配的な
+exhausted,疲れ切った
+scope,範囲
+bid,付け値
+challenging,やりがいのある
+eliminate,~を取り除く、~を削除する
+state-of-the-art,最新式の
+knowledgeable,知識が豊富な
+publicize,~を宣伝する
+specification,仕様
+tuition,授業料
+voucher,クーポン券
+foster,~を促進する
+pharmaceutical,薬剤の
+reimbursement,払い戻し
+cuisine,料理
+intensive,集中的な
+catering,ケータリング
+in the meantime,その間
+whereas,一方で
+talented,才能のある
+count on,~を頼る
+emerge,現れる
+accessible,利用できる
+accountant,会計士
+ambitious,野心的な
+cashier,レジ係
+checkout,レジ
+excursion,お出かけ
+patent,特許
+adequate,十分な
+appetizer,前菜
+attorney,弁護士
+renovation,改装
+on-site,現場での
+spectator,(スポーツ等の) 観客
+acclaimed,称賛されている
+mature,大人びた
+premises,敷地
+quarterly,四半期ごとの
+token,印
+accomplished,熟達した
+reminder,思い出させるもの
+competitor,競合 (会社)
+stimulate,~を刺激する
+postage,郵便料金
+fulfill,~を果たす、~を履行する
+illustrate,~を説明する
+motivate,~をやる気にさせる
+sophisticated,洗練された
+aisle,通路
+comply,順守する
+coordinate,~を取りまとめる
+defect,欠陥
+fluent,流ちょうな、堪能な
+hazardous,危険な
+identification,身元証明書
+tremendous,とてつもなく大きい
+excerpt,抜粋
+extract,~を抽出する
+luxury,高級な
+commonly,一般に
+designate,~を指定する
+interactive,相互作用の
+tenant,賃借人
+diligent,勤勉な
+prominent,著名な
+profitable,利益になる
+remainder,残り
+seal,~に封をする
+statistics,統計
+coincide,同時に起こる
+spokesperson,広報担当者
+attain,~を達成する
+vigorous,精力的な
+infer,~を推察する
+detect,~を見つける
+devise,~を考案する
+step down,辞任する
+acceptance,受諾
+postal,郵便の
+confess,~を告白する
+conservation,保存
+controversial,議論を引き起こす、物議をかもす
+obligation,義務
+presence,存在感
+reveal,~を明らかにする
+speculation,推測
+utilize,~を利用する
+breakthrough,大発見
+call off,~を中止する
+cease,~をやめる、~をしなくなる
+given,~を考慮に入れると、~と仮定すると（前置詞でも使用）
+ultimate,最終的な
+vary,変わる
+courier,宅配便業者
+diagnose,~を診断する
+enterprise,企業
+excellence,優秀さ
+fiscal,会計の、財政の
+pedestrian,歩行者
+stationery,文房具
+tag,付け札
+allowance,手当
+collapse,崩壊する
+inspiring,やる気が出るような
+memorandum,覚え書き
+qualification,資格
+accomplish,~を成し遂げる
+inspector,検査官
+assessment,評価
+disappointing,期待外れの
+disturb,邪魔する
+in-house,社内の
+penetrate,~に侵入する
+prompt,~を促す
+start-up,新進の
+trim,~を刈り込んで整える、~を手入れする
+beforehand,あらかじめ
+completion,完了
+desirable,望ましい
+engagement,約束
+excessive,過度の[な]
+exclusively,限定で
+familiarize,~を慣れ親しませる、~を習熟させる
+optional,任意の
+publicity,宣伝
+receptionist,受付係
+booking,予約
+enlarge,~を大きくする
+occupied,使われている
+prototype,試作品
+tap,~を軽くたたく
+audit,~を検査する
+await,~を待つ
+prescribe,~を処方する
+work ethic,労働倫理
+yield,~をもたらす
+curb,縁石
+subsequently,その後
+vulnerable,弱い
+ample,十分な
+cater,仕出しサービスを提供する
+donate,~を寄付する
+submission,提出
+abundant,豊富な
+array,ずらりと並んだ物
+prosperous,繁栄している
+reverse,逆の
+vital,不可欠な
+voluntary,自主的な
+applicant,応募者
+beneficial,有益な
+expenditure,支出
+explicit,明白な
+tutorial,チュートリアル
+bulletin,公報
+congestion,渋滞
+discrepancy,不一致
+downturn,下落
+invaluable,非常に貴重な
+overhead,頭上の
+rebate,払い戻し
+soar,急上昇する
+chore,決まり切った仕事
+skyrocket,急上昇する
+sluggish,怠惰な
+subordinate,部下
+confusing,紛らわしい
+contribution,貢献
+correspond,一致する
+drop off,~を車で送っていく、~を (乗り物から) 降ろす
+establishment,設立
+in response to,~に応えて
+lean against,~に寄り掛かる
+novelist,小説家
+specifically,特に
+turn down,~を却下する
+weaken,~を弱める
+ownership,所有 (権)
+latter,後者
+abolish,~を廃止する
+badge,バッジ
+civilization,文明
+crate,(輸送用の) 木箱
+curtail,~を抑制する
+dealership,販売特約店
+disorder,混乱
+emission,放出 (量)
+gadget,機械装置
+hamper,~を妨げる
+in writing,書面で
+incredible,信じられない
+librarian,図書館員
+lighthouse,灯台
+mark down,~を値下げする
+on a budget,限られた予算内で
+out of service,運転休止中`,
+      '800_p2': `partial,部分的な
+pastry,焼き菓子
+poll,世論調査
+precipitation,降水量
+prevail,勝る、打ち勝つ
+trigger,引き金
+willingness,いとわないこと
+work out,うまくいく、良い結果になる
+abstract,抽象的な
+assert,~を断言する
+cutting-edge,最先端の
+distinctive,特有の、独特の
+equivalent,同じ、同等の
+fraction,一部
+hierarchy,階層制
+live up to,~(期待など)に添う、~に応える
+prolong,~を延ばす
+successive,連続的な
+attendee,出席者
+commerce,商業
+respondent,回答者
+accustom,慣れさせる
+availability,可能性、有効性
+checkup,健康診断
+courtesy,礼儀正しさ
+enthusiasm,熱意
+abandon,~を断念する
+briefly,簡潔に
+competent,能力がある
+deserted,人の住まない
+distinguished,著名な
+external,外部の
+fascinating,魅了する
+heavily,非常に
+independently,単独で
+interruption,中断
+moderate,適度な
+portray,~を表現する
+prospect,見通し、見込み
+securely,しっかりと
+situated,位置している
+specify,~を明記する、~を規定する
+trace,~をたどる、~を追跡する
+affluent,裕福な
+bin,ゴミ箱
+creditor,債権者
+disregard,~を無視する
+in place,環境が整って
+mow,~を刈る
+pier,桟橋
+profound,深い、重大な
+rational,合理的な
+stake,出資金、掛け金
+compliment,賛辞
+container,入れ物
+influential,影響力のある
+residential,住宅の
+alliance,同盟
+dedicate,~を捧げる
+drain,~を使い果たす、~を消耗させる
+apparel,衣服
+draw up,~を作成する
+hand out,~を配る
+resistant,耐性のある
+round-trip,往復
+applause,拍手
+dominate,~を支配する
+pension,年金
+staircase,(室内にある手すりのついた)階段
+broaden,~を広げる、広がる
+buffet,立食、セルフサービス式の食事
+closure,閉鎖
+conductor,車掌
+contradiction,矛盾
+drought,干ばつ
+expiration,期限切れ
+hesitation,ためらい
+intern,実習生
+lightweight,軽量の
+premium,高級な
+separately,別々に
+suite,スイートルーム
+supervise,~を監督する
+usage,使用量
+vacancy,空き部屋
+verbal,口頭の
+alter,~を変える
+arbitration,調停
+boulevard,大通り
+compel,~に強いる
+devoted,打ち込んでいる
+gauge,~を測る
+genetic,遺伝子の
+lawsuit,訴訟
+reconcile,~を和解させる、~を一致させる
+setback,挫折
+strain,緊張、負担
+stroll,ぶらぶら歩き
+stall,立ち往生する
+utmost,最大の
+per your request,あなたの依頼通り
+put together,~をまとめる
+anticipated,待ち望まれた
+compose,~を構成する
+concentrated,集中的な
+discontinued,生産中止の
+eatery,飲食店
+evident,明らかな
+footwear,はき物
+journalism,ジャーナリズム
+meantime,その合間に
+mentoring,メンター制度
+obey,~に従う
+rafting,いかだ下り
+removal,除去
+spreadsheet,スプレッドシート
+surprisingly,驚いたことに
+luxurious,高級な
+utensil,調理器具
+acquaintance,知人
+advent,出現
+at large,一般の、全体としての
+bring together,~を呼び集める
+cite,~を引用する
+collage,コラージュ
+deregulation,規制緩和
+disclose,~を公開する、~を開示する
+dotcom,ネット企業
+doubtful,疑っている
+edit,~を編集する
+emulate,~をまねる、~を見習う
+evolution,発展
+genuine,本物の
+gross margin,売上総利益
+horror,恐怖
+hostile,敵意のある
+in the vicinity of,~の近くに
+intent,一心になって
+large-scale,大規模な
+manipulate,~巧みに扱う
+margin,余地、余白
+null and void,無効の
+on the right track,順調に行っている、正しいみちで
+participation,参加
+plumbing,配管
+precision,正確性
+proceedings,手続き
+reckon,~と思う
+scaffolding,足場
+shrink,縮む
+simultaneously,同時に
+spontaneously,自発的に
+stand out,抜きんでる、目立つ
+subcontract,~を下請けさせる
+synergy,相乗効果
+thereby,そうすることで
+wear and tear,摩耗
+adjustment,調整
+apparent,明白な
+approval,承認
+consideration,よく考えること
+count in,~を仲間に入れる
+diversity,多様性
+drop by,立ち寄る
+emphasis,強調
+go ahead with,~を進める
+incorrect,不正確な
+interval,間隔、インターバル
+rating,格付け
+steep,急な
+bestow,~を与える
+furnished,家具付きの
+preside,取り仕切る
+around the clock,終日の
+be infected with,~に感染する
+biased,偏った
+by a wide margin,大差で
+concede,~を認める
+contaminate,~を汚染する
+convene,~を招集する、~を開催する
+cultivation,耕作
+dictate,~を書き取らせる
+diligence,勤勉
+dip,~をさっとつける
+distinct,明白な、紛れもない
+drastic,思い切った
+endangered,絶滅寸前の
+exclude,除外する
+extinct,絶滅した
+extinction,絶滅
+extraordinarily,並外れて
+financially,財務的に
+gathering,集まり
+gear,装備、用具
+habitat,生息地
+induce,~を引き起こす
+inhabitant,住民、生息動物
+initially,最初は
+integrate,~を統合する
+integrity,誠実
+meteorologist,気象学者
+nurture,~を育てる
+on the market,売りに出ている
+optimism,楽天主義
+originate,起源である
+out of place,場違いの
+out of print,絶版の
+outsource,~を外注に出す
+pass out,意識を失う、気絶する
+pending,懸案の
+plug in,~のプラグを差し込む
+pointless,無意味な
+presume,~と考える、~と推定する
+pull over,車を路肩に寄せる
+refute,~に反論する、~に異議を唱える
+regrettably,残念なことに
+respective,それぞれの
+sanction,制裁
+sip,~を少しずつ飲む
+slanted,斜めの
+slash,~をさっと切る
+stool,スツール(背もたれのない椅子)
+subside,おさまる
+summarize,~を要約する
+surge,急増
+testify,証言する
+testimony,証拠
+textile,織物
+tolerant,寛大な
+turn around,(悪い状況などが)好転する
+unanimously,満場一致で
+undermine,~を衰退させる、~を弱体化させる
+unoccupied,使われていない
+usher,案内係
+validity,有効性
+wrap up,~を終える
+acumen,洞察力
+aftermath,(戦争、災害の) 直後の時期
+apex,頂点
+apology,おわび
+backlash,反発
+be particular about,~にこだわる
+bear to do [doing],~を我慢する
+beware,~に気を付ける、~に用心する
+blatant,露骨な
+booklet,小冊子
+calculation,計算
+clout,勢力、影響力
+commonplace,当たり前の、平凡な
+consultation,診察
+counterfeit,偽造の
+cozy,居心地の良い
+decent,きちんとした
+decentralized,分散させた
+deterrent,抑止するもの、妨害物
+disgrace,不名誉
+efficiently,効率的に
+electrician,電気屋
+embark on,~に着手する、~に乗り出す
+equilibrium,平衡
+esteem,~を高く評価する、~を[尊敬]尊重する
+grasp,~を理解する
+imminent,差し迫った
+in lieu of,~の代わりに
+incompetence,無能力
+lifetime,一生
+linger,残存する、なかなか消えない
+literally,文字通りに
+mishap,災難
+monumental,重要な
+on the brink of,~の寸前に、~の瀬戸際に
+outright,ずばりと
+overture,申し入れ、提案
+page through,ページをめくる
+peer,凝視する
+pertinent,関連する
+plow,(苦労して)進む
+questionable,疑わしい
+relocation,移転
+replenish,~を補充する
+reproduce,~を複写する、~を再現する
+resonate,共感する
+satisfactory,満足のいく
+scenery,風景
+segmentation,区分
+shed light on,~を明らかにする
+shun,~を避ける
+similarity,似ていること
+spike,急激な上昇
+spin off,副産物
+strictly,厳しく
+stun,~を驚かせる、~を呆然とさせる
+superficial,表面的な
+tally,記録
+transmission,伝達、放送
+transmit,~を送信する
+underestimate,~を過小評価する
+unexpected,思いがけない
+uptick,上昇、増加
+vacuum,空白
+violation,違反
+walkout,ストライキ
+ward,病棟
+withdrawal,撤回、撤退`,
+      '990_p1': `entrepreneur,起業家
+ongoing,進行中の
+adjacent,隣接した
+duration,継続時間
+consecutive,連続した
+duplicate,~を複製する
+incentive,動機
+facilitate,~の進行役を務める
+compile,~をまとめる、~を集める
+respectively,それぞれ
+verify,~を確認する
+attire,服装
+mandatory,強制の
+adhere,(規則などに)従う
+oversee,~を監督する
+insight,洞察力
+terminate,~を終わらせる
+nominate,~を推薦する
+allocate,~を割り当てる
+conform,~に従う
+streamline,~を合理化する
+waive,~（権利など）を進んで放棄する、免除する
+entail,~を必然的に伴う
+incur,~(損害・傷など)を受ける
+incorporate,~を取り入れる
+overview,概要、要約
+reunion,同窓会
+dependable,信頼できる
+managerial,経営の
+hands-on,実践の
+interact,交流する
+disruption,混乱
+sustainable,持続可能な
+unanimous,満場一致の
+caution,~に警告を与える
+correspondence,やり取り
+malfunction,機械の故障、不具合
+quota,割当量
+showcase,~を披露する
+periodical,定期刊行物
+proofread,~を校正する
+prospective,見込みの（ある）
+deduct,控除する
+superb,素晴らしい
+culinary,料理の
+turnover,離職率
+complement,~を補う、~を引き立たせる
+liable,法的責任がある
+integral,不可欠の
+retrieve,~を取り戻す
+shortcoming,欠点
+retreat,退却する、撤退する
+avid,熱心な
+commemorate,~を祝う
+activate,~を使えるようにする
+lapse,失効する
+oversight,監視
+consolidate,~を統合する
+expedite,~を迅速に処理する
+commensurate,見合っている
+subsidiary,子会社
+undertake,~を引き受ける
+asset,財産
+detergent,洗剤
+supplement,~を補う
+derive,~を得る
+mentor,指導者
+tailor,~を調整する
+breathtaking,息を飲むような
+hypothesis,仮説
+remedy,治療薬
+copyright,著作権
+exquisite,洗練された
+skeptical,懐疑的な
+inclement,悪天候の
+compliance,遵守、法令遵守
+fluctuate,変動する
+commence,始まる、~を始める
+embrace,~を積極的に受け入れる
+predecessor,前任者
+dividend,配当
+morale,士気
+discard,~を捨てる
+periodically,定期的に
+withstand,~に耐える
+apprentice,見習い
+imperative,必須の
+tenure,在職期間
+flaw,不備
+appraisal,査定、評価
+solicit,~を求める
+perishable,腐りやすい
+unveil,~を公表する
+occupancy,占有率
+feasible,実現可能な
+tentative,仮の
+reinforce,~を補強する、~を強化する
+anonymous,匿名の
+introductory,入門の
+advocate,~を提唱する
+constraint,制約
+detour,回り道
+proximity,近いこと
+vicinity,近所
+unprecedented,先例のない
+demolish,~を取り壊す
+abridged,短縮された、簡約化された
+novice,初心者
+rigorous,厳密な
+deplete,~を枯渇させる
+intact,傷がない
+versatile,多彩な
+optimal,最高の、最適な
+stringent,厳しい
+deteriorate,悪化する
+execute,~を実行する
+criterion,基準
+costly,お金のかかる
+dedication,献身
+delete,削除する
+disrupt,~を混乱させる、中断させる
+farewell,別れのあいさつ
+inexpensive,安価な
+layout,レイアウト
+implementation,実施
+liability,負債
+thrive,繁栄する
+accelerate,~を加速させる
+enforce,~（法令など）を施行する
+last-minute,土壇場の
+notable,注目すべき
+persistence,粘り強さ
+scenic,景色のよい
+understaffed,人手不足の
+wholesale,卸売の
+dose,服用量
+maximize,~を最大限にする
+lucrative,儲かる
+continuous,途切れない、連続した
+arguably,ほぼ間違いなく
+collaboration,協力
+outfit,衣装一式
+petition,嘆願
+diagnosis,診断
+outing,日帰り遠足
+shareholder,株主
+concise,簡潔な
+congested,混雑した
+credential,(通例~s)資格
+installment,分割払いの1回分
+proficiency,熟練
+simplify,~を簡素化する
+jeopardize,~を危険にさらす
+perk,特典、給与外給付
+relinquish,~を放棄する
+delegation,代表団
+solely,~だけ、単に
+surplus,余り
+contradict,~と矛盾する
+affiliate,提携する
+definitive,決定版の
+keynote,基調
+liaison,連絡係
+testimonial,推薦状
+turnout,投票率
+picturesque,絵のように美しい
+inception,初め
+fierce,激しい
+intermission,休憩時間
+misleading,誤解を招く恐れのある
+offset,~を補う
+revitalize,~に新しい活力を与える
+surpass,~を超える
+advisable,望ましい
+applicable,適用できる
+compartment,一区間
+distraction,気を散らすもの
+lengthy,冗長な
+endorse,~を支持する
+gala,祝祭
+plaque,盾
+stagnant,停滞した
+sturdy,頑丈な
+discretion,自由裁量
+certify,~を認定する
+delegate,代表者
+freight,貨物
+subsequent,その次の
+dilute,~を薄める
+exempt,~を免除する
+exponentially,飛躍的に
+impending,間近に迫った
+viable,実行できる
+alleviate,~を緩和する
+concur,同意する
+dispense,~を供給する
+considerate,思いやりがある
+adverse,不利な
+cubicle,個別の作業スペース
+projection,予想、予測
+attachment,添付ファイル
+coincidence,偶然の一致
+comparable,同等の
+interpersonal,対人の
+mobile,固定されていない
+patronage,愛顧
+premier,首位の
+trustee,評議員、理事
+ultimately,最終的に
+comprise,~を構成する
+aggravate,~を悪化させる
+awning,日よけ
+benchmark,基準
+collision,衝突
+conglomerate,複合企業体
+consumption,消費量
+debris,破片
+enact,~を制定する
+exert,(影響力など)を及ぼす
+extraordinary,驚くほどの
+fasten,~を締める
+indispensable,不可欠の
+mortgage,住宅ローン
+omit,~を省く
+pledge,~を誓う
+prediction,予測
+rake,熊手形農機具
+validation,確認
+breach,侵害
+make one's way,前進する
+onset,開始
+agreeable,快適な
+assortment,取り揃えたもの
+countless,数えきれないほどの
+fertilizer,肥料
+fill in for,~の代わりをする
+initiate,~を始める
+prominently,顕著に、著しく
+thrilled,とてもわくわくして
+acclaim,~をほめたたえる
+alternate,代わりの
+archive,記録保管所
+downsize,~を削減する
+landlord,地主
+overdue,期限を過ぎた
+retailer,小売業者
+strategic,戦略的な
+subscriber,購読者
+takeover,買収
+autograph,サイン
+dimension,寸法、大きさ
+foremost,第一の
+robust,強固な
+vessel,大型の船
+lumber,木材
+memorable,記憶に残るような
+allegation,申し立て
+annex,~を併合する
+candid,率直な
+deter,~が（・・・するのを）妨げる
+dignity,尊厳
+feat,偉業
+hub,中心
+insulation,断熱、防音
+liquidate,~を清算する
+momentum,勢い
+proponent,支持者
+prospectus,案内書、目論見書
+receptive,受容的な
+tumble,転落する
+abide by,従う
+anecdote,逸話
+synthetic,合成の
+amend,~を修正する
+artifact,工芸品
+exemption,免除
+fixture,固定されたもの（備品）
+hygiene,衛生
+relieve,~を楽にする
+across the board,全面的な
+allegedly,伝えられるところでは
+arise,起こる
+friction,摩擦
+hinder,~を妨げる
+influx,流入
+jargon,専門用語
+miscellaneous,種々雑多な
+myriad,無数の
+ordinance,条例
+rule out,~を排除する
+specimen,標本
+adoption,採用
+aspiring,~志望の
+certified,証明された
+commend,~を称賛する
+courteous,礼儀正しい
+designated,指定された
+intentionally,故意に
+mutually,相互に
+nutritious,栄養のある
+outdated,時代遅れの
+persuasive,説得力のある
+screening,選考、審査
+confer,打ち合わせる、協議する
+depict,~を描写する
+memorabilia,記念品
+mural,壁画
+obsolete,時代遅れの
+overhaul,~を整備する
+pivotal,極めて重要な
+repetitive,繰り返しの
+auditor,会計監査官
+authorization,許可、委任
+circulate,~を循環させる
+commuter,通勤者
+compatible,互換性がある
+contractor,契約者、請負人
+detach,~を取り外す
+discontinue,~を中止する
+enrollment,入会
+installation,設置
+outage,停電、供給停止期間
+pharmacist,薬剤師
+recur,再発する
+renewal,更新
+revision,修正
+forge,~を築く
+interim,暫定の
+nominal,ほんのわずかの
+redeem,~を償う
+speculate,推測する
+ventilation,換気
+avert,~を避ける
+deem,~とみなす、~と判断する
+denounce,~を公然と非難する
+envision,~を心に描く
+infringement,違反行為
+plummet,急落する
+remuneration,報酬
+stipulate,~を明記する`,
+      '990_p2': `unfold,開ける、広げる
+cumulative,次第に増加する
+distract,気を散らす
+drawback,欠点
+opt,選ぶ
+staple,ホチキスの針
+amendment,改正
+centerpiece,最も重要なもの
+deliberation,熟考
+fluctuation,変動
+inaugural,最初の
+itemize,項目別にする
+keenly,激しく、強く
+objectionable,不快な
+exemplary,模範的な
+forfeit,~を失う
+inadvertently,うっかり
+an array of,多数の
+attendance,出席
+discipline,しつけ
+dispute,論争
+forefront,最先端
+hail,あられ
+markedly,著しく
+persist,~に固執する
+prolonged,長引く
+resist,抵抗する
+accountability,責任
+adjourn,休止する
+affirm,~を断言する
+allocation,割り当て
+allot,~を割り当てる
+aviation,航空
+be fed up with,~にうんざりする
+bias,偏見
+binding,拘束力のある
+briefing,打ち合わせ
+carry over,~を繰り越す
+check with,~と確認する
+clerical,事務の
+collateral,担保
+consolidation,統合
+courtyard,中庭
+debtor,借り主
+differentiate,見分ける
+diversify,~を多様化する
+exaggerate,~誇張する
+hand over,引き渡す
+in question,問題になっている
+in the first place,そもそも
+inactive,活動していない
+insurer,保険業者
+levy,~を課す
+logistics,物流
+misunderstanding,誤解
+move on to,進む
+multinational,多国籍の
+negotiable,交渉の余地がある
+overwhelm,圧倒する
+philanthropy,慈善活動
+plea,嘆願
+precedent,先例
+preceding,その前の
+preferably,できれば
+refurbish,改装する
+remittance,送金
+repertoire,レパートリー
+resourceful,機転が利く
+scrutiny,精査
+segment,区分
+slump,暴落する
+stabilize,~を安定させる
+superiority,優越
+surcharge,追加料金
+toll-free,通話料金無料の
+transact,~(業務・取引)を行う
+turbulence,乱気流
+turnaround,好転、改善
+wholesaler,卸売業者
+withhold,~を保留する
+allure,魅力
+be poised to do,~する態勢を整える
+be slated to do,~する予定になっている
+buzzword,キャッチフレーズ
+by and large,全般的に
+chronicle,年代記
+condolence,お悔み
+dazzling,目もくらむほどの
+deficiency,不足
+grievance,苦情
+halt,~を止める
+heir,相続人
+immense,巨大な
+inauguration,就任
+intuition,直感
+jump to conclusions,慌てて結論を出す
+leverage,影響力
+marketplace,市場
+meticulous,細心の注意を払った
+monetary,お金の
+on the verge of,~寸前で
+parallel,平行の
+plot,筋書き
+preclude,~を不可能にする
+protocol,礼儀上のしきたり
+quest,探求
+render,~の状態にする
+replicate,~を再現する
+revoke,~を取り消す
+shelve,~を棚上げする
+stem from,~から生じる
+suppress,~を抑える
+thesis,論文
+ubiquitous,至るところにある
+word of mouth,口コミ
+assorted,様々な種類の
+automated,自動化された
+cut down on,~を減らす
+dietary,食事の
+emerging,新たに現れた
+energetic,エネルギッシュな
+interoffice,社内の
+obstruct,~をふさぐ
+operational,運転可能な
+overwhelmingly,圧倒的に
+patiently,根気強く
+proceeds,収益
+ratio,比率
+thrill,ぞくぞくすること
+transparent,透明の
+domain,領地
+notorious,悪名高い
+sanitation,衛生
+abound,満ちている
+aptitude,才能
+brisk,きびきびした、てきぱきした
+bustling,活気のある
+clientele,顧客たち
+confiscate,~を没収する
+consortium,共同体
+contingency,不測の事態
+defer,~を延期する
+elaborate,手の込んだ、複雑な
+flagship,主力のもの
+flawless,完璧な
+mingle,交流する
+obligatory,義務的な
+outlay,出資金
+poultry,家禽
+prevailing,普及している
+probation,試用期間
+redundancy,人員余剰
+remit,~を送金する
+sweeping,広範囲の
+transcript,筆記したもの
+tribute,賛辞
+volatile,変わりやすい
+zeal,熱意
+ambivalent,どちらとも決めかねる
+cabin,飛行機の客室
+contentious,議論を起こす
+cornerstone,基礎となること
+counselor,カウンセラー
+criteria,基準
+diagram,図
+disparity,格差
+embassy,大使館
+entity,存在、実在
+factor in,~を計算に入れる
+frustrate,~をいらだたせる
+head start,有利なスタートを切る
+iron out,~を解決する
+layoff,解雇
+lure,惹きつける
+overpay,支払いすぎる
+pave the way for,道筋をつける
+penchant,強い好み
+personalize,~を個人向け仕様にする
+plausible,もっともらしい
+pristine,新品の
+query,質問
+reciprocal,相互の
+referral,紹介
+rehearse,~を下稽古する
+resilience,回復力
+susceptible,影響を受けやすい
+telltale,おのずと表す
+termination,終了
+turmoil,騒動
+unattended,放置された
+vacate,~を立ち退く
+validate,~を有効にする
+zest,熱意
+artisan,職人
+bearer,持参人
+botanical,植物の
+carpool,相乗りする
+collide,衝突する
+deviate,それる
+discreetly,慎重に
+enclosure,囲い
+equipped,装備された
+faucet,水道の蛇口
+foresee,~を予測する
+functional,機能的な
+jeopardy,危険
+moderately,ほどほどに
+noticeable,目立った
+outreach,奉仕活動
+privileged,特権[特典]のある
+redeemable,換金できる
+renewable,再生可能な
+repave,再舗装する
+reportedly,伝えられるところによると
+sizable,かなりの
+supplementary,補足の
+thoughtfully,親切に
+abate,和らぐ
+abbreviate,~を短縮する
+abruptly,急に
+adorn,~を飾る
+affiliation,提携
+ameliorate,改善する
+annuity,年金
+appraise,~を評価する
+ballot,投票
+behind the wheel,運転している
+beneficiary,受益者
+bolster,~を補強する
+clutter,~を取り散らかす
+contingent,偶発的な、不測の
+culminate,最高潮に達する
+deduce,~を推定する
+demeanor,態度、表情
+descent,降下
+disperse,散る、分散する
+dwindle,縮小する
+empower,~に権限を与える
+epidemic,伝染病
+evoke,~を引き起こす
+exacerbate,~をさらに悪化させる
+forthcoming,今度の
+fraud,詐欺
+from scratch,ゼロから
+go in for,~に熱中する
+gratuity,心付け
+gross,総計の
+immune,免疫のある
+implication,影響
+injection,注射
+insulate,~を断熱する
+intriguing,興味深い
+mandate,命令、指令
+marginally,わずかに
+offshore,海外で、海外に
+outweigh,~にまさる
+predicament,窮地
+prerequisite,前提条件
+profoundly,深く
+pundit,専門家
+rebound,はね返る
+redundant,余剰の
+regime,政治制度
+reiterate,~を繰り返し述べる
+reminiscent,思い出させる
+safeguard,~を守る
+savvy,抜け目ない
+script,台本
+scrutinize,~を精査する
+undergraduate,学部生
+unpredictable,予測できない
+unsolicited,求めていない
+upright,直立した
+vaccination,ワクチン接種
+variable,変わりやすい
+weave,~を組み入れる
+accuracy,正確さ
+administer,運営する
+administrator,管理者
+allergy,アレルギー
+approximate,おおよその
+attentive,思いやりのある
+bankruptcy,破産
+cancellation,中止
+chronic,慢性的な
+condominium,分譲マンション
+confirmation,確認
+correction,修正
+deduction,控除
+diagnostic,診断用の
+diploma,卒業証書
+disconnect,~を切る
+discreet,慎重な
+dispatch,~を派遣する
+disposal,処分
+distributor,販売業者
+enthusiastically,熱心に
+escort,~を護衛する
+evacuate,~を避難させる
+faulty,欠陥のある
+fitness,フィットネス
+flounder,行き詰る
+gymnasium,体育館
+hardworking,勤勉な
+hazard,危険なもの
+hourly,1時間ごとの
+inclusive,すべてを含んだ
+incoming,入って来る
+indicator,指標
+individually,個別に
+irregular,不規則な
+irrelevant,無関係の
+lecturer,講師
+locally,地元で
+mileage,総走行マイル数
+occurrence,出来事
+organizational,組織の
+overcharge,異常に高い値を請求する
+photocopier,コピー機
+procure,~を調達する
+proprietor,オーナー
+purveyor,供給業者
+raffle,福引
+reassure,~を安心させる
+repetition,繰り返すこと
+resignation,辞職
+reviewer,論評者
+revolutionize,革命的変化を起こす
+semester,学期
+serial,連続物
+specialty,名物料理
+subsidize,~に助成金を出す
+telecommunication,遠距離通信
+temporarily,一時的に
+tow,牽引する
+trainee,研修生
+unavailable,利用できない
+underline,~に下線を引く
+unwavering,揺るぎない
+vend,~を売る`
+    };
 
     const STORAGE_KEYS = {
       vocabUnits: 'ett_vocab_units_v2',
@@ -891,10 +5337,17 @@ soccer,サッカー`;
 
     function initData() {
       try { vocabUnits = JSON.parse(localStorage.getItem(STORAGE_KEYS.vocabUnits) || '{}'); } catch { vocabUnits = {}; }
-      if (!vocabUnits.entry_p1 || vocabUnits.entry_p1.length === 0) {
-        vocabUnits.entry_p1 = parsePairs(DEFAULT_ENTRY_P1, 'en', 'ja');
+      let updated = false;
+      VOCAB_UNIT_DEFS.forEach(u => {
+        if ((!vocabUnits[u.id] || vocabUnits[u.id].length === 0) && DEFAULT_VOCAB_DATA[u.id]) {
+          vocabUnits[u.id] = parsePairs(DEFAULT_VOCAB_DATA[u.id], 'en', 'ja');
+          updated = true;
+        }
+      });
+      if (updated) {
         localStorage.setItem(STORAGE_KEYS.vocabUnits, JSON.stringify(vocabUnits));
       }
+
       try { speechUnits = JSON.parse(localStorage.getItem(STORAGE_KEYS.speechUnits) || '{}'); } catch { speechUnits = {}; }
       try { vocabHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.vocabHist) || '[]'); } catch { vocabHistory = []; }
       try { speechHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.speechHist) || '[]'); } catch { speechHistory = []; }
