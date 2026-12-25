@@ -424,6 +424,219 @@
       { id: 'sp_biz2_p3',   label: 'Business 2 - Part 3' }
     ];
 
+    const DEFAULT_SPEECH_DATA = {
+      sp_basic1_p1: `これは大きな家です。,This is a big house.
+あれは簡単な質問ではありません。,That is not an easy question.
+あの男性は医者ですか、それとも看護師ですか？,Is that man a doctor or a nurse?
+私は芸術家です。,I am an artist.
+彼は教師です。,He is a teacher.
+彼女はエンジニアですか？,Is she an engineer?
+あなたたちは兄弟ですか？,Are you brothers?
+私の夫はエンジニアです。,My husband is an Engineer.
+この辞書はあなたのものですか、それとも彼女のものですか？,Is this dictionary yours or hers?
+あの赤い車は彼らのものです。,That red car is theirs.
+私は彼が好きです。,I like him.
+あなたは彼女を知っていますか？,Do you know her?
+あなたはとても上手に料理します。,You cook very well.
+彼らが私を手伝います。,They help me.
+私は彼らをあまりよく知りません。,I don't know them very well.
+私は昨日テニスをしました。,I played tennis yesterday.
+彼らは金曜日に来ました。,They came on Friday.
+あなたはあなたのいとこたちに会いましたか？,Did you meet your cousins?
+私はこの街に住んでいます。,I live in this city.
+私は毎日シャワーを浴びます。,I take a shower every day.
+彼女は毎週末彼らに教えています。,She teaches them every weekend.
+彼は私たちを信じていますか？,Does he believe us?
+あなたの奥様は私をご存知ですか？,Does your wife know me?
+私の妹はあなたのことが大好きです。,My sister loves you.
+あなたの上司はよく彼に会いますか？,Does your boss often see him?
+彼女はよく彼らに物語を読んであげます。,She often reads stories to them.
+彼は毎朝、コーヒーを飲みます。,He drinks coffee every morning.
+彼女はピアノを弾きますか？,Does she play the piano?
+彼はあなたの助けが必要です。,He needs your help.
+弟は学校まで歩きます。,My brother walks to school.
+私は11時に寝ます。,I sleep at 11 p.m.
+彼女はキッチンで料理をします。,She cooks in the kitchen.
+頭が痛みます。,My head hurts.
+そのお店は朝10時に開きます。,The shop opens at 10 a.m.
+私たちはここに住んでいません。,We don't live here.
+このコンピューターは動きません。,This computer doesn't work.
+私は毎朝公園を歩きます。,I walk in the park every morning.
+私はロンドンで育ちました。,I grew up in London.
+私の夫は毎晩料理をします。,My husband cooks every night.
+その男性は私に微笑みました。,The man smiled at me.
+彼は自信を持つようになりました。,He became confident.
+彼女は今日気分が悪いです。,She feels sick today.
+何か美味しそうな匂いがします。,Something smells delicious.
+その部屋は寒くなりました。,The room got cold.
+その本は面白そうですね。,The book looks interesting.
+彼は幸せそうです。,He seems happy.
+彼女は悲しそうに見えました。,She looked sad.
+彼は私に怒っていました。,He was angry with me.
+私たちは学校に遅れました。,We were late for school.
+それは簡単でしたか？,Was it easy?
+私の姉はバスケットボールをします。,My sister plays basketball.
+私たちは博物館を訪れました。,We visited the museum.
+私はこのピザが大好きです。,I love this pizza.
+彼はスポーツを楽しみます。,He enjoys sports.
+あなたはフランス語を話しますか？,Do you speak French?
+私はとても良いカメラを持っています。,I have a very good camera.
+あなたはこの機械を使いましたか？,Did you use this machine?
+私たちには十分な時間がありません。,We don't have enough time.
+昨夜、あなたはパーティーを楽しみましたか？,Did you enjoy the party last night?
+彼は昨日私に電話しませんでした。,He didn't call me yesterday.
+彼女は私にこれらのチケットをくれました。,She gave me these tickets.
+彼らは明日彼女に15ドルを支払います。,They'll pay her fifteen dollars tomorrow.
+私がこの写真をあなたに送りましょうか？,Shall I send you this photo?
+彼は私に何枚かの写真を見せてくれました。,He showed me some pictures.
+彼女は私に冗談を言いました。,She told me a joke.
+私のボーイフレンドが私にこの指輪を買ってくれました。,My boyfriend bought me this ring.
+彼は娘にテディベアを買いました。,He bought his daughter a teddy bear.
+彼らは私のために席を確保しておいてくれた。,They saved me a seat.
+彼らは私たちにチャンスを与えました。,They gave us a chance.
+私は彼女にいくつか質問をしました。,I asked her some questions.
+私はあなたのためにビールを注文しました。,I ordered a beer for you.
+私のおじが私にこのカメラをくれました。,My uncle gave this camera to me.
+彼らは私たちに席を譲ってくれました。,They offered their seats to us.
+それをあなたのお兄さんに渡してください。,Pass it to your brother.
+あなたにその本を貸しましたっけ？,Did I lend that book to you?
+彼はあなたにこの指輪をあげたのですか？,Did he give this ring to you?
+私の友達が私にこのロウソクを買ってくれました。,My friend bought this candle for me.
+彼は英語で彼女に話しかけました。,He spoke English to her.
+私は私のおばのためにこの財布を買いました。,I bought this wallet for my aunt.
+彼は彼女のために昼食を作りました。,He made lunch for her.
+彼の行動は私を怒らせました。,His behavior made me angry.
+彼女はドアを開けたままにしています。,She keeps the door open.
+私を独りにしておいてください。,Please leave me alone.
+私たちは彼をベンと呼びます。,We call him Ben.
+その知らせに彼女の顔は赤くなりました。,The news turned her face red.
+彼らはそのネコをタマと名付けました。,They named the cat Tama.
+彼女はその窓を閉めたままにしました。,She left the window closed.
+私はプリンターを稼働させたままに設定しました。,I've set the printer running.
+私はその映画を面白いと思いました。,I found the movie interesting.
+その映画は彼女を幸せにしました。,The movie made her happy.
+その玉ねぎを10分間調理してください。,Cook the onion for ten minutes.
+あまり長く時間をかけないでください。,Don't take too long.
+しばらくお待ちください。,Please wait for a while.
+私に怒らないでください。,Don't be angry with me.
+良い時間をお過ごしください。,Have a great time.
+どうぞおくつろぎください。,Make yourself at home.
+私にそれを手伝わせてください。,Let me help you with that.
+別の機会に会いましょう。,Let's meet another time.
+それについては話さないでおきましょう。,Let's not talk about it.
+ここに名前を書いて。,Write your name here.
+私は映画を観ています。,I'm watching a movie.
+彼女は今、図書館でスペイン語を勉強しています。,She is studying Spanish at the library now.
+私たちはあなたを待っています。,We're waiting for you.
+雪が降っています。,It's snowing.
+彼は散歩中ですか？,Is he taking a walk?
+彼らはテレビを観ていませんでした。,They were not watching TV.
+彼はなぜ叫んでいたのですか？,Why was he shouting?
+図書館で何を勉強していましたか？,What were you studying at the library?
+そのバンドは何の曲を演奏していましたか？,What song was the band playing?
+私は電話を使っていませんでした。,I wasn't using my phone.
+外は晴れています。,It's sunny outside.
+もうすでに真夜中です。,It's midnight already.
+明日雪が降るでしょう。,It will snow tomorrow.
+ここはとても暖かいです。,It's very warm here.
+今夜は寒くなるでしょう。,It will be cold tonight.
+その街では今、午前7時です。,It's 7 a.m. in that city now.
+今日、その街は暑いですか？,Is it hot in the city today?
+昼食の時間です。,It's time for lunch.
+外は暗いですか？,Is it dark outside?
+今日は雨が降っています。,It is raining today.
+彼はオフィスに自転車で行きますよね。,He goes to the office by bike, doesn't he?
+ここは寒いですよね。,It's cold here, isn't it?
+あなたは私の鍵を持っていないですよね。,You don't have my key, do you?
+彼らは日本出身ではありませんよね？,They're not from Japan, are they?
+あなたは私の誕生日を忘れていないですよね。,You haven't forgotten my birthday, have you?
+あなたは18歳ではないのですか？,Aren't you eighteen?
+彼はあなたのお父さんではないですか？,Isn't he your father?
+私たちはすぐに出発する必要はないですか？,Don't we have to leave soon?
+彼女はここには住んでいないのですか？,Doesn't she live here?
+あなたは急いでいると言いませんでしたか？,Didn't you say you were in a hurry?
+私はすぐにまた彼らに会うでしょう。,I'll see them again soon.
+彼女はケープタウンに引っ越します。,She'll move to Cape Town.
+彼はその食べ物を好まないでしょう。,He won't like the food.
+私はあなたがこの本を楽しんでくれると確信しています。,I'm sure you'll enjoy this book.
+私はこの博物館が混雑するとは思いません。,I don't think the museum will be busy.
+私は後であなたにメッセージを送ります。,I'll send you a message later.
+私に4ドルを貸してくれますか？,Will you lend me four dollars?
+私はそれについて考えておきます。,I will think about it.
+私は来年高校に行きます。,I will go to high school next year.
+私は今日はそれを買いません。,I won't buy it today.
+私はバスに乗るつもりです。,I'm going to take the bus.
+彼女は後で私に電話する予定です。,She's going to call me later.
+明日は暑くなりそうです。,It's going to be hot tomorrow.
+彼らは私に知らせてくれるでしょう。,They're going to let me know.
+あなたはこの週末働く予定ですか？,Are you going to work this weekend?
+今夜、私は読書はするつもりではありません。,I'm not going to read books tonight.
+私は謝るつもりです。,I'm going to say sorry.
+彼らの便は遅れる予定です。,Their flight is going to be delayed.
+彼女は私を訪れる予定でした。,She was going to visit me.
+それは午後7時に開始する予定でした。,It was going to start at 7 p.m.
+冷蔵庫の中にジュースのボトルがあります。,There's a bottle of juice in the refrigerator.
+このクラスには20人の生徒がいます。,There are twenty students in this class.
+昨夜、嵐がありました。,There was a storm last night.
+そのマーケットには多くの人がいました。,There were a lot of people at the market.
+チョコレートはありますか？,Is there any chocolate?
+この近くにはレストランがありません。,There aren't any restaurants near here.
+今日の午後にプレゼンテーションがあります。,There will be a presentation this afternoon.
+この問題を解決する方法があるに違いありません。,There must be a way to solve this problem.
+交通渋滞があるかもしれません。,There might be heavy traffic.
+そこには2つの滝があります。,There are two waterfalls there.
+その塩を私に手渡してもらえますか？,Will you pass me the salt?
+何か食べ物を私に作ってもらえますか？,Will you make me some food?
+ペンを貸してくれますか？,Will you lend me your pen?
+その写真を私たちに見せてくれますか？,Will you show us the photos?
+明日また来てくれますか？,Will you come again tomorrow?
+手伝ってくれますか？,Will you help me?
+私が彼女に贈り物を買いましょうか？,Shall I buy her a gift?
+一緒に行きましょうか？,Shall we go together?
+私があなたの宿題を手伝ってあげましょうか？,Shall I help you with your homework?
+レストランに行きませんか？,Shall we go to the restaurant?
+私は日曜日にあなたにお会いできます。,I can meet you on Sunday.
+彼女はあまり上手に泳げません。,She can't swim very well.
+彼はギターを弾けますか？,Can he play the guitar?
+彼は12月までに運転できるようになるでしょう。,He will be able to drive by December.
+私たちはチケットを入手することができました。,We were able to get tickets.
+彼は今ではより上手にイタリア語を話せます。,He can speak Italian better now.
+あなたはどれくらいの作業をすることができましたか？,How much work were you able to do?
+ここに座ってもいいですか？,Can I sit here?
+私はあなたに会えることを望んでいます。,I hope I will be able to see you.
+彼らは私たちに加わることができませんでした。,They weren't able to join us.
+彼は会議に出ているに違いありません。,He must be attending the meeting.
+あなたは忙しいに違いありません。,You must be busy.
+私のペンを使ってもよいですよ。,You may use my pen.
+あなたはここで喫煙することはできません。,You may not smoke here.
+私はこの報告書を終わらせなければなりません。,I must finish this report.
+私は一晩泊まってもよいですか？,May I stay overnight?
+この椅子を持っていってもよいですか？,May I take this chair?
+あなたは喫煙をやめなければなりません。,You must stop smoking.
+あなたは注意深く聞かなければなりません。,You must listen carefully.
+彼と彼女を招待してもよいですか？,May I invite him and her?
+私は服を着替えなければなりません。,I have to change clothes.
+彼らはすぐに出発しなければなりませんでした。,They had to leave soon.
+あなたは傘を持っていく必要があります。,You need to bring an umbrella.
+私はシャワーを浴びる必要があります。,I need to take a shower.
+彼は土曜日に働く必要はありません。,He doesn't have to work on Saturdays.
+あなたはこの辞書を使う必要がありますか？,Do you need to use this dictionary?
+彼は毎日走る必要がありますか？,Does he need to run every day?
+彼女は制服を着なければなりませんか？,Does she have to wear a uniform?
+あなたはプレゼンテーションをしなければなりませんでしたか？,Did you have to give a presentation?
+あなたはそんなに懸命に働く必要はありません。,You don't need to work so hard.
+あなたは医者に診てもらうべきです。,You should see a doctor.
+彼女はそんな大声で話すべきではありません。,She shouldn't talk so loudly.
+私はあなたが真実を話すべきだと思います。,I think you should tell the truth.
+彼はもっと一生懸命勉強すべきだと思います。,I think he should study harder.
+あなたは私がこのドレスを着るべきだと思いますか？,Do you think I should wear this dress?
+彼は正午あたりに到着するはずです。,He should arrive around noon.
+私は来週は忙しくないはずです。,I shouldn't be busy next week.
+そんなに長くはかからないはずです。,It shouldn't take too long.
+あなたは宿題をすべきです。,You had better do your homework.
+あなたはお母さんにごめんなさいと言うべきです。,You had better say sorry to your mother.`
+    };
+
     const DEFAULT_VOCAB_DATA = {
       entry_p1: `already,すでに
 become,~になる
@@ -5337,18 +5550,29 @@ vend,~を売る`
 
     function initData() {
       try { vocabUnits = JSON.parse(localStorage.getItem(STORAGE_KEYS.vocabUnits) || '{}'); } catch { vocabUnits = {}; }
-      let updated = false;
+      let vocabUpdated = false;
       VOCAB_UNIT_DEFS.forEach(u => {
         if ((!vocabUnits[u.id] || vocabUnits[u.id].length === 0) && DEFAULT_VOCAB_DATA[u.id]) {
           vocabUnits[u.id] = parsePairs(DEFAULT_VOCAB_DATA[u.id], 'en', 'ja');
-          updated = true;
+          vocabUpdated = true;
         }
       });
-      if (updated) {
+      if (vocabUpdated) {
         localStorage.setItem(STORAGE_KEYS.vocabUnits, JSON.stringify(vocabUnits));
       }
 
       try { speechUnits = JSON.parse(localStorage.getItem(STORAGE_KEYS.speechUnits) || '{}'); } catch { speechUnits = {}; }
+      let speechUpdated = false;
+      SPEECH_UNIT_DEFS.forEach(u => {
+        if ((!speechUnits[u.id] || speechUnits[u.id].length === 0) && DEFAULT_SPEECH_DATA[u.id]) {
+          speechUnits[u.id] = parsePairs(DEFAULT_SPEECH_DATA[u.id], 'ja', 'en');
+          speechUpdated = true;
+        }
+      });
+      if (speechUpdated) {
+        localStorage.setItem(STORAGE_KEYS.speechUnits, JSON.stringify(speechUnits));
+      }
+
       try { vocabHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.vocabHist) || '[]'); } catch { vocabHistory = []; }
       try { speechHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.speechHist) || '[]'); } catch { speechHistory = []; }
 
