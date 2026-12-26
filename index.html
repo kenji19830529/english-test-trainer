@@ -227,7 +227,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-bold">瞬間英作文 テスト設定</h2>
-            <p class="text-xs text-slate-500">目標速度：WPM 130以上（選択単元からランダム出題）</p>
+            <p class="text-xs text-slate-500">目標速度：WPM 130以上（日本語読み上げ→英語発話で自動次送り→最後に一覧で答え合わせ）</p>
           </div>
           <div class="flex gap-2">
             <button id="speechOfficialBtn" onclick="setSpeechRecordMode(true)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white">
@@ -249,6 +249,23 @@
           </select>
         </div>
 
+        <div class="grid sm:grid-cols-2 gap-3 bg-orange-50/70 border border-orange-200 rounded-xl p-3.5">
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" id="speechAutoAdvanceSetup" checked onchange="syncSpeechAutoAdvanceToggle(this.checked)" class="mt-0.5 w-4 h-4 accent-orange-500" />
+            <div>
+              <span class="text-sm font-bold text-slate-800">⚡ 自動送り（ハンズフリー）</span>
+              <p class="text-xs text-slate-600">英語を話し終えると判定なしで記録し、自動で次の問題へ進みます。</p>
+            </div>
+          </label>
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" id="speechAutoSpeakSetup" checked onchange="syncSpeechAutoSpeakToggle(this.checked)" class="mt-0.5 w-4 h-4 accent-orange-500" />
+            <div>
+              <span class="text-sm font-bold text-slate-800">🔊 日本語の自動読み上げ</span>
+              <p class="text-xs text-slate-600">問題表示と同時に日本語を読み上げ、終了後に自動でマイクを起動します。</p>
+            </div>
+          </label>
+        </div>
+
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-2">出題する例文単元を選択</label>
           <div id="speechUnitCheckboxes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
@@ -260,18 +277,33 @@
       </div>
 
       <div id="speech-running" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5 shadow-sm">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div class="flex items-center gap-3">
             <span id="speechProgress" class="text-sm font-bold text-slate-700">1 / 30</span>
             <span id="speechTimer" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">⏱ 0.0秒</span>
           </div>
-          <button onclick="quitSpeechTest()" class="text-xs font-semibold text-rose-500 hover:underline">中断</button>
+          <div class="flex items-center gap-3 text-xs font-semibold text-slate-600">
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="checkbox" id="speechAutoSpeakToggle" checked onchange="syncSpeechAutoSpeakToggle(this.checked)" class="accent-orange-500" />
+              🔊 読み上げ
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="checkbox" id="speechAutoAdvanceToggle" checked onchange="syncSpeechAutoAdvanceToggle(this.checked)" class="accent-orange-500" />
+              ⚡ 自動音声&amp;送り
+            </label>
+            <button onclick="quitSpeechTest()" class="text-rose-500 hover:underline">中断</button>
+          </div>
         </div>
 
         <div class="text-center py-4 space-y-2">
           <span id="speechCurrentUnit" class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600"></span>
-          <h3 id="speechPrompt" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug"></h3>
-          <p id="speechVoiceStatus" class="hidden text-xs font-bold text-rose-600">🎙 英語で話してください（録音中…）</p>
+          <div class="flex items-center justify-center gap-3">
+            <h3 id="speechPrompt" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug"></h3>
+            <button onclick="speakCurrentSpeech(false)" title="もう一度聞く" class="p-2.5 rounded-full bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-600 transition shrink-0">
+              🔊
+            </button>
+          </div>
+          <p id="speechVoiceStatus" class="hidden text-xs font-bold text-rose-600">🎙 英語で話してください（話し終えると次へ進みます）</p>
         </div>
 
         <textarea id="speechTranscript" rows="3" placeholder="音声入力または手動入力された英文がここに表示されます..." class="w-full rounded-xl border-2 border-slate-300 focus:border-orange-500 focus:outline-none p-3 text-sm"></textarea>
@@ -280,26 +312,16 @@
           <button type="button" id="speechMicBtn" onclick="toggleSpeechVoice()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
             🎙 音声入力
           </button>
-          <button type="button" onclick="finishSpeechItem()" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">
-            回答完了・模範解答を表示
+          <button type="button" onclick="submitSpeechItem()" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">
+            記録して次へ進む →
           </button>
-        </div>
-
-        <div id="speechFeedback" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
-          <div class="text-sm font-bold text-orange-600" id="speechItemWpm"></div>
-          <div class="text-sm">模範解答: <strong id="speechModelEn" class="text-emerald-700"></strong></div>
-          <div class="pt-2">
-            <button onclick="nextSpeechQuestion()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm">
-              次へ進む →
-            </button>
-          </div>
         </div>
       </div>
 
       <div id="speech-results" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5 shadow-sm">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-xl font-bold">瞬間英作文 結果</h2>
+            <h2 class="text-xl font-bold">瞬間英作文 結果・答え合わせ一覧</h2>
             <span id="speechSavedNote" class="text-xs font-semibold text-orange-600"></span>
           </div>
           <span id="speechResultBadge" class="text-sm font-bold px-3.5 py-1.5 rounded-full"></span>
@@ -318,6 +340,12 @@
             <div id="speechResTime" class="text-xl font-extrabold mt-0.5"></div>
           </div>
         </div>
+
+        <div class="space-y-2">
+          <h3 class="text-sm font-bold text-slate-700">📝 答え合わせ一覧</h3>
+          <div id="speechReviewList" class="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-slate-50/60 overflow-hidden"></div>
+        </div>
+
         <div class="flex gap-3">
           <button onclick="startSpeechTest()" class="flex-1 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm">もう一度</button>
           <button onclick="backToSpeechSetup()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">設定に戻る</button>
@@ -5526,8 +5554,8 @@ vend,~を売る`
 
     let speechState = {
       recordOfficial: true, unitLabels: [], questions: [], index: 0,
-      startTime: 0, timerId: null, totalSec: 0, totalWords: 0,
-      recognition: null, isListening: false, locked: false
+      results: [], startTime: 0, timerId: null, autoAdvanceTimer: null,
+      totalSec: 0, totalWords: 0, recognition: null, isListening: false, locked: false
     };
 
     function parsePairs(raw, key1, key2) {
@@ -5593,7 +5621,10 @@ vend,~を売る`
 
     function switchTab(name) {
       if (name !== 'vocab') stopVocabVoiceInput();
-      if (name !== 'speech') stopSpeechVoice();
+      if (name !== 'speech') {
+        clearTimeout(speechState.autoAdvanceTimer);
+        stopSpeechVoice();
+      }
       ['vocab', 'speech', 'history', 'units'].forEach(t => {
         document.getElementById('panel-' + t).classList.toggle('hidden', t !== name);
         const btn = document.getElementById('tab-' + t);
@@ -5618,6 +5649,24 @@ vend,~を売る`
     function syncAutoSpeakToggle(isOn) {
       const a = document.getElementById('vocabAutoSpeakSetup');
       const b = document.getElementById('vocabAutoSpeakToggle');
+      if (a) a.checked = isOn;
+      if (b) b.checked = isOn;
+    }
+
+    function syncSpeechAutoAdvanceToggle(isOn) {
+      const a = document.getElementById('speechAutoAdvanceSetup');
+      const b = document.getElementById('speechAutoAdvanceToggle');
+      if (a) a.checked = isOn;
+      if (b) b.checked = isOn;
+      if (!isOn) {
+        clearTimeout(speechState.autoAdvanceTimer);
+        stopSpeechVoice();
+      }
+    }
+
+    function syncSpeechAutoSpeakToggle(isOn) {
+      const a = document.getElementById('speechAutoSpeakSetup');
+      const b = document.getElementById('speechAutoSpeakToggle');
       if (a) a.checked = isOn;
       if (b) b.checked = isOn;
     }
@@ -6073,6 +6122,35 @@ vend,~を売る`
     }
 
     /* ---------- Speech (Instant Translation) Logic ---------- */
+    function speakCurrentSpeech(autoStartMicAfter) {
+      const q = speechState.questions[speechState.index];
+      if (!q) return;
+      if (!('speechSynthesis' in window)) {
+        if (autoStartMicAfter) startSpeechVoice();
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(q.ja);
+        utter.lang = 'ja-JP';
+        utter.rate = 1.05;
+        let micStarted = false;
+        const triggerMic = () => {
+          if (autoStartMicAfter && !micStarted && !speechState.locked) {
+            micStarted = true;
+            speechState.startTime = Date.now();
+            startSpeechVoice();
+          }
+        };
+        utter.onend = triggerMic;
+        utter.onerror = triggerMic;
+        window.speechSynthesis.speak(utter);
+        if (autoStartMicAfter) setTimeout(triggerMic, 4500);
+      } catch {
+        if (autoStartMicAfter) startSpeechVoice();
+      }
+    }
+
     function startSpeechTest() {
       const checkedIds = [...document.querySelectorAll('.speech-unit-cb:checked')].map(el => el.value);
       if (checkedIds.length === 0) { showToast('「単元管理」→「瞬間英作文」で例文を登録してください'); return; }
@@ -6089,6 +6167,7 @@ vend,~を売る`
       const reqCount = parseInt(document.getElementById('speechCount').value, 10);
       speechState.questions = pool.slice(0, Math.min(reqCount, pool.length));
       speechState.index = 0;
+      speechState.results = [];
       speechState.totalSec = 0;
       speechState.totalWords = 0;
 
@@ -6099,6 +6178,7 @@ vend,~を売る`
     }
 
     function renderSpeechQuestion() {
+      clearTimeout(speechState.autoAdvanceTimer);
       stopSpeechVoice();
       speechState.locked = false;
       const q = speechState.questions[speechState.index];
@@ -6106,19 +6186,28 @@ vend,~を売る`
       document.getElementById('speechCurrentUnit').textContent = q.unitLabel;
       document.getElementById('speechPrompt').textContent = q.ja;
       document.getElementById('speechTranscript').value = '';
-      document.getElementById('speechFeedback').classList.add('hidden');
 
       speechState.startTime = Date.now();
       clearInterval(speechState.timerId);
+      document.getElementById('speechTimer').textContent = '⏱ 0.0秒';
       speechState.timerId = setInterval(() => {
         const sec = ((Date.now() - speechState.startTime) / 1000).toFixed(1);
         document.getElementById('speechTimer').textContent = `⏱ ${sec}秒`;
       }, 100);
+
+      const autoSpeak = document.getElementById('speechAutoSpeakToggle')?.checked;
+      const autoAdvance = document.getElementById('speechAutoAdvanceToggle')?.checked;
+      if (autoSpeak) speakCurrentSpeech(!!autoAdvance);
+      else if (autoAdvance) setTimeout(() => startSpeechVoice(), 150);
     }
 
     function stopSpeechVoice() {
       if (speechState.recognition) {
-        try { speechState.recognition.stop(); } catch {}
+        try {
+          speechState.recognition.onresult = null;
+          speechState.recognition.onend = null;
+          speechState.recognition.stop();
+        } catch {}
         speechState.recognition = null;
       }
       speechState.isListening = false;
@@ -6128,33 +6217,45 @@ vend,~を売る`
       if (st) st.classList.add('hidden');
     }
 
-    function toggleSpeechVoice() {
-      if (speechState.isListening) { stopSpeechVoice(); return; }
+    function startSpeechVoice() {
+      if (speechState.locked) return;
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) { showToast('このブラウザは音声入力に対応していません'); return; }
+      stopSpeechVoice();
+      const autoAdvance = document.getElementById('speechAutoAdvanceToggle')?.checked;
       try {
         const rec = new SpeechRec();
         speechState.recognition = rec;
         speechState.isListening = true;
         rec.lang = 'en-US';
-        rec.continuous = true;
-        rec.interimResults = true;
+        rec.continuous = !autoAdvance;
+        rec.interimResults = false;
         document.getElementById('speechMicBtn').classList.add('pulse-mic', 'bg-rose-100', 'text-rose-600');
         document.getElementById('speechVoiceStatus').classList.remove('hidden');
         rec.onresult = (e) => {
           let txt = '';
           for (let i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript + ' ';
           document.getElementById('speechTranscript').value = txt.trim();
+          if (autoAdvance) {
+            stopSpeechVoice();
+            submitSpeechItem();
+          }
         };
         rec.onend = () => stopSpeechVoice();
         rec.start();
       } catch { stopSpeechVoice(); }
     }
 
-    function finishSpeechItem() {
+    function toggleSpeechVoice() {
+      if (speechState.isListening) stopSpeechVoice();
+      else startSpeechVoice();
+    }
+
+    function submitSpeechItem() {
       if (speechState.locked) return;
       speechState.locked = true;
       clearInterval(speechState.timerId);
+      clearTimeout(speechState.autoAdvanceTimer);
       stopSpeechVoice();
 
       const sec = Math.max(0.5, (Date.now() - speechState.startTime) / 1000);
@@ -6165,25 +6266,28 @@ vend,~を売る`
 
       speechState.totalSec += sec;
       speechState.totalWords += words;
+      speechState.results.push({ q, userTxt, sec, wpm });
 
-      document.getElementById('speechItemWpm').textContent = `速度: ${wpm} WPM（${sec.toFixed(1)}秒 / ${words}語）`;
-      document.getElementById('speechModelEn').textContent = q.en;
-      document.getElementById('speechFeedback').classList.remove('hidden');
-    }
-
-    function nextSpeechQuestion() {
-      speechState.index++;
-      if (speechState.index >= speechState.questions.length) finishSpeechTest();
-      else renderSpeechQuestion();
+      const autoAdvance = document.getElementById('speechAutoAdvanceToggle')?.checked;
+      const delay = autoAdvance ? 450 : 0;
+      speechState.autoAdvanceTimer = setTimeout(() => {
+        speechState.index++;
+        if (speechState.index >= speechState.questions.length) finishSpeechTest();
+        else renderSpeechQuestion();
+      }, delay);
     }
 
     function quitSpeechTest() {
       clearInterval(speechState.timerId);
+      clearTimeout(speechState.autoAdvanceTimer);
       stopSpeechVoice();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       backToSpeechSetup();
     }
 
     function backToSpeechSetup() {
+      clearTimeout(speechState.autoAdvanceTimer);
+      stopSpeechVoice();
       document.getElementById('speech-running').classList.add('hidden');
       document.getElementById('speech-results').classList.add('hidden');
       document.getElementById('speech-setup').classList.remove('hidden');
@@ -6191,6 +6295,7 @@ vend,~を売る`
 
     function finishSpeechTest() {
       clearInterval(speechState.timerId);
+      clearTimeout(speechState.autoAdvanceTimer);
       stopSpeechVoice();
       document.getElementById('speech-running').classList.add('hidden');
       document.getElementById('speech-results').classList.remove('hidden');
@@ -6207,6 +6312,22 @@ vend,~を売る`
         ? 'text-sm font-bold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800'
         : 'text-sm font-bold px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-800';
       badge.textContent = passed ? '目標達成（WPM 130+）' : '再挑戦（目標：WPM 130）';
+
+      const reviewList = document.getElementById('speechReviewList');
+      reviewList.innerHTML = '';
+      speechState.results.forEach((r, idx) => {
+        reviewList.innerHTML += `
+          <div class="p-3.5 bg-white space-y-1">
+            <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+              <span>Q${idx + 1} ・ ${r.q.unitLabel}</span>
+              <span>${r.sec.toFixed(1)}秒 / ${r.wpm} WPM</span>
+            </div>
+            <div class="text-sm font-bold text-slate-900">${r.q.ja}</div>
+            <div class="text-sm text-slate-700">あなた：<span class="font-medium">${r.userTxt || '（未入力）'}</span></div>
+            <div class="text-sm text-emerald-700 font-semibold">模範解答：${r.q.en}</div>
+          </div>
+        `;
+      });
 
       if (speechState.recordOfficial) {
         speechHistory.push({
