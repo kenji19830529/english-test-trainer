@@ -262,7 +262,14 @@
             <input type="checkbox" id="speechAutoSpeakSetup" checked onchange="syncSpeechAutoSpeakToggle(this.checked)" class="mt-0.5 w-4 h-4 accent-orange-500" />
             <div>
               <span class="text-sm font-bold text-slate-800">🔊 日本語の自動読み上げ</span>
-              <p class="text-xs text-slate-600">問題表示と同時に日本語を読み上げ、終了後に自動でマイクを起動します。</p>
+              <p class="text-xs text-slate-600">問題表示と同時に日本語を速め（1.3倍）に読み上げ、終了後に自動でマイクを起動します。</p>
+            </div>
+          </label>
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" id="speechShowJaSetup" onchange="syncSpeechShowJaToggle(this.checked)" class="mt-0.5 w-4 h-4 accent-orange-500" />
+            <div>
+              <span class="text-sm font-bold text-slate-800">👁 日本語を表示する</span>
+              <p class="text-xs text-slate-600">デフォルトは非表示（聞き取りのみ）です。ONにすると画面に日本語が出ます。</p>
             </div>
           </label>
         </div>
@@ -292,6 +299,10 @@
               <input type="checkbox" id="speechAutoAdvanceToggle" checked onchange="syncSpeechAutoAdvanceToggle(this.checked)" class="accent-orange-500" />
               ⚡ 自動音声&amp;送り
             </label>
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input type="checkbox" id="speechShowJaToggle" onchange="syncSpeechShowJaToggle(this.checked)" class="accent-orange-500" />
+              👁 日本語
+            </label>
             <button onclick="quitSpeechTest()" class="text-rose-500 hover:underline">中断</button>
           </div>
         </div>
@@ -299,7 +310,8 @@
         <div class="text-center py-4 space-y-2">
           <span id="speechCurrentUnit" class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600"></span>
           <div class="flex items-center justify-center gap-3">
-            <h3 id="speechPrompt" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug"></h3>
+            <h3 id="speechPrompt" class="hidden text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug"></h3>
+            <p id="speechPromptHidden" class="text-lg sm:text-xl font-bold text-slate-400 leading-snug">🎧 日本語を聞いて、英語で答えてください</p>
             <button onclick="speakCurrentSpeech(false)" title="もう一度聞く" class="p-2.5 rounded-full bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-600 transition shrink-0">
               🔊
             </button>
@@ -5904,6 +5916,23 @@ vend,~を売る`
       if (b) b.checked = isOn;
     }
 
+    function syncSpeechShowJaToggle(isOn) {
+      const a = document.getElementById('speechShowJaSetup');
+      const b = document.getElementById('speechShowJaToggle');
+      if (a) a.checked = isOn;
+      if (b) b.checked = isOn;
+      updateSpeechPromptVisibility();
+    }
+
+    function updateSpeechPromptVisibility() {
+      const showJa = document.getElementById('speechShowJaToggle')?.checked;
+      const prompt = document.getElementById('speechPrompt');
+      const placeholder = document.getElementById('speechPromptHidden');
+      if (!prompt || !placeholder) return;
+      prompt.classList.toggle('hidden', !showJa);
+      placeholder.classList.toggle('hidden', !!showJa);
+    }
+
     function setVocabRecordMode(isOfficial) {
       vocabState.recordOfficial = isOfficial;
       document.getElementById('modeOfficialBtn').className = isOfficial
@@ -6366,7 +6395,7 @@ vend,~を売る`
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(q.ja);
         utter.lang = 'ja-JP';
-        utter.rate = 1.05;
+        utter.rate = 1.3;
         let micStarted = false;
         const triggerMic = () => {
           if (autoStartMicAfter && !micStarted && !speechState.locked) {
@@ -6419,6 +6448,7 @@ vend,~を売る`
       document.getElementById('speechProgress').textContent = `${speechState.index + 1} / ${speechState.questions.length}`;
       document.getElementById('speechCurrentUnit').textContent = q.unitLabel;
       document.getElementById('speechPrompt').textContent = q.ja;
+      updateSpeechPromptVisibility();
       document.getElementById('speechTranscript').value = '';
 
       speechState.startTime = Date.now();
