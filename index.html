@@ -24,7 +24,7 @@
         <div class="w-9 h-9 rounded-xl bg-orange-500 text-white font-bold flex items-center justify-center text-lg shadow-sm">E</div>
         <div>
           <h1 class="font-bold text-base sm:text-lg leading-tight">英単語・瞬間英作文 テストトレーナー</h1>
-          <p class="text-xs text-slate-500">目標：単語 50問 / 3:00 (90%+) ・ 瞬間英作文 30問 / WPM 130</p>
+          <p class="text-xs text-slate-500">目標：単語 50問 / 3:00 (90%+) ・ 瞬間英作文 30問 / WPM 130・正答率90%+</p>
         </div>
       </div>
       <span class="hidden sm:inline-block text-xs font-semibold px-3 py-1 rounded-full bg-orange-50 text-orange-600 border border-orange-200">
@@ -228,7 +228,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-bold">瞬間英作文 テスト設定</h2>
-            <p class="text-xs text-slate-500">目標速度：WPM 130以上（日本語読み上げ→英語発話で自動次送り→最後に一覧で答え合わせ）</p>
+            <p class="text-xs text-slate-500">目標：WPM 130以上・正答率90%以上（日本語読み上げ→英語発話で自動次送り→最後に一覧で自己判定）</p>
           </div>
           <div class="flex gap-2">
             <button id="speechOfficialBtn" onclick="setSpeechRecordMode(true)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white">
@@ -327,14 +327,18 @@
           </div>
           <span id="speechResultBadge" class="text-sm font-bold px-3.5 py-1.5 rounded-full"></span>
         </div>
-        <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
           <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
             <div class="text-xs text-slate-500">平均 WPM</div>
             <div id="speechResWpm" class="text-xl font-extrabold mt-0.5"></div>
           </div>
           <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
-            <div class="text-xs text-slate-500">問題数</div>
-            <div id="speechResCount" class="text-xl font-extrabold mt-0.5"></div>
+            <div class="text-xs text-slate-500">正答率（目標90%以上）</div>
+            <div id="speechResAccuracy" class="text-xl font-extrabold mt-0.5"></div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-xs text-slate-500">遅かった問題（WPM 100未満）</div>
+            <div id="speechResSlow" class="text-xl font-extrabold mt-0.5 text-amber-600"></div>
           </div>
           <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
             <div class="text-xs text-slate-500">総発話時間</div>
@@ -344,6 +348,7 @@
 
         <div class="space-y-2">
           <h3 class="text-sm font-bold text-slate-700">📝 答え合わせ一覧</h3>
+          <p class="text-xs text-slate-500">初期値は全問「○ 正解」です。不正解だった問題はボタンをタップして「× 不正解」にしてください（もう一度タップで戻ります）。WPM 100未満の問題には「🐢 遅い」マークが付きます。</p>
           <div id="speechReviewList" class="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-slate-50/60 overflow-hidden"></div>
         </div>
 
@@ -5770,7 +5775,8 @@ vend,~を売る`
     let speechState = {
       recordOfficial: true, unitLabels: [], questions: [], index: 0,
       results: [], startTime: 0, timerId: null, autoAdvanceTimer: null,
-      totalSec: 0, totalWords: 0, recognition: null, isListening: false, locked: false
+      totalSec: 0, totalWords: 0, recognition: null, isListening: false, locked: false,
+      historyIdx: -1
     };
 
     function parsePairs(raw, key1, key2) {
@@ -6397,6 +6403,7 @@ vend,~を売る`
       speechState.results = [];
       speechState.totalSec = 0;
       speechState.totalWords = 0;
+      speechState.historyIdx = -1;
 
       document.getElementById('speech-setup').classList.add('hidden');
       document.getElementById('speech-results').classList.add('hidden');
@@ -6493,7 +6500,7 @@ vend,~を売る`
 
       speechState.totalSec += sec;
       speechState.totalWords += words;
-      speechState.results.push({ q, userTxt, sec, wpm });
+      speechState.results.push({ q, userTxt, sec, wpm, correct: true });
 
       const autoAdvance = document.getElementById('speechAutoAdvanceToggle')?.checked;
       const delay = autoAdvance ? 450 : 0;
@@ -6520,6 +6527,72 @@ vend,~を売る`
       document.getElementById('speech-setup').classList.remove('hidden');
     }
 
+    function speechResultStats() {
+      const total = speechState.results.length;
+      const correct = speechState.results.filter(r => r.correct).length;
+      const slowCount = speechState.results.filter(r => r.wpm < 100).length;
+      const avgWpm = Math.round(speechState.totalWords / Math.max(0.01, speechState.totalSec / 60));
+      const accuracy = total ? Math.round(correct / total * 100) : 0;
+      const passed = avgWpm >= 130 && total > 0 && (correct / total) >= 0.9;
+      return { total, correct, slowCount, avgWpm, accuracy, passed };
+    }
+
+    function updateSpeechResultSummary() {
+      const st = speechResultStats();
+      document.getElementById('speechResWpm').textContent = `${st.avgWpm} WPM`;
+      document.getElementById('speechResAccuracy').textContent = `${st.correct}/${st.total}（${st.accuracy}%）`;
+      document.getElementById('speechResSlow').textContent = `${st.slowCount}問`;
+      document.getElementById('speechResTime').textContent = `${speechState.totalSec.toFixed(1)}秒`;
+      const badge = document.getElementById('speechResultBadge');
+      badge.className = st.passed
+        ? 'text-sm font-bold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800'
+        : 'text-sm font-bold px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-800';
+      badge.textContent = st.passed ? '合格（WPM 130+・正答率90%+）' : '再挑戦（目標：WPM 130・正答率90%）';
+      if (speechState.historyIdx >= 0 && speechHistory[speechState.historyIdx]) {
+        Object.assign(speechHistory[speechState.historyIdx], {
+          correct: st.correct, accuracy: st.accuracy, slowCount: st.slowCount, passed: st.passed
+        });
+        localStorage.setItem(STORAGE_KEYS.speechHist, JSON.stringify(speechHistory));
+      }
+      return st;
+    }
+
+    function renderSpeechReviewList() {
+      const reviewList = document.getElementById('speechReviewList');
+      reviewList.innerHTML = '';
+      speechState.results.forEach((r, idx) => {
+        const slow = r.wpm < 100;
+        const rowBg = !r.correct ? 'bg-rose-50' : (slow ? 'bg-amber-50' : 'bg-white');
+        reviewList.innerHTML += `
+          <div class="p-3.5 ${rowBg} space-y-1">
+            <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+              <span>Q${idx + 1} ・ ${r.q.unitLabel}</span>
+              <span class="flex items-center gap-1.5">
+                ${slow ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-200 text-amber-800">🐢 遅い</span>' : ''}
+                <span>${r.sec.toFixed(1)}秒 / ${r.wpm} WPM</span>
+              </span>
+            </div>
+            <div class="text-sm font-bold text-slate-900">${r.q.ja}</div>
+            <div class="text-sm text-slate-700">あなた：<span class="font-medium">${r.userTxt || '（未入力）'}</span></div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm text-emerald-700 font-semibold">模範解答：${r.q.en}</div>
+              <button type="button" onclick="toggleSpeechResult(${idx})" class="px-4 py-2 rounded-xl text-sm font-bold text-white whitespace-nowrap ${r.correct ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-rose-500 hover:bg-rose-600'}">
+                ${r.correct ? '○ 正解' : '× 不正解'}
+              </button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function toggleSpeechResult(idx) {
+      const r = speechState.results[idx];
+      if (!r) return;
+      r.correct = !r.correct;
+      renderSpeechReviewList();
+      updateSpeechResultSummary();
+    }
+
     function finishSpeechTest() {
       clearInterval(speechState.timerId);
       clearTimeout(speechState.autoAdvanceTimer);
@@ -6527,47 +6600,26 @@ vend,~を売る`
       document.getElementById('speech-running').classList.add('hidden');
       document.getElementById('speech-results').classList.remove('hidden');
 
-      const avgWpm = Math.round(speechState.totalWords / Math.max(0.01, speechState.totalSec / 60));
-      const passed = avgWpm >= 130;
-
-      document.getElementById('speechResWpm').textContent = `${avgWpm} WPM`;
-      document.getElementById('speechResCount').textContent = `${speechState.questions.length}問`;
-      document.getElementById('speechResTime').textContent = `${speechState.totalSec.toFixed(1)}秒`;
-
-      const badge = document.getElementById('speechResultBadge');
-      badge.className = passed
-        ? 'text-sm font-bold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800'
-        : 'text-sm font-bold px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-800';
-      badge.textContent = passed ? '目標達成（WPM 130+）' : '再挑戦（目標：WPM 130）';
-
-      const reviewList = document.getElementById('speechReviewList');
-      reviewList.innerHTML = '';
-      speechState.results.forEach((r, idx) => {
-        reviewList.innerHTML += `
-          <div class="p-3.5 bg-white space-y-1">
-            <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
-              <span>Q${idx + 1} ・ ${r.q.unitLabel}</span>
-              <span>${r.sec.toFixed(1)}秒 / ${r.wpm} WPM</span>
-            </div>
-            <div class="text-sm font-bold text-slate-900">${r.q.ja}</div>
-            <div class="text-sm text-slate-700">あなた：<span class="font-medium">${r.userTxt || '（未入力）'}</span></div>
-            <div class="text-sm text-emerald-700 font-semibold">模範解答：${r.q.en}</div>
-          </div>
-        `;
-      });
+      renderSpeechReviewList();
+      const st = updateSpeechResultSummary();
 
       if (speechState.recordOfficial) {
         speechHistory.push({
           date: new Date().toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
           units: speechState.unitLabels.join(', '),
-          wpm: avgWpm,
+          wpm: st.avgWpm,
           count: speechState.questions.length,
           timeSec: Math.round(speechState.totalSec),
-          passed
+          correct: st.correct,
+          accuracy: st.accuracy,
+          slowCount: st.slowCount,
+          passed: st.passed
         });
+        speechState.historyIdx = speechHistory.length - 1;
         localStorage.setItem(STORAGE_KEYS.speechHist, JSON.stringify(speechHistory));
-        document.getElementById('speechSavedNote').textContent = '※正式テスト履歴に記録しました';
+        document.getElementById('speechSavedNote').textContent = '※正式テスト履歴に記録しました（判定を変更すると履歴も更新されます）';
       } else {
+        speechState.historyIdx = -1;
         document.getElementById('speechSavedNote').textContent = '※練習モードのため履歴には未記録です';
       }
     }
@@ -6642,15 +6694,16 @@ vend,~を売る`
             </tr>`;
         });
       } else {
-        thead.innerHTML = `<tr class="border-b border-slate-200 text-xs text-slate-500"><th class="py-2 pr-3">日時</th><th class="py-2 pr-3">単元</th><th class="py-2 pr-3">平均 WPM</th><th class="py-2 pr-3">問題数 / 時間</th><th class="py-2 pr-3">判定</th><th class="py-2 text-right">操作</th></tr>`;
+        thead.innerHTML = `<tr class="border-b border-slate-200 text-xs text-slate-500"><th class="py-2 pr-3">日時</th><th class="py-2 pr-3">単元</th><th class="py-2 pr-3">平均 WPM</th><th class="py-2 pr-3">正答率</th><th class="py-2 pr-3">問題数 / 時間</th><th class="py-2 pr-3">判定</th><th class="py-2 text-right">操作</th></tr>`;
         [...indexedFiltered].reverse().forEach(({ item: h, origIdx }) => {
           tbody.innerHTML += `
             <tr>
               <td class="py-2 pr-3 whitespace-nowrap text-xs text-slate-600">${h.date}</td>
               <td class="py-2 pr-3 text-xs">${h.units}</td>
               <td class="py-2 pr-3 font-bold">${h.wpm} WPM</td>
-              <td class="py-2 pr-3 text-xs">${h.count}問 / ${h.timeSec}秒</td>
-              <td class="py-2 pr-3">${h.passed ? '<span class="text-xs font-bold text-emerald-700">達成</span>' : '<span class="text-xs font-bold text-rose-600">再挑戦</span>'}</td>
+              <td class="py-2 pr-3 font-bold">${h.accuracy != null ? `${h.correct}/${h.count} (${h.accuracy}%)` : '—'}</td>
+              <td class="py-2 pr-3 text-xs">${h.count}問 / ${h.timeSec}秒${h.slowCount != null ? ` ・ 🐢${h.slowCount}問` : ''}</td>
+              <td class="py-2 pr-3">${h.passed ? '<span class="text-xs font-bold text-emerald-700">合格</span>' : '<span class="text-xs font-bold text-rose-600">再挑戦</span>'}</td>
               <td class="py-2 text-right"><button onclick="deleteHistoryItem(${origIdx})" class="text-xs text-rose-500 hover:underline font-semibold">削除</button></td>
             </tr>`;
         });
@@ -6720,14 +6773,26 @@ vend,~を売る`
           type: 'line',
           data: {
             labels,
-            datasets: [{
-              label: '平均速度 (WPM)',
-              data: chartItems.map(h => h.wpm),
-              borderColor: '#f97316',
-              backgroundColor: 'rgba(249,115,22,0.12)',
-              fill: true,
-              tension: 0.3
-            }]
+            datasets: [
+              {
+                label: '平均速度 (WPM)',
+                data: chartItems.map(h => h.wpm),
+                yAxisID: 'yWpm',
+                borderColor: '#f97316',
+                backgroundColor: 'rgba(249,115,22,0.12)',
+                fill: true,
+                tension: 0.3
+              },
+              {
+                label: '正答率 (%)',
+                data: chartItems.map(h => h.accuracy != null ? h.accuracy : null),
+                yAxisID: 'yAcc',
+                borderColor: '#059669',
+                backgroundColor: 'transparent',
+                spanGaps: false,
+                tension: 0.3
+              }
+            ]
           },
           options: {
             responsive: true,
@@ -6741,12 +6806,17 @@ vend,~を売る`
                   },
                   afterBody: (items) => {
                     const h = chartItems[items[0].dataIndex];
-                    return `${h.count}問 / ${h.timeSec}秒 ・ ${h.passed ? '達成' : '再挑戦'}`;
+                    const acc = h.accuracy != null ? `正答率 ${h.correct}/${h.count} (${h.accuracy}%) ・ ` : '';
+                    const slow = h.slowCount != null ? `🐢${h.slowCount}問 ・ ` : '';
+                    return `${acc}${slow}${h.count}問 / ${h.timeSec}秒 ・ ${h.passed ? '合格' : '再挑戦'}`;
                   }
                 }
               }
             },
-            scales: { y: { min: 0, suggestedMax: 160, title: { display: true, text: 'WPM' } } }
+            scales: {
+              yWpm: { type: 'linear', position: 'left', min: 0, suggestedMax: 160, title: { display: true, text: 'WPM' } },
+              yAcc: { type: 'linear', position: 'right', min: 0, max: 100, grid: { drawOnChartArea: false }, title: { display: true, text: '正答率 (%)' } }
+            }
           }
         });
       }
